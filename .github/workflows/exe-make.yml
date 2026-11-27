@@ -1,0 +1,63 @@
+name: Build Windows QodelyStudio.exe
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Projektverzeichnis ermitteln (Root oder qodely-cheap/)
+        id: locate
+        shell: pwsh
+        run: |
+          if (Test-Path "packaging/qodely_studio.spec") {
+            "dir=." >> $env:GITHUB_OUTPUT
+          } elseif (Test-Path "qodely-cheap/packaging/qodely_studio.spec") {
+            "dir=qodely-cheap" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Error "packaging/qodely_studio.spec weder im Root noch unter qodely-cheap/ gefunden."
+            exit 1
+          }
+
+      - name: Abhängigkeiten (Build & Tests) installieren
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,build]"
+
+      - name: Automatisierte Testsuite ausführen
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: pytest -ra
+
+      - name: QodelyStudio.exe mit PyInstaller bauen
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: pyinstaller --clean --noconfirm packaging/qodely_studio.spec
+
+      - name: Smoke-Check der erzeugten .exe
+        working-directory: ${{ steps.locate.outputs.dir }}
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist\QodelyStudio.exe")) {
+            Write-Error "dist\QodelyStudio.exe wurde nicht erzeugt."
+            exit 1
+          }
+          Get-Item "dist\QodelyStudio.exe"
+
+      - name: QodelyStudio.exe als Artifact bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: QodelyStudio-Windows-exe
+          path: ${{ steps.locate.outputs.dir }}/dist/QodelyStudio.exe
+          if-no-files-found: error
