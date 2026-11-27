@@ -1,0 +1,5766 @@
+{
+  "version": "0.1.1",
+  "mode": "python",
+  "total_commands": 131,
+  "syntax_rules": {
+    "version": "0.1.1",
+    "mode": "python",
+    "command_pattern": "[A-Ma-m][1-9][0-9]*",
+    "name_and_text_literal": "N\"...\" / n\"...\" (ausschließlich Namen/Text, niemals für Zahlen; unterstützt {expr}-Interpolation)",
+    "numbers": "-?[0-9]+(\\.[0-9]+)?",
+    "booleans": [
+      "True",
+      "False"
+    ],
+    "none_literal": "None",
+    "variable_reference": "[a-z_][a-zA-Z0-9_]* | [A-Z][a-zA-Z0-9_]* (nicht [A-Z][0-9]+)",
+    "direct_identifiers": "Bezeichner in Parameterposition wahlweise direkt (z. B. B1(x, 10), M1(Konto, ...)) oder als N\"...\"",
+    "dot_notation_and_calls": "obj.attr, fn(args), obj.methode(args) (auch als Statement)",
+    "infix_operators": [
+      "or",
+      "and",
+      "not",
+      "==",
+      "!=",
+      "<",
+      "<=",
+      ">",
+      ">=",
+      "in",
+      "not in",
+      "is",
+      "is not",
+      "+",
+      "-",
+      "*",
+      "/",
+      "//",
+      "%",
+      "**"
+    ],
+    "class_shorthands": "M1(Name, Basisklasse, feld1, feld2){...} erzeugt Auto-__init__; E1 in M1 ergänzt automatisch self",
+    "blocks": "{ ... }",
+    "comments": "# ...",
+    "optional_semicolon": ";",
+    "chains": {
+      "conditional": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "exception": [
+        "I1",
+        "I2",
+        "I4",
+        "I3"
+      ]
+    }
+  },
+  "classes": {
+    "N": {
+      "id": "N",
+      "title": "Namen und Text",
+      "description": "Sonderklasse für Bezeichner- und Textliterale in der Form N\"...\". N steht ausschließlich für Namen und Zeichenketten, niemals für Zahlen.",
+      "is_literal_class": true,
+      "command_count": 0,
+      "commands": []
+    },
+    "A": {
+      "id": "A",
+      "title": "Programmsteuerung & Laufzeit",
+      "description": "Kontrolle über Programmausführung, Kontextmanager, Scope-Deklarationen und Objekt-Metadaten.",
+      "is_literal_class": false,
+      "command_count": 10,
+      "commands": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10"
+      ]
+    },
+    "B": {
+      "id": "B",
+      "title": "Variablen, Typkonvertierung & String-Operationen",
+      "description": "Variablenzuweisungen, Rechenzuweisungen, Typumwandlungen und Zeichenkettenmethoden.",
+      "is_literal_class": false,
+      "command_count": 18,
+      "commands": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18"
+      ]
+    },
+    "C": {
+      "id": "C",
+      "title": "Bedingungen & Verzweigungen",
+      "description": "Bedingte Ausführung mit if/elif/else-Blöcken sowie bedingter Ausdruck (Ternary).",
+      "is_literal_class": false,
+      "command_count": 4,
+      "commands": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    "D": {
+      "id": "D",
+      "title": "Schleifen & Iteration",
+      "description": "for- und while-Schleifen, Schleifensteuerung sowie Python-Iterationshelfer.",
+      "is_literal_class": false,
+      "command_count": 8,
+      "commands": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8"
+      ]
+    },
+    "E": {
+      "id": "E",
+      "title": "Funktionen, Lambdas & funktionale Helfer",
+      "description": "Funktionsdefinitionen, Rückgaben, Generatoren, Aufrufe, Keyword-Argumente und map/filter.",
+      "is_literal_class": false,
+      "command_count": 8,
+      "commands": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ]
+    },
+    "F": {
+      "id": "F",
+      "title": "Ein-/Ausgabe & Formatierung",
+      "description": "Standardausgabe, Benutzereingabe, Fehlerausgabe und String-/Wertformatierung.",
+      "is_literal_class": false,
+      "command_count": 6,
+      "commands": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    },
+    "G": {
+      "id": "G",
+      "title": "Datenstrukturen & Collections",
+      "description": "Listen, Dictionaries, Sets, Tupel, Indizierung, Slicing, Listenmethoden und Comprehensions.",
+      "is_literal_class": false,
+      "command_count": 18,
+      "commands": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G17",
+        "G18"
+      ]
+    },
+    "H": {
+      "id": "H",
+      "title": "Datei- & Verzeichnisoperationen",
+      "description": "Lesen, Schreiben, Anhängen, Zeilenlesen und Verzeichnisverwaltung über pathlib/open.",
+      "is_literal_class": false,
+      "command_count": 7,
+      "commands": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7"
+      ]
+    },
+    "I": {
+      "id": "I",
+      "title": "Fehlerbehandlung (Exceptions)",
+      "description": "Strukturierte try/except/else/finally-Ketten sowie Auslösen von Ausnahmen mit raise.",
+      "is_literal_class": false,
+      "command_count": 5,
+      "commands": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5"
+      ]
+    },
+    "J": {
+      "id": "J",
+      "title": "Module, Imports & Modulaufrufe",
+      "description": "Importieren von Modulen und Symbolen sowie Aufruf und Zugriff auf Modulmitglieder.",
+      "is_literal_class": false,
+      "command_count": 6,
+      "commands": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6"
+      ]
+    },
+    "K": {
+      "id": "K",
+      "title": "Mathematik & Arithmetik",
+      "description": "Grundrechenarten, Potenz, Rundung, math-Funktionen sowie min/max/sum.",
+      "is_literal_class": false,
+      "command_count": 16,
+      "commands": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8",
+        "K9",
+        "K10",
+        "K11",
+        "K12",
+        "K13",
+        "K14",
+        "K15",
+        "K16"
+      ]
+    },
+    "L": {
+      "id": "L",
+      "title": "Vergleiche & Logik",
+      "description": "Vergleichs-, Logik-, Zugehörigkeits- und Identitätsoperatoren sowie all/any.",
+      "is_literal_class": false,
+      "command_count": 15,
+      "commands": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L15"
+      ]
+    },
+    "M": {
+      "id": "M",
+      "title": "Klassen & Objektorientierung (OOP)",
+      "description": "Klassendefinitionen, Instanziierung, Attribut- und Methodenzugriff, super() und Introspektion.",
+      "is_literal_class": false,
+      "command_count": 10,
+      "commands": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "A1",
+      "command_class": "A",
+      "number": 1,
+      "name": "sleep",
+      "description": "Pausiert die Programmausführung für die angegebene Dauer in Sekunden.",
+      "role": "statement",
+      "signature": "A1(seconds: number)",
+      "params": [
+        {
+          "name": "seconds",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Wartezeit in Sekunden (Zahl oder numerischer Ausdruck)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "import time"
+      ],
+      "python_template": "time.sleep({seconds})",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Sekundenwert wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "A1(0.5)",
+          "python": "import time\n\ntime.sleep(0.5)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "A2",
+      "command_class": "A",
+      "number": 2,
+      "name": "pass",
+      "description": "Leere Platzhalter-Anweisung ohne Wirkung.",
+      "role": "statement",
+      "signature": "A2()",
+      "params": [],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "pass",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "A2",
+          "python": "pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "A3",
+      "command_class": "A",
+      "number": 3,
+      "name": "exit",
+      "description": "Beendet das Programm optional mit einem Exit-Code oder einer Meldung.",
+      "role": "statement",
+      "signature": "A3(code?: expr)",
+      "params": [
+        {
+          "name": "code",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Exit-Code oder Statusmeldung."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "import sys"
+      ],
+      "python_template": "sys.exit({code?})",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "A3(0)",
+          "python": "import sys\n\nsys.exit(0)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "A4",
+      "command_class": "A",
+      "number": 4,
+      "name": "assert",
+      "description": "Prüft eine Bedingung und löst bei Falschheit einen AssertionError aus.",
+      "role": "statement",
+      "signature": "A4(cond: expr, msg?: expr)",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu prüfende Bedingung."
+        },
+        {
+          "name": "msg",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionale Fehlermeldung."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "assert {cond}[, {msg}]",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "A4(L3(x, 0), N\"x muss positiv sein\")",
+          "python": "assert x > 0, \"x muss positiv sein\""
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "A5",
+      "command_class": "A",
+      "number": 5,
+      "name": "del",
+      "description": "Löscht eine Variable aus dem aktuellen Namensraum.",
+      "role": "statement",
+      "signature": "A5(target: identifier)",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Name der zu löschenden Variable."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "del {target}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "A5(N\"temp\")",
+          "python": "del temp"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "A6",
+      "command_class": "A",
+      "number": 6,
+      "name": "global",
+      "description": "Deklariert eine Variable als global im umgebenden Modul-Scope.",
+      "role": "statement",
+      "signature": "A6(name: identifier)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Name der globalen Variable."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "global {name}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "A6(N\"zaehler\")",
+          "python": "global zaehler"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "A7",
+      "command_class": "A",
+      "number": 7,
+      "name": "nonlocal",
+      "description": "Deklariert eine Variable als nonlocal für umschließende Funktions-Scopes.",
+      "role": "statement",
+      "signature": "A7(name: identifier)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Name der nonlocal-Variable."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "nonlocal {name}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "A7(N\"status\")",
+          "python": "nonlocal status"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "A8",
+      "command_class": "A",
+      "number": 8,
+      "name": "with",
+      "description": "Öffnet einen Kontextmanager-Block optional mit Alias-Variable.",
+      "role": "statement",
+      "signature": "A8(ctx: expr, alias?: identifier) { ... }",
+      "params": [
+        {
+          "name": "ctx",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Kontextmanager-Ausdruck."
+        },
+        {
+          "name": "alias",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Aliasname nach 'as'."
+        }
+      ],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "with {ctx}[ as {alias}]:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "A8(E3(N\"open\", N\"demo.txt\"), N\"f\"){ A2 }",
+          "python": "with open(\"demo.txt\") as f:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "A9",
+      "command_class": "A",
+      "number": 9,
+      "name": "type",
+      "description": "Liefert den Laufzeittyp eines Wertes.",
+      "role": "expression",
+      "signature": "A9(val: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Beliebiger Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "type({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(A9(42))",
+          "python": "print(type(42))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "A10",
+      "command_class": "A",
+      "number": 10,
+      "name": "id",
+      "description": "Liefert die eindeutige Objekt-Identität (Speicher-ID) eines Wertes.",
+      "role": "expression",
+      "signature": "A10(val: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Beliebiger Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "id({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(A10(x))",
+          "python": "print(id(x))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B1",
+      "command_class": "B",
+      "number": 1,
+      "name": "assign",
+      "description": "Weist einer Variable einen Wert zu.",
+      "role": "statement",
+      "signature": "B1(name: identifier, val: expr)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Variablenname als N\"...\"."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zuzuweisender Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{name} = {val}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"x\", 10)",
+          "python": "x = 10"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B2",
+      "command_class": "B",
+      "number": 2,
+      "name": "add_assign",
+      "description": "Erhöht eine Variable per += um einen Wert.",
+      "role": "statement",
+      "signature": "B2(name: identifier, val: expr)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Variablenname."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu addierender Wert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{name} += {val}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B2(N\"x\", 5)",
+          "python": "x += 5"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B3",
+      "command_class": "B",
+      "number": 3,
+      "name": "sub_assign",
+      "description": "Verringert eine Variable per -= um einen Wert.",
+      "role": "statement",
+      "signature": "B3(name: identifier, val: expr)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Variablenname."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu subtrahierender Wert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{name} -= {val}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B3(N\"x\", 2)",
+          "python": "x -= 2"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B4",
+      "command_class": "B",
+      "number": 4,
+      "name": "mul_assign",
+      "description": "Multipliziert eine Variable per *= mit einem Wert.",
+      "role": "statement",
+      "signature": "B4(name: identifier, val: expr)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Variablenname."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Multiplikator."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{name} *= {val}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B4(N\"x\", 3)",
+          "python": "x *= 3"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B5",
+      "command_class": "B",
+      "number": 5,
+      "name": "div_assign",
+      "description": "Dividiert eine Variable per /= durch einen numerischen Wert.",
+      "role": "statement",
+      "signature": "B5(name: identifier, val: number)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Variablenname."
+        },
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Divisor (Zahl oder numerischer Ausdruck)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{name} /= {val}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Divisor wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "B5(N\"x\", 2)",
+          "python": "x /= 2"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B6",
+      "command_class": "B",
+      "number": 6,
+      "name": "to_int",
+      "description": "Konvertiert einen Wert in eine Ganzzahl (int).",
+      "role": "expression",
+      "signature": "B6(val: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu konvertierender Wert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "int({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"n\", B6(N\"42\"))",
+          "python": "n = int(\"42\")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B7",
+      "command_class": "B",
+      "number": 7,
+      "name": "to_float",
+      "description": "Konvertiert einen Wert in eine Gleitkommazahl (float).",
+      "role": "expression",
+      "signature": "B7(val: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu konvertierender Wert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "float({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"f\", B7(N\"3.5\"))",
+          "python": "f = float(\"3.5\")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B8",
+      "command_class": "B",
+      "number": 8,
+      "name": "to_str",
+      "description": "Konvertiert einen Wert in eine Zeichenkette (str).",
+      "role": "expression",
+      "signature": "B8(val: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu konvertierender Wert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "str({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"s\", B8(123))",
+          "python": "s = str(123)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B9",
+      "command_class": "B",
+      "number": 9,
+      "name": "to_bool",
+      "description": "Konvertiert einen Wert in einen Wahrheitswert (bool).",
+      "role": "expression",
+      "signature": "B9(val: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu konvertierender Wert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "bool({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"flag\", B9(1))",
+          "python": "flag = bool(1)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B10",
+      "command_class": "B",
+      "number": 10,
+      "name": "str_upper",
+      "description": "Wandelt eine Zeichenkette in Großbuchstaben um.",
+      "role": "expression",
+      "signature": "B10(s: expr)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-String."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{s}.upper()",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(B10(N\"hallo\"))",
+          "python": "print(\"hallo\".upper())"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B11",
+      "command_class": "B",
+      "number": 11,
+      "name": "str_lower",
+      "description": "Wandelt eine Zeichenkette in Kleinbuchstaben um.",
+      "role": "expression",
+      "signature": "B11(s: expr)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-String."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{s}.lower()",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(B11(N\"HALLO\"))",
+          "python": "print(\"HALLO\".lower())"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B12",
+      "command_class": "B",
+      "number": 12,
+      "name": "str_strip",
+      "description": "Entfernt führende und abschließende Leer- oder angegebene Zeichen.",
+      "role": "expression",
+      "signature": "B12(s: expr, chars?: expr)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-String."
+        },
+        {
+          "name": "chars",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optional zu entfernende Zeichen."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{s}.strip({chars?})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(B12(N\"  hi  \"))",
+          "python": "print(\"  hi  \".strip())"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B13",
+      "command_class": "B",
+      "number": 13,
+      "name": "str_split",
+      "description": "Teilt eine Zeichenkette in eine Liste von Teilstrings.",
+      "role": "expression",
+      "signature": "B13(s: expr, sep?: expr)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-String."
+        },
+        {
+          "name": "sep",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionales Trennzeichen."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{s}.split({sep?})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"teile\", B13(N\"a,b,c\", N\",\"))",
+          "python": "teile = \"a,b,c\".split(\",\")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B14",
+      "command_class": "B",
+      "number": 14,
+      "name": "str_join",
+      "description": "Verbindet eine Sequenz von Strings mit einem Trennzeichen.",
+      "role": "expression",
+      "signature": "B14(sep: expr, items: expr)",
+      "params": [
+        {
+          "name": "sep",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Trenn-String."
+        },
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterable von Strings."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{sep}.join({items})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(B14(N\"-\", teile))",
+          "python": "print(\"-\".join(teile))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B15",
+      "command_class": "B",
+      "number": 15,
+      "name": "str_replace",
+      "description": "Ersetzt alle Vorkommen eines Teilstrings durch einen neuen Teilstring.",
+      "role": "expression",
+      "signature": "B15(s: expr, old: expr, new: expr)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-String."
+        },
+        {
+          "name": "old",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu ersetzender Teilstring."
+        },
+        {
+          "name": "new",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ersatz-Teilstring."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{s}.replace({old}, {new})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(B15(N\"abc\", N\"b\", N\"X\"))",
+          "python": "print(\"abc\".replace(\"b\", \"X\"))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B16",
+      "command_class": "B",
+      "number": 16,
+      "name": "str_startswith",
+      "description": "Prüft, ob eine Zeichenkette mit einem bestimmten Präfix beginnt.",
+      "role": "expression",
+      "signature": "B16(s: expr, pre: expr)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-String."
+        },
+        {
+          "name": "pre",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Präfix."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{s}.startswith({pre})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(B16(name, N\"Qo\"))",
+          "python": "print(name.startswith(\"Qo\"))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B17",
+      "command_class": "B",
+      "number": 17,
+      "name": "str_endswith",
+      "description": "Prüft, ob eine Zeichenkette mit einem bestimmten Suffix endet.",
+      "role": "expression",
+      "signature": "B17(s: expr, suf: expr)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-String."
+        },
+        {
+          "name": "suf",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Suffix."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{s}.endswith({suf})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(B17(datei, N\".py\"))",
+          "python": "print(datei.endswith(\".py\"))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "B18",
+      "command_class": "B",
+      "number": 18,
+      "name": "str_find",
+      "description": "Sucht den ersten Index eines Teilstrings (-1 falls nicht gefunden).",
+      "role": "expression",
+      "signature": "B18(s: expr, sub: expr)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-String."
+        },
+        {
+          "name": "sub",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Gesuchter Teilstring."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{s}.find({sub})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(B18(N\"qodely\", N\"del\"))",
+          "python": "print(\"qodely\".find(\"del\"))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "C1",
+      "command_class": "C",
+      "number": 1,
+      "name": "if",
+      "description": "Startet eine bedingte Verzweigung (if-Block).",
+      "role": "statement",
+      "signature": "C1(cond: expr) { ... }",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Bedingungsausdruck."
+        }
+      ],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "if {cond}:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L3(x, 0)){ F1(N\"positiv\") }",
+          "python": "if x > 0:\n    print(\"positiv\")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "C2",
+      "command_class": "C",
+      "number": 2,
+      "name": "elif",
+      "description": "Fügt eine weitere Bedingung an eine C1/C2-Verzweigung an.",
+      "role": "statement",
+      "signature": "C2(cond: expr) { ... }",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Weitere Bedingung."
+        }
+      ],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [
+        "C1",
+        "C2"
+      ],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "elif {cond}:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005).",
+        "Darf nur unmittelbar nach C1, C2 stehen (VAL006)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L3(x, 0)){ A2 } C2(L1(x, 0)){ A2 }",
+          "python": "if x > 0:\n    pass\nelif x == 0:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "C3",
+      "command_class": "C",
+      "number": 3,
+      "name": "else",
+      "description": "Definiert den Alternativzweig einer C1/C2-Verzweigung.",
+      "role": "statement",
+      "signature": "C3() { ... }",
+      "params": [],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [
+        "C1",
+        "C2"
+      ],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "else:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005).",
+        "Darf nur unmittelbar nach C1, C2 stehen (VAL006)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(flag){ A2 } C3{ A2 }",
+          "python": "if flag:\n    pass\nelse:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "C4",
+      "command_class": "C",
+      "number": 4,
+      "name": "ternary",
+      "description": "Bedingter Ausdruck (if_t if cond else if_f).",
+      "role": "expression",
+      "signature": "C4(cond: expr, if_t: expr, if_f: expr)",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Bedingung."
+        },
+        {
+          "name": "if_t",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Wert wenn Bedingung wahr ist."
+        },
+        {
+          "name": "if_f",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Wert wenn Bedingung falsch ist."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({if_t} if {cond} else {if_f})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"label\", C4(L3(x, 0), N\"pos\", N\"nonpos\"))",
+          "python": "label = \"pos\" if x > 0 else \"nonpos\""
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "D1",
+      "command_class": "D",
+      "number": 1,
+      "name": "for",
+      "description": "Iteriert über ein Iterable und bindet jedes Element an eine Laufvariable.",
+      "role": "statement",
+      "signature": "D1(var: identifier, it: expr) { ... }",
+      "params": [
+        {
+          "name": "var",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Name der Laufvariable."
+        },
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterable-Ausdruck."
+        }
+      ],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "for {var} in {it}:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "D1(N\"i\", D3(5)){ F1(i) }",
+          "python": "for i in range(5):\n    print(i)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "D2",
+      "command_class": "D",
+      "number": 2,
+      "name": "while",
+      "description": "Wiederholt einen Block solange die Bedingung wahr ist.",
+      "role": "statement",
+      "signature": "D2(cond: expr) { ... }",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Schleifenbedingung."
+        }
+      ],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "while {cond}:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "D2(L5(n, 3)){ B2(N\"n\", 1) }",
+          "python": "while n < 3:\n    n += 1"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "D3",
+      "command_class": "D",
+      "number": 3,
+      "name": "range",
+      "description": "Erzeugt einen Zahlenbereich range(a[, b[, step]]).",
+      "role": "expression",
+      "signature": "D3(a: number, b?: number, step?: number)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Stop (bei 1 Arg.) oder Start (bei 2–3 Arg.)."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Optionales Ende (exklusiv)."
+        },
+        {
+          "name": "step",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Optionale Schrittweite."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "range({a}[, {b}[, {step}]])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "D1(N\"i\", D3(0, 10, 2)){ F1(i) }",
+          "python": "for i in range(0, 10, 2):\n    print(i)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "D4",
+      "command_class": "D",
+      "number": 4,
+      "name": "break",
+      "description": "Bricht die unmittelbar umschließende Schleife ab.",
+      "role": "statement",
+      "signature": "D4()",
+      "params": [],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "D1",
+        "D2"
+      ],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "break",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "Darf nur innerhalb von D1, D2 verwendet werden (VAL007)."
+      ],
+      "examples": [
+        {
+          "qodely": "D1(N\"i\", D3(5)){ C1(L1(i, 3)){ D4 } }",
+          "python": "for i in range(5):\n    if i == 3:\n        break"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "D5",
+      "command_class": "D",
+      "number": 5,
+      "name": "continue",
+      "description": "Springt unmittelbar zur nächsten Iteration der umschließenden Schleife.",
+      "role": "statement",
+      "signature": "D5()",
+      "params": [],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "D1",
+        "D2"
+      ],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "continue",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "Darf nur innerhalb von D1, D2 verwendet werden (VAL007)."
+      ],
+      "examples": [
+        {
+          "qodely": "D1(N\"i\", D3(5)){ C1(L1(i, 2)){ D5 } }",
+          "python": "for i in range(5):\n    if i == 2:\n        continue"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "D6",
+      "command_class": "D",
+      "number": 6,
+      "name": "enumerate",
+      "description": "Liefert Index-Element-Paare eines Iterables.",
+      "role": "expression",
+      "signature": "D6(it: expr, start?: number)",
+      "params": [
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterable."
+        },
+        {
+          "name": "start",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Startindex."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "enumerate({it}[, {start}])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Startindex wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"paare\", D6(xs, 1))",
+          "python": "paare = enumerate(xs, 1)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "D7",
+      "command_class": "D",
+      "number": 7,
+      "name": "zip",
+      "description": "Kombiniert zwei oder mehr Iterables elementweise zu Tupeln.",
+      "role": "expression",
+      "signature": "D7(i1: expr, i2: expr, *more: expr)",
+      "params": [
+        {
+          "name": "i1",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erstes Iterable."
+        },
+        {
+          "name": "i2",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zweites Iterable."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Iterables."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "zip({i1}, {i2}[, ...])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"z\", D7(a, b))",
+          "python": "z = zip(a, b)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "D8",
+      "command_class": "D",
+      "number": 8,
+      "name": "reversed",
+      "description": "Liefert einen umgekehrten Iterator über eine Sequenz.",
+      "role": "expression",
+      "signature": "D8(it: expr)",
+      "params": [
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Umkehrbare Sequenz."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "reversed({it})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "D1(N\"x\", D8(xs)){ F1(x) }",
+          "python": "for x in reversed(xs):\n    print(x)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "E1",
+      "command_class": "E",
+      "number": 1,
+      "name": "def",
+      "description": "Definiert eine Funktion mit Namen und optionalen Parametern.",
+      "role": "statement",
+      "signature": "E1(name: identifier, *params: identifier) { ... }",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Funktionsname."
+        },
+        {
+          "name": "params",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": true,
+          "description": "Parameternamen."
+        }
+      ],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "def {name}({params}):",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005).",
+        "Doppelte Parameternamen sind unzulässig (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "E1(N\"add\", N\"a\", N\"b\"){ E2(K1(a, b)) }",
+          "python": "def add(a, b):\n    return a + b"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "E2",
+      "command_class": "E",
+      "number": 2,
+      "name": "return",
+      "description": "Gibt optional einen Wert aus einer Funktion zurück.",
+      "role": "statement",
+      "signature": "E2(val?: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Rückgabewert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "E1"
+      ],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "return[ {val}]",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "Darf nur innerhalb von E1 verwendet werden (VAL007)."
+      ],
+      "examples": [
+        {
+          "qodely": "E1(N\"f\"){ E2(42) }",
+          "python": "def f():\n    return 42"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "E3",
+      "command_class": "E",
+      "number": 3,
+      "name": "call",
+      "description": "Ruft eine Funktion mit beliebigen Positions- und Keyword-Argumenten auf.",
+      "role": "both",
+      "signature": "E3(name: identifier, *args: expr)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Name der aufzurufenden Funktion."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Argumente (inkl. E6-Kwargs)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{name}({args})",
+      "error_conditions": [
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(E3(N\"add\", 2, 3))",
+          "python": "print(add(2, 3))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "E4",
+      "command_class": "E",
+      "number": 4,
+      "name": "yield",
+      "description": "Erzeugt einen Wert innerhalb einer Generator-Funktion.",
+      "role": "statement",
+      "signature": "E4(val: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu liefernder Generatorwert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "E1"
+      ],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "yield {val}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "Darf nur innerhalb von E1 verwendet werden (VAL007)."
+      ],
+      "examples": [
+        {
+          "qodely": "E1(N\"gen\"){ E4(1) }",
+          "python": "def gen():\n    yield 1"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "E5",
+      "command_class": "E",
+      "number": 5,
+      "name": "lambda",
+      "description": "Erzeugt eine anonyme einparametrige Lambda-Funktion.",
+      "role": "expression",
+      "signature": "E5(param: identifier, body: expr)",
+      "params": [
+        {
+          "name": "param",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Parametername."
+        },
+        {
+          "name": "body",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rückgabeausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "(lambda {param}: {body})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"sq\", E5(N\"x\", K3(x, x)))",
+          "python": "sq = lambda x: x * x"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "E6",
+      "command_class": "E",
+      "number": 6,
+      "name": "kwarg",
+      "description": "Benanntes Keyword-Argument (name=val) für Funktions-, Methoden- und Modulaufrufe.",
+      "role": "expression",
+      "signature": "E6(name: identifier, val: expr)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Keyword-Parametername."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Argumentwert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{name}={val}",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "Darf nur als direktes Argument in Aufrufbefehlen (E3, J5, M2, M5, M6, F1, F3) stehen (VAL008).",
+        "Positionsargumente nach E6 sind im selben Aufruf nicht erlaubt (VAL008)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(N\"a\", N\"b\", E6(N\"sep\", N\"-\"))",
+          "python": "print(\"a\", \"b\", sep=\"-\")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "E7",
+      "command_class": "E",
+      "number": 7,
+      "name": "map_list",
+      "description": "Wendet eine Funktion auf jedes Element an und gibt das Ergebnis als Liste zurück.",
+      "role": "expression",
+      "signature": "E7(fn: expr, it: expr)",
+      "params": [
+        {
+          "name": "fn",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Transformationsfunktion."
+        },
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterable."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "list(map({fn}, {it}))",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"ys\", E7(E5(N\"x\", K3(x, 2)), xs))",
+          "python": "ys = list(map(lambda x: x * 2, xs))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "E8",
+      "command_class": "E",
+      "number": 8,
+      "name": "filter_list",
+      "description": "Filtert Elemente eines Iterables anhand einer Prädikatfunktion als Liste.",
+      "role": "expression",
+      "signature": "E8(fn: expr, it: expr)",
+      "params": [
+        {
+          "name": "fn",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Prädikatfunktion."
+        },
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterable."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "list(filter({fn}, {it}))",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"pos\", E8(E5(N\"x\", L3(x, 0)), xs))",
+          "python": "pos = list(filter(lambda x: x > 0, xs))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "F1",
+      "command_class": "F",
+      "number": 1,
+      "name": "print",
+      "description": "Gibt null oder mehr Werte auf der Standardausgabe aus.",
+      "role": "statement",
+      "signature": "F1(*vals: expr)",
+      "params": [
+        {
+          "name": "vals",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Auszugebende Werte (inkl. E6-Kwargs)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "print({vals})",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(N\"Hallo\", 42)",
+          "python": "print(\"Hallo\", 42)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "F2",
+      "command_class": "F",
+      "number": 2,
+      "name": "input",
+      "description": "Liest eine Textzeile von der Standardeingabe ein.",
+      "role": "expression",
+      "signature": "F2(prompt?: expr)",
+      "params": [
+        {
+          "name": "prompt",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Eingabe-Prompt."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "input({prompt?})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"name\", F2(N\"Name: \"))",
+          "python": "name = input(\"Name: \")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "F3",
+      "command_class": "F",
+      "number": 3,
+      "name": "str_format",
+      "description": "Formatiert eine Vorlagen-Zeichenkette mittels str.format(...).",
+      "role": "expression",
+      "signature": "F3(tmpl: expr, *args: expr)",
+      "params": [
+        {
+          "name": "tmpl",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Vorlagen-String."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Format-Argumente (inkl. E6-Kwargs)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{tmpl}.format({args})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(F3(N\"Hallo {}\", name))",
+          "python": "print(\"Hallo {}\".format(name))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "F4",
+      "command_class": "F",
+      "number": 4,
+      "name": "repr",
+      "description": "Liefert die offizielle String-Repräsentation eines Objekts.",
+      "role": "expression",
+      "signature": "F4(val: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Objekt."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "repr({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(F4(N\"hi\"))",
+          "python": "print(repr(\"hi\"))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "F5",
+      "command_class": "F",
+      "number": 5,
+      "name": "format_val",
+      "description": "Formatiert einen einzelnen Wert gemäß Python-Format-Spezifikation.",
+      "role": "expression",
+      "signature": "F5(val: expr, spec: expr)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu formatierender Wert."
+        },
+        {
+          "name": "spec",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Format-Spezifikation (z. B. N\".2f\")."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "format({val}, {spec})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(F5(3.14159, N\".2f\"))",
+          "python": "print(format(3.14159, \".2f\"))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "F6",
+      "command_class": "F",
+      "number": 6,
+      "name": "stderr_write",
+      "description": "Schreibt eine Textzeile auf den Standardfehlerstrom (sys.stderr).",
+      "role": "statement",
+      "signature": "F6(text: expr)",
+      "params": [
+        {
+          "name": "text",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Auszugebender Fehlertext."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "import sys"
+      ],
+      "python_template": "sys.stderr.write(str({text}) + \"\\n\")",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F6(N\"Warnung\")",
+          "python": "import sys\n\nsys.stderr.write(str(\"Warnung\") + \"\\n\")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G1",
+      "command_class": "G",
+      "number": 1,
+      "name": "list_literal",
+      "description": "Erstellt eine Python-Liste aus beliebigen Elementen.",
+      "role": "expression",
+      "signature": "G1(*items: expr)",
+      "params": [
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Listenelemente."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "[{items}]",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"xs\", G1(1, 2, 3))",
+          "python": "xs = [1, 2, 3]"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G2",
+      "command_class": "G",
+      "number": 2,
+      "name": "dict_literal",
+      "description": "Erstellt ein Python-Dictionary aus abwechselnden Schlüssel-Wert-Paaren.",
+      "role": "expression",
+      "signature": "G2(*kv_pairs: expr)",
+      "params": [
+        {
+          "name": "kv_pairs",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Schlüssel-Wert-Paare (gerade Anzahl)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": true,
+      "auto_imports": [],
+      "python_template": "{{{k1}: {v1}, ...}}",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "Erfordert eine gerade Anzahl von Schlüssel-Wert-Argumenten (VAL003)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"d\", G2(N\"a\", 1, N\"b\", 2))",
+          "python": "d = {\"a\": 1, \"b\": 2}"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G3",
+      "command_class": "G",
+      "number": 3,
+      "name": "set_literal",
+      "description": "Erstellt ein Python-Set (set() bei 0 Argumenten, sonst {a, b, ...}).",
+      "role": "expression",
+      "signature": "G3(*items: expr)",
+      "params": [
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Set-Elemente."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "set() / {{{items}}}",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"s\", G3(1, 2, 3))",
+          "python": "s = {1, 2, 3}"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G4",
+      "command_class": "G",
+      "number": 4,
+      "name": "tuple_literal",
+      "description": "Erstellt ein Python-Tupel ((), (a,) oder (a, b, ...)).",
+      "role": "expression",
+      "signature": "G4(*items: expr)",
+      "params": [
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Tupel-Elemente."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "() / ({a},) / ({items})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"t\", G4(1, 2))",
+          "python": "t = (1, 2)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G5",
+      "command_class": "G",
+      "number": 5,
+      "name": "index_get",
+      "description": "Liest ein Element über Index oder Schlüssel aus einer Collection.",
+      "role": "expression",
+      "signature": "G5(col: expr, idx: expr)",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Liste, Tupel, String oder Dict."
+        },
+        {
+          "name": "idx",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Index oder Schlüssel."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{col}[{idx}]",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(G5(xs, 0))",
+          "python": "print(xs[0])"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G6",
+      "command_class": "G",
+      "number": 6,
+      "name": "index_set",
+      "description": "Setzt ein Element über Index oder Schlüssel in einer veränderlichen Collection.",
+      "role": "statement",
+      "signature": "G6(col: expr, idx: expr, val: expr)",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Liste oder Dict."
+        },
+        {
+          "name": "idx",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Index oder Schlüssel."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Neuer Wert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{col}[{idx}] = {val}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "G6(xs, 0, 99)",
+          "python": "xs[0] = 99"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G7",
+      "command_class": "G",
+      "number": 7,
+      "name": "slice",
+      "description": "Schneidet eine Teilsequenz aus (None erzeugt ein offenes Slice-Segment).",
+      "role": "expression",
+      "signature": "G7(col: expr, start: expr, stop: expr, step?: expr)",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Sequenz."
+        },
+        {
+          "name": "start",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Startindex oder None."
+        },
+        {
+          "name": "stop",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Stoppindex oder None."
+        },
+        {
+          "name": "step",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionale Schrittweite oder None."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{col}[{start}:{stop}[:{step}]]",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"teil\", G7(xs, 1, None))",
+          "python": "teil = xs[1:]"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G8",
+      "command_class": "G",
+      "number": 8,
+      "name": "len",
+      "description": "Liefert die Anzahl der Elemente einer Collection.",
+      "role": "expression",
+      "signature": "G8(col: expr)",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Collection oder String."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "len({col})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(G8(xs))",
+          "python": "print(len(xs))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G9",
+      "command_class": "G",
+      "number": 9,
+      "name": "list_append",
+      "description": "Hängt ein einzelnes Element an das Ende einer Liste an.",
+      "role": "statement",
+      "signature": "G9(lst: expr, item: expr)",
+      "params": [
+        {
+          "name": "lst",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zielliste."
+        },
+        {
+          "name": "item",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Anzuhängendes Element."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{lst}.append({item})",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "G9(xs, 4)",
+          "python": "xs.append(4)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G10",
+      "command_class": "G",
+      "number": 10,
+      "name": "list_extend",
+      "description": "Erweitert eine Liste um alle Elemente eines Iterables.",
+      "role": "statement",
+      "signature": "G10(lst: expr, items: expr)",
+      "params": [
+        {
+          "name": "lst",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zielliste."
+        },
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterable weiterer Elemente."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{lst}.extend({items})",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "G10(xs, G1(4, 5))",
+          "python": "xs.extend([4, 5])"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G11",
+      "command_class": "G",
+      "number": 11,
+      "name": "list_pop",
+      "description": "Entfernt das letzte oder das indizierte Element einer Liste und liefert es zurück.",
+      "role": "both",
+      "signature": "G11(lst: expr, idx?: expr)",
+      "params": [
+        {
+          "name": "lst",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Liste."
+        },
+        {
+          "name": "idx",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Index."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{lst}.pop({idx?})",
+      "error_conditions": [
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"last\", G11(xs))",
+          "python": "last = xs.pop()"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G12",
+      "command_class": "G",
+      "number": 12,
+      "name": "list_remove",
+      "description": "Entfernt das erste Vorkommen eines Elements aus einer Liste.",
+      "role": "statement",
+      "signature": "G12(lst: expr, item: expr)",
+      "params": [
+        {
+          "name": "lst",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Liste."
+        },
+        {
+          "name": "item",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu entfernendes Element."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{lst}.remove({item})",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "G12(xs, 2)",
+          "python": "xs.remove(2)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G13",
+      "command_class": "G",
+      "number": 13,
+      "name": "sorted",
+      "description": "Gibt eine sortierte Kopie eines Iterables zurück.",
+      "role": "expression",
+      "signature": "G13(it: expr, rev?: bool)",
+      "params": [
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu sortierendes Iterable."
+        },
+        {
+          "name": "rev",
+          "param_type": "bool",
+          "required": false,
+          "variadic": false,
+          "description": "Optional absteigend sortieren (True/False)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "sorted({it}[, reverse={rev}])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"s\", G13(xs, True))",
+          "python": "s = sorted(xs, reverse=True)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G14",
+      "command_class": "G",
+      "number": 14,
+      "name": "dict_get",
+      "description": "Liest einen Schlüssel sicher aus einem Dictionary optional mit Standardwert.",
+      "role": "expression",
+      "signature": "G14(d: expr, key: expr, default?: expr)",
+      "params": [
+        {
+          "name": "d",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dictionary."
+        },
+        {
+          "name": "key",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Gesuchter Schlüssel."
+        },
+        {
+          "name": "default",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Standardwert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{d}.get({key}[, {default}])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(G14(d, N\"x\", 0))",
+          "python": "print(d.get(\"x\", 0))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G15",
+      "command_class": "G",
+      "number": 15,
+      "name": "dict_keys",
+      "description": "Liefert alle Schlüssel eines Dictionaries als Liste.",
+      "role": "expression",
+      "signature": "G15(d: expr)",
+      "params": [
+        {
+          "name": "d",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dictionary."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "list({d}.keys())",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(G15(d))",
+          "python": "print(list(d.keys()))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G16",
+      "command_class": "G",
+      "number": 16,
+      "name": "dict_values",
+      "description": "Liefert alle Werte eines Dictionaries als Liste.",
+      "role": "expression",
+      "signature": "G16(d: expr)",
+      "params": [
+        {
+          "name": "d",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dictionary."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "list({d}.values())",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(G16(d))",
+          "python": "print(list(d.values()))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G17",
+      "command_class": "G",
+      "number": 17,
+      "name": "dict_items",
+      "description": "Liefert alle Schlüssel-Wert-Paare eines Dictionaries als Liste.",
+      "role": "expression",
+      "signature": "G17(d: expr)",
+      "params": [
+        {
+          "name": "d",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dictionary."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "list({d}.items())",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(G17(d))",
+          "python": "print(list(d.items()))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "G18",
+      "command_class": "G",
+      "number": 18,
+      "name": "list_comp",
+      "description": "Erzeugt eine Listenabstraktion (List Comprehension) mit optionaler Filterbedingung.",
+      "role": "expression",
+      "signature": "G18(var: identifier, it: expr, body: expr, cond?: expr)",
+      "params": [
+        {
+          "name": "var",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Laufvariable."
+        },
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-Iterable."
+        },
+        {
+          "name": "body",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ergebnisausdruck pro Element."
+        },
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionale Filterbedingung."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "[{body} for {var} in {it}[ if {cond}]]",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"sq\", G18(N\"x\", D3(5), K3(x, x), L3(x, 1)))",
+          "python": "sq = [x * x for x in range(5) if x > 1]"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "H1",
+      "command_class": "H",
+      "number": 1,
+      "name": "file_read",
+      "description": "Liest den gesamten Textinhalt einer Datei.",
+      "role": "expression",
+      "signature": "H1(path: expr, enc?: expr)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad."
+        },
+        {
+          "name": "enc",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Zeichenkodierung (Standard: \"utf-8\")."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "from pathlib import Path"
+      ],
+      "python_template": "Path({path}).read_text(encoding={enc|\"utf-8\"})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"txt\", H1(N\"daten.txt\"))",
+          "python": "from pathlib import Path\n\ntxt = Path(\"daten.txt\").read_text(encoding=\"utf-8\")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "H2",
+      "command_class": "H",
+      "number": 2,
+      "name": "file_write",
+      "description": "Schreibt Textinhalt in eine Datei (überschreibt vorhandenen Inhalt).",
+      "role": "statement",
+      "signature": "H2(path: expr, content: expr, enc?: expr)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad."
+        },
+        {
+          "name": "content",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu schreibender Inhalt."
+        },
+        {
+          "name": "enc",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Zeichenkodierung (Standard: \"utf-8\")."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "from pathlib import Path"
+      ],
+      "python_template": "Path({path}).write_text(str({content}), encoding={enc|\"utf-8\"})",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "H2(N\"out.txt\", N\"Hallo\")",
+          "python": "from pathlib import Path\n\nPath(\"out.txt\").write_text(str(\"Hallo\"), encoding=\"utf-8\")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "H3",
+      "command_class": "H",
+      "number": 3,
+      "name": "file_append",
+      "description": "Hängt Textinhalt an eine bestehende oder neue Datei an.",
+      "role": "statement",
+      "signature": "H3(path: expr, content: expr, enc?: expr)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad."
+        },
+        {
+          "name": "content",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Anzuhängender Inhalt."
+        },
+        {
+          "name": "enc",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Zeichenkodierung (Standard: \"utf-8\")."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "with open({path}, \"a\", encoding={enc|\"utf-8\"}) as _qc_file:\n    _qc_file.write(str({content}))",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "H3(N\"log.txt\", N\"Zeile\\n\")",
+          "python": "with open(\"log.txt\", \"a\", encoding=\"utf-8\") as _qc_file:\n    _qc_file.write(str(\"Zeile\\n\"))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "H4",
+      "command_class": "H",
+      "number": 4,
+      "name": "file_readlines",
+      "description": "Liest eine Datei zeilenweise als Liste von Strings (ohne Zeilenumbrüche).",
+      "role": "expression",
+      "signature": "H4(path: expr, enc?: expr)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad."
+        },
+        {
+          "name": "enc",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Zeichenkodierung (Standard: \"utf-8\")."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "from pathlib import Path"
+      ],
+      "python_template": "Path({path}).read_text(encoding={enc|\"utf-8\"}).splitlines()",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"zeilen\", H4(N\"daten.txt\"))",
+          "python": "from pathlib import Path\n\nzeilen = Path(\"daten.txt\").read_text(encoding=\"utf-8\").splitlines()"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "H5",
+      "command_class": "H",
+      "number": 5,
+      "name": "path_exists",
+      "description": "Prüft, ob eine Datei oder ein Verzeichnis existiert.",
+      "role": "expression",
+      "signature": "H5(path: expr)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Datei- oder Verzeichnispfad."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "from pathlib import Path"
+      ],
+      "python_template": "Path({path}).exists()",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(H5(N\"daten.txt\")){ A2 }",
+          "python": "from pathlib import Path\n\nif Path(\"daten.txt\").exists():\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "H6",
+      "command_class": "H",
+      "number": 6,
+      "name": "dir_mkdir",
+      "description": "Erstellt ein Verzeichnis inklusive fehlender Elternverzeichnisse.",
+      "role": "statement",
+      "signature": "H6(path: expr)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Verzeichnispfad."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "from pathlib import Path"
+      ],
+      "python_template": "Path({path}).mkdir(parents=True, exist_ok=True)",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "H6(N\"ausgabe/berichte\")",
+          "python": "from pathlib import Path\n\nPath(\"ausgabe/berichte\").mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "H7",
+      "command_class": "H",
+      "number": 7,
+      "name": "dir_list",
+      "description": "Listet alle Einträge eines Verzeichnisses als Liste von Pfad-Strings auf.",
+      "role": "expression",
+      "signature": "H7(path: expr)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Verzeichnispfad."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "from pathlib import Path"
+      ],
+      "python_template": "[str(p) for p in Path({path}).iterdir()]",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"eintraege\", H7(N\".\"))",
+          "python": "from pathlib import Path\n\neintraege = [str(p) for p in Path(\".\").iterdir()]"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "I1",
+      "command_class": "I",
+      "number": 1,
+      "name": "try",
+      "description": "Beginnt einen Fehlerbehandlungsblock (benötigt mindestens I2 oder I3).",
+      "role": "statement",
+      "signature": "I1() { ... }",
+      "params": [],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "try:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005).",
+        "Benötigt mindestens eine nachfolgende I2- oder I3-Klausel (VAL006)."
+      ],
+      "examples": [
+        {
+          "qodely": "I1{ A2 } I2(N\"Exception\", N\"e\"){ F1(e) }",
+          "python": "try:\n    pass\nexcept Exception as e:\n    print(e)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "I2",
+      "command_class": "I",
+      "number": 2,
+      "name": "except",
+      "description": "Fängt Ausnahmen aus einem vorangehenden I1-Block ab.",
+      "role": "statement",
+      "signature": "I2(exc_type?: identifier, alias?: identifier) { ... }",
+      "params": [
+        {
+          "name": "exc_type",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Ausnahmetyp (z. B. N\"ValueError\")."
+        },
+        {
+          "name": "alias",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Variablenname für das Fehlerobjekt."
+        }
+      ],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [
+        "I1",
+        "I2"
+      ],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "except[ {exc_type}[ as {alias}]]:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005).",
+        "Darf nur unmittelbar nach I1, I2 stehen (VAL006)."
+      ],
+      "examples": [
+        {
+          "qodely": "I1{ A2 } I2(N\"ValueError\", N\"err\"){ F1(err) }",
+          "python": "try:\n    pass\nexcept ValueError as err:\n    print(err)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "I3",
+      "command_class": "I",
+      "number": 3,
+      "name": "finally",
+      "description": "Definiert einen Aufräumblock, der nach try/except/else immer ausgeführt wird.",
+      "role": "statement",
+      "signature": "I3() { ... }",
+      "params": [],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [
+        "I1",
+        "I2",
+        "I4"
+      ],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "finally:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005).",
+        "Darf nur unmittelbar nach I1, I2, I4 stehen (VAL006)."
+      ],
+      "examples": [
+        {
+          "qodely": "I1{ A2 } I3{ A2 }",
+          "python": "try:\n    pass\nfinally:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "I4",
+      "command_class": "I",
+      "number": 4,
+      "name": "try_else",
+      "description": "Wird ausgeführt, wenn im I1-Block keine Ausnahme aufgetreten ist.",
+      "role": "statement",
+      "signature": "I4() { ... }",
+      "params": [],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [
+        "I2"
+      ],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "else:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005).",
+        "Darf nur unmittelbar nach I2 stehen (VAL006)."
+      ],
+      "examples": [
+        {
+          "qodely": "I1{ A2 } I2(N\"Exception\"){ A2 } I4{ A2 }",
+          "python": "try:\n    pass\nexcept Exception:\n    pass\nelse:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "I5",
+      "command_class": "I",
+      "number": 5,
+      "name": "raise",
+      "description": "Löst eine Ausnahme aus oder wirft die aktuelle Ausnahme erneut.",
+      "role": "statement",
+      "signature": "I5(exc_type?: identifier, msg?: expr)",
+      "params": [
+        {
+          "name": "exc_type",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Ausnahmetyp."
+        },
+        {
+          "name": "msg",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionale Fehlermeldung."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "raise[ {exc_type}([{msg}])]",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "I5(N\"ValueError\", N\"ungueltig\")",
+          "python": "raise ValueError(\"ungueltig\")"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "J1",
+      "command_class": "J",
+      "number": 1,
+      "name": "import",
+      "description": "Importiert ein Python-Modul.",
+      "role": "statement",
+      "signature": "J1(module: module_name)",
+      "params": [
+        {
+          "name": "module",
+          "param_type": "module_name",
+          "required": true,
+          "variadic": false,
+          "description": "Gepunkteter Modulname als N\"...\"."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "import {module}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "J1(N\"json\")",
+          "python": "import json"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "J2",
+      "command_class": "J",
+      "number": 2,
+      "name": "import_as",
+      "description": "Importiert ein Python-Modul unter einem Aliasnamen.",
+      "role": "statement",
+      "signature": "J2(module: module_name, alias: identifier)",
+      "params": [
+        {
+          "name": "module",
+          "param_type": "module_name",
+          "required": true,
+          "variadic": false,
+          "description": "Modulname."
+        },
+        {
+          "name": "alias",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Aliasname."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "import {module} as {alias}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "J2(N\"datetime\", N\"dt\")",
+          "python": "import datetime as dt"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "J3",
+      "command_class": "J",
+      "number": 3,
+      "name": "from_import",
+      "description": "Importiert ein einzelnes Symbol direkt aus einem Modul.",
+      "role": "statement",
+      "signature": "J3(module: module_name, symbol: identifier)",
+      "params": [
+        {
+          "name": "module",
+          "param_type": "module_name",
+          "required": true,
+          "variadic": false,
+          "description": "Modulname."
+        },
+        {
+          "name": "symbol",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zu importierendes Symbol."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "from {module} import {symbol}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "J3(N\"math\", N\"pi\")",
+          "python": "from math import pi"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "J4",
+      "command_class": "J",
+      "number": 4,
+      "name": "from_import_as",
+      "description": "Importiert ein Symbol aus einem Modul unter einem Aliasnamen.",
+      "role": "statement",
+      "signature": "J4(module: module_name, symbol: identifier, alias: identifier)",
+      "params": [
+        {
+          "name": "module",
+          "param_type": "module_name",
+          "required": true,
+          "variadic": false,
+          "description": "Modulname."
+        },
+        {
+          "name": "symbol",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Symbolname."
+        },
+        {
+          "name": "alias",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Aliasname."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "from {module} import {symbol} as {alias}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "J4(N\"math\", N\"sqrt\", N\"wurzel\")",
+          "python": "from math import sqrt as wurzel"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "J5",
+      "command_class": "J",
+      "number": 5,
+      "name": "module_call",
+      "description": "Ruft eine Funktion eines importierten Moduls auf.",
+      "role": "both",
+      "signature": "J5(module: identifier, func: identifier, *args: expr)",
+      "params": [
+        {
+          "name": "module",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Modul- oder Aliasname."
+        },
+        {
+          "name": "func",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Funktionsname im Modul."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Argumente (inkl. E6-Kwargs)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{module}.{func}({args})",
+      "error_conditions": [
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"raw\", J5(N\"json\", N\"dumps\", d))",
+          "python": "raw = json.dumps(d)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "J6",
+      "command_class": "J",
+      "number": 6,
+      "name": "module_attr",
+      "description": "Greift auf ein Attribut oder eine Konstante eines Moduls zu.",
+      "role": "expression",
+      "signature": "J6(module: identifier, attr: identifier)",
+      "params": [
+        {
+          "name": "module",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Modul- oder Aliasname."
+        },
+        {
+          "name": "attr",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Attributname."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{module}.{attr}",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(J6(N\"math\", N\"pi\"))",
+          "python": "print(math.pi)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K1",
+      "command_class": "K",
+      "number": 1,
+      "name": "add",
+      "description": "Addiert zwei oder mehr Ausdrücke (oder verkettet Strings/Listen).",
+      "role": "expression",
+      "signature": "K1(a: expr, b: expr, *more: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Summand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Summand."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Summanden."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} + {b}[ + ...])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"s\", K1(1, 2, 3))",
+          "python": "s = 1 + 2 + 3"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K2",
+      "command_class": "K",
+      "number": 2,
+      "name": "sub",
+      "description": "Subtrahiert den zweiten numerischen Ausdruck vom ersten.",
+      "role": "expression",
+      "signature": "K2(a: number, b: number)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Minuend."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Subtrahend."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} - {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"d\", K2(10, 4))",
+          "python": "d = 10 - 4"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K3",
+      "command_class": "K",
+      "number": 3,
+      "name": "mul",
+      "description": "Multipliziert zwei oder mehr Ausdrücke.",
+      "role": "expression",
+      "signature": "K3(a: expr, b: expr, *more: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Faktor."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Faktor."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Faktoren."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} * {b}[ * ...])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"p\", K3(K1(2, 3), 4))",
+          "python": "p = (2 + 3) * 4"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K4",
+      "command_class": "K",
+      "number": 4,
+      "name": "div",
+      "description": "Führt eine Gleitkomma-Division (/) durch.",
+      "role": "expression",
+      "signature": "K4(a: number, b: number)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Dividend."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Divisor."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} / {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"q\", K4(7, 2))",
+          "python": "q = 7 / 2"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K5",
+      "command_class": "K",
+      "number": 5,
+      "name": "floordiv",
+      "description": "Führt eine Ganzzahl-Division (//) durch.",
+      "role": "expression",
+      "signature": "K5(a: number, b: number)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Dividend."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Divisor."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} // {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"q\", K5(7, 2))",
+          "python": "q = 7 // 2"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K6",
+      "command_class": "K",
+      "number": 6,
+      "name": "mod",
+      "description": "Berechnet den Divisionsrest (%).",
+      "role": "expression",
+      "signature": "K6(a: number, b: number)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Dividend."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Divisor."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} % {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"r\", K6(7, 2))",
+          "python": "r = 7 % 2"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K7",
+      "command_class": "K",
+      "number": 7,
+      "name": "pow",
+      "description": "Berechnet die Potenz (base ** exp).",
+      "role": "expression",
+      "signature": "K7(base: number, exp: number)",
+      "params": [
+        {
+          "name": "base",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Basis."
+        },
+        {
+          "name": "exp",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Exponent."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({base} ** {exp})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"p\", K7(2, 8))",
+          "python": "p = 2 ** 8"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K8",
+      "command_class": "K",
+      "number": 8,
+      "name": "neg",
+      "description": "Negiert einen numerischen Wert (-val).",
+      "role": "expression",
+      "signature": "K8(val: number)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Zu negierender numerischer Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "(-{val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"y\", K8(x))",
+          "python": "y = -x"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K9",
+      "command_class": "K",
+      "number": 9,
+      "name": "abs",
+      "description": "Berechnet den Absolutbetrag einer Zahl.",
+      "role": "expression",
+      "signature": "K9(val: number)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Numerischer Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "abs({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(K9(-7))",
+          "python": "print(abs(-7))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K10",
+      "command_class": "K",
+      "number": 10,
+      "name": "round",
+      "description": "Rundet eine Zahl auf ganze Zahlen oder angegebene Nachkommastellen.",
+      "role": "expression",
+      "signature": "K10(val: number, digits?: number)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Zu rundende Zahl."
+        },
+        {
+          "name": "digits",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Optionale Anzahl Nachkommastellen."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "round({val}[, {digits}])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(K10(3.14159, 2))",
+          "python": "print(round(3.14159, 2))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K11",
+      "command_class": "K",
+      "number": 11,
+      "name": "sqrt",
+      "description": "Berechnet die Quadratwurzel mittels math.sqrt.",
+      "role": "expression",
+      "signature": "K11(val: number)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Nicht-negative Zahl."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "import math"
+      ],
+      "python_template": "math.sqrt({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(K11(9))",
+          "python": "import math\n\nprint(math.sqrt(9))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K12",
+      "command_class": "K",
+      "number": 12,
+      "name": "floor",
+      "description": "Rundet eine Zahl ab (math.floor).",
+      "role": "expression",
+      "signature": "K12(val: number)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Zahl."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "import math"
+      ],
+      "python_template": "math.floor({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(K12(3.7))",
+          "python": "import math\n\nprint(math.floor(3.7))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K13",
+      "command_class": "K",
+      "number": 13,
+      "name": "ceil",
+      "description": "Rundet eine Zahl auf (math.ceil).",
+      "role": "expression",
+      "signature": "K13(val: number)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Zahl."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [
+        "import math"
+      ],
+      "python_template": "math.ceil({val})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005).",
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(K13(3.2))",
+          "python": "import math\n\nprint(math.ceil(3.2))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K14",
+      "command_class": "K",
+      "number": 14,
+      "name": "min",
+      "description": "Liefert das Minimum eines Iterables oder mehrerer Werte.",
+      "role": "expression",
+      "signature": "K14(a: expr, *more: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Wert oder Iterable."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Werte."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "min({a}[, ...])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(K14(3, 1, 2))",
+          "python": "print(min(3, 1, 2))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K15",
+      "command_class": "K",
+      "number": 15,
+      "name": "max",
+      "description": "Liefert das Maximum eines Iterables oder mehrerer Werte.",
+      "role": "expression",
+      "signature": "K15(a: expr, *more: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Wert oder Iterable."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Werte."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "max({a}[, ...])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(K15(3, 1, 2))",
+          "python": "print(max(3, 1, 2))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "K16",
+      "command_class": "K",
+      "number": 16,
+      "name": "sum",
+      "description": "Summiert alle Elemente eines numerischen Iterables.",
+      "role": "expression",
+      "signature": "K16(it: expr)",
+      "params": [
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Numerisches Iterable."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "sum({it})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(K16(G1(1, 2, 3)))",
+          "python": "print(sum([1, 2, 3]))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L1",
+      "command_class": "L",
+      "number": 1,
+      "name": "eq",
+      "description": "Prüft Wertgleichheit (==).",
+      "role": "expression",
+      "signature": "L1(a: expr, b: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Ausdruck."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} == {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L1(x, 10)){ A2 }",
+          "python": "if x == 10:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L2",
+      "command_class": "L",
+      "number": 2,
+      "name": "ne",
+      "description": "Prüft Wertungleichheit (!=).",
+      "role": "expression",
+      "signature": "L2(a: expr, b: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Ausdruck."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} != {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L2(x, 0)){ A2 }",
+          "python": "if x != 0:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L3",
+      "command_class": "L",
+      "number": 3,
+      "name": "gt",
+      "description": "Prüft ob links größer als rechts ist (>).",
+      "role": "expression",
+      "signature": "L3(a: expr, b: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Ausdruck."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} > {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L3(x, 5)){ A2 }",
+          "python": "if x > 5:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L4",
+      "command_class": "L",
+      "number": 4,
+      "name": "ge",
+      "description": "Prüft ob links größer oder gleich rechts ist (>=).",
+      "role": "expression",
+      "signature": "L4(a: expr, b: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Ausdruck."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} >= {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L4(x, 5)){ A2 }",
+          "python": "if x >= 5:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L5",
+      "command_class": "L",
+      "number": 5,
+      "name": "lt",
+      "description": "Prüft ob links kleiner als rechts ist (<).",
+      "role": "expression",
+      "signature": "L5(a: expr, b: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Ausdruck."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} < {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L5(x, 5)){ A2 }",
+          "python": "if x < 5:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L6",
+      "command_class": "L",
+      "number": 6,
+      "name": "le",
+      "description": "Prüft ob links kleiner oder gleich rechts ist (<=).",
+      "role": "expression",
+      "signature": "L6(a: expr, b: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Ausdruck."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} <= {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L6(x, 5)){ A2 }",
+          "python": "if x <= 5:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L7",
+      "command_class": "L",
+      "number": 7,
+      "name": "and",
+      "description": "Logisches UND über zwei oder mehr Ausdrücke.",
+      "role": "expression",
+      "signature": "L7(a: expr, b: expr, *more: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Operand."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Operanden."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} and {b}[ and ...])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L7(L3(x, 0), L5(x, 10))){ A2 }",
+          "python": "if (x > 0) and (x < 10):\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L8",
+      "command_class": "L",
+      "number": 8,
+      "name": "or",
+      "description": "Logisches ODER über zwei oder mehr Ausdrücke.",
+      "role": "expression",
+      "signature": "L8(a: expr, b: expr, *more: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Operand."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Operanden."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} or {b}[ or ...])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L8(a, b)){ A2 }",
+          "python": "if a or b:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L9",
+      "command_class": "L",
+      "number": 9,
+      "name": "not",
+      "description": "Logische Negation (not a).",
+      "role": "expression",
+      "signature": "L9(a: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu negierender Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "(not {a})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L9(fertig)){ A2 }",
+          "python": "if not fertig:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L10",
+      "command_class": "L",
+      "number": 10,
+      "name": "in",
+      "description": "Prüft Zugehörigkeit (item in cont).",
+      "role": "expression",
+      "signature": "L10(item: expr, cont: expr)",
+      "params": [
+        {
+          "name": "item",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Gesuchtes Element."
+        },
+        {
+          "name": "cont",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Container."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({item} in {cont})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L10(N\"a\", xs)){ A2 }",
+          "python": "if \"a\" in xs:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L11",
+      "command_class": "L",
+      "number": 11,
+      "name": "not_in",
+      "description": "Prüft Nicht-Zugehörigkeit (item not in cont).",
+      "role": "expression",
+      "signature": "L11(item: expr, cont: expr)",
+      "params": [
+        {
+          "name": "item",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Gesuchtes Element."
+        },
+        {
+          "name": "cont",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Container."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({item} not in {cont})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L11(N\"z\", xs)){ A2 }",
+          "python": "if \"z\" not in xs:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L12",
+      "command_class": "L",
+      "number": 12,
+      "name": "is",
+      "description": "Prüft Objektidentität (is).",
+      "role": "expression",
+      "signature": "L12(a: expr, b: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Ausdruck."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} is {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L12(x, None)){ A2 }",
+          "python": "if x is None:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L13",
+      "command_class": "L",
+      "number": 13,
+      "name": "is_not",
+      "description": "Prüft Objekt-Nichtidentität (is not).",
+      "role": "expression",
+      "signature": "L13(a: expr, b: expr)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Ausdruck."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "({a} is not {b})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "C1(L13(x, None)){ A2 }",
+          "python": "if x is not None:\n    pass"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L14",
+      "command_class": "L",
+      "number": 14,
+      "name": "all",
+      "description": "Prüft, ob alle Elemente eines Iterables wahr sind.",
+      "role": "expression",
+      "signature": "L14(it: expr)",
+      "params": [
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterable von Wahrheitswerten."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "all({it})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(L14(G1(True, True)))",
+          "python": "print(all([True, True]))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "L15",
+      "command_class": "L",
+      "number": 15,
+      "name": "any",
+      "description": "Prüft, ob mindestens ein Element eines Iterables wahr ist.",
+      "role": "expression",
+      "signature": "L15(it: expr)",
+      "params": [
+        {
+          "name": "it",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterable von Wahrheitswerten."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "any({it})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(L15(G1(False, True)))",
+          "python": "print(any([False, True]))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M1",
+      "command_class": "M",
+      "number": 1,
+      "name": "class_def",
+      "description": "Definiert eine Klasse optional mit einer oder mehreren Basisklassen.",
+      "role": "statement",
+      "signature": "M1(name: identifier, *bases: identifier) { ... }",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Klassenname."
+        },
+        {
+          "name": "bases",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": true,
+          "description": "Optionale Basisklassen."
+        }
+      ],
+      "requires_block": true,
+      "allows_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "class {name}[({bases})]:",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erfordert zwingend einen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "M1(N\"Punkt\"){ E1(N\"__init__\", N\"self\", N\"x\"){ M4(self, N\"x\", x) } }",
+          "python": "class Punkt:\n    def __init__(self, x):\n        self.x = x"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M2",
+      "command_class": "M",
+      "number": 2,
+      "name": "instantiate",
+      "description": "Erzeugt eine neue Instanz einer Klasse.",
+      "role": "expression",
+      "signature": "M2(cls: identifier, *args: expr)",
+      "params": [
+        {
+          "name": "cls",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Klassenname."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Konstruktor-Argumente (inkl. E6-Kwargs)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{cls}({args})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "B1(N\"p\", M2(N\"Punkt\", 5))",
+          "python": "p = Punkt(5)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M3",
+      "command_class": "M",
+      "number": 3,
+      "name": "attr_get",
+      "description": "Liest ein benanntes Attribut eines Objekts.",
+      "role": "expression",
+      "signature": "M3(obj: expr, attr: identifier)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Objektausdruck."
+        },
+        {
+          "name": "attr",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Attributname."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{obj}.{attr}",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(M3(p, N\"x\"))",
+          "python": "print(p.x)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M4",
+      "command_class": "M",
+      "number": 4,
+      "name": "attr_set",
+      "description": "Setzt ein benanntes Attribut eines Objekts.",
+      "role": "statement",
+      "signature": "M4(obj: expr, attr: identifier, val: expr)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Objektausdruck."
+        },
+        {
+          "name": "attr",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Attributname."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Neuer Attributwert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{obj}.{attr} = {val}",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "M4(p, N\"x\", 10)",
+          "python": "p.x = 10"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M5",
+      "command_class": "M",
+      "number": 5,
+      "name": "method_call",
+      "description": "Ruft eine Methode auf einem Objekt auf.",
+      "role": "both",
+      "signature": "M5(obj: expr, method: identifier, *args: expr)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Objektausdruck."
+        },
+        {
+          "name": "method",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Methodenname."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Argumente (inkl. E6-Kwargs)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "{obj}.{method}({args})",
+      "error_conditions": [
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "M5(p, N\"verschiebe\", 3)",
+          "python": "p.verschiebe(3)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M6",
+      "command_class": "M",
+      "number": 6,
+      "name": "super_call",
+      "description": "Ruft eine Methode der Oberklasse über super() auf.",
+      "role": "both",
+      "signature": "M6(method: identifier, *args: expr)",
+      "params": [
+        {
+          "name": "method",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Methodenname der Basisklasse."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Argumente (inkl. E6-Kwargs)."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "super().{method}({args})",
+      "error_conditions": [
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "M6(N\"__init__\", x)",
+          "python": "super().__init__(x)"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M7",
+      "command_class": "M",
+      "number": 7,
+      "name": "isinstance",
+      "description": "Prüft, ob ein Objekt eine Instanz der angegebenen Klasse ist.",
+      "role": "expression",
+      "signature": "M7(obj: expr, cls: identifier)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu prüfendes Objekt."
+        },
+        {
+          "name": "cls",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Klassenname."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "isinstance({obj}, {cls})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(M7(p, N\"Punkt\"))",
+          "python": "print(isinstance(p, Punkt))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M8",
+      "command_class": "M",
+      "number": 8,
+      "name": "hasattr",
+      "description": "Prüft dynamisch, ob ein Objekt ein Attribut mit dem gegebenen Namen besitzt.",
+      "role": "expression",
+      "signature": "M8(obj: expr, attr: expr)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Objekt."
+        },
+        {
+          "name": "attr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Attributname als String-Ausdruck."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "hasattr({obj}, {attr})",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(M8(p, N\"x\"))",
+          "python": "print(hasattr(p, \"x\"))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M9",
+      "command_class": "M",
+      "number": 9,
+      "name": "getattr",
+      "description": "Liest ein Attribut dynamisch anhand seines Namens optional mit Standardwert.",
+      "role": "expression",
+      "signature": "M9(obj: expr, attr: expr, default?: expr)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Objekt."
+        },
+        {
+          "name": "attr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Attributname als String-Ausdruck."
+        },
+        {
+          "name": "default",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Standardwert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "getattr({obj}, {attr}[, {default}])",
+      "error_conditions": [
+        "Darf nicht als eigenständiges Statement stehen (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "F1(M9(p, N\"y\", 0))",
+          "python": "print(getattr(p, \"y\", 0))"
+        }
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "M10",
+      "command_class": "M",
+      "number": 10,
+      "name": "setattr",
+      "description": "Setzt ein Attribut dynamisch anhand seines Namens.",
+      "role": "statement",
+      "signature": "M10(obj: expr, attr: expr, val: expr)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Objekt."
+        },
+        {
+          "name": "attr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Attributname als String-Ausdruck."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Neuer Attributwert."
+        }
+      ],
+      "requires_block": false,
+      "allows_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "even_args": false,
+      "auto_imports": [],
+      "python_template": "setattr({obj}, {attr}, {val})",
+      "error_conditions": [
+        "Darf nicht in Ausdrucksposition verwendet werden (VAL002).",
+        "Erlaubt keinen Code-Block { ... } (VAL005)."
+      ],
+      "examples": [
+        {
+          "qodely": "M10(p, N\"y\", 20)",
+          "python": "setattr(p, \"y\", 20)"
+        }
+      ],
+      "status": "implemented"
+    }
+  ]
+}

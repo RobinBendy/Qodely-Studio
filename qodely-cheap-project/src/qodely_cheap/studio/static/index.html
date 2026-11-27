@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Qodely Studio — Deterministic IDE for Qodely-Cheap (Python, JavaScript & Java) with Human Mode, AI Mode, Persistent Memory, Sandbox, and Command Reference." />
+  <title>Qodely Studio — Qodely-Cheap IDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Optical Glass Lens SVG Definitions (used exclusively by Frutiger Aero themes) -->
+  <svg class="aero-svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <!-- Primary Capsule Optical Glass Lens Filter (Horizontal Pills: Mode Switcher & Subtabs) -->
+      <filter
+        id="aero-glass-lens-filter"
+        x="0"
+        y="0"
+        width="1"
+        height="1"
+        filterUnits="objectBoundingBox"
+        primitiveUnits="userSpaceOnUse"
+        color-interpolation-filters="sRGB"
+      >
+        <feImage
+          id="aero-lens-map-pill"
+          href=""
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          preserveAspectRatio="none"
+          result="dispMap"
+        />
+        <!-- Red channel: strongest inward refraction (warm Red/Yellow outer bevel fringe) -->
+        <feDisplacementMap
+          id="aero-lens-disp-r"
+          in="SourceGraphic"
+          in2="dispMap"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="rawR"
+        />
+        <feColorMatrix
+          in="rawR"
+          type="matrix"
+          values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1"
+          result="chanR"
+        />
+        <!-- Green channel: nominal optical refraction -->
+        <feDisplacementMap
+          id="aero-lens-disp-g"
+          in="SourceGraphic"
+          in2="dispMap"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="rawG"
+        />
+        <feColorMatrix
+          in="rawG"
+          type="matrix"
+          values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1"
+          result="chanG"
+        />
+        <!-- Blue channel: gentler inward refraction (Blue/Violet inner bevel fringe) -->
+        <feDisplacementMap
+          id="aero-lens-disp-b"
+          in="SourceGraphic"
+          in2="dispMap"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="rawB"
+        />
+        <feColorMatrix
+          in="rawB"
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1"
+          result="chanB"
+        />
+        <!-- Sum RGB at alpha=1, then restore exact premultiplied source alpha (fixes Light Aero gray washout) -->
+        <feComposite in="chanR" in2="chanG" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rg" />
+        <feComposite in="rg" in2="chanB" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rgbFull" />
+        <feComposite in="rgbFull" in2="rawG" operator="in" result="rgbOut" />
+      </filter>
+
+      <!-- Aspect-Tailored Row Optical Glass Lens Filter (Sidebar Nav & History Rows) -->
+      <filter
+        id="aero-glass-lens-row-filter"
+        x="0"
+        y="0"
+        width="1"
+        height="1"
+        filterUnits="objectBoundingBox"
+        primitiveUnits="userSpaceOnUse"
+        color-interpolation-filters="sRGB"
+      >
+        <feImage
+          id="aero-lens-map-row"
+          href=""
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          preserveAspectRatio="none"
+          result="rowMap"
+        />
+        <feDisplacementMap
+          id="aero-lens-row-disp-r"
+          in="SourceGraphic"
+          in2="rowMap"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="rowRawR"
+        />
+        <feColorMatrix
+          in="rowRawR"
+          type="matrix"
+          values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1"
+          result="rowChanR"
+        />
+        <feDisplacementMap
+          id="aero-lens-row-disp-g"
+          in="SourceGraphic"
+          in2="rowMap"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="rowRawG"
+        />
+        <feColorMatrix
+          in="rowRawG"
+          type="matrix"
+          values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1"
+          result="rowChanG"
+        />
+        <feDisplacementMap
+          id="aero-lens-row-disp-b"
+          in="SourceGraphic"
+          in2="rowMap"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="rowRawB"
+        />
+        <feColorMatrix
+          in="rowRawB"
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1"
+          result="rowChanB"
+        />
+        <feComposite in="rowChanR" in2="rowChanG" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rowRg" />
+        <feComposite in="rowRg" in2="rowChanB" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rowRgbFull" />
+        <feComposite in="rowRgbFull" in2="rowRawG" operator="in" result="rowOut" />
+      </filter>
+
+      <!-- Circular Convex Lens Shockwave Filter (5x Brand Logo Aero Unlock Ripple) -->
+      <filter
+        id="aero-glass-lens-ring-filter"
+        x="0"
+        y="0"
+        width="1"
+        height="1"
+        filterUnits="objectBoundingBox"
+        primitiveUnits="userSpaceOnUse"
+        color-interpolation-filters="sRGB"
+      >
+        <feImage
+          id="aero-lens-map-ring"
+          href=""
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          preserveAspectRatio="none"
+          result="ringMap"
+        />
+        <feDisplacementMap
+          id="aero-lens-ring-disp-r"
+          in="SourceGraphic"
+          in2="ringMap"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="ringRawR"
+        />
+        <feColorMatrix
+          in="ringRawR"
+          type="matrix"
+          values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1"
+          result="ringChanR"
+        />
+        <feDisplacementMap
+          id="aero-lens-ring-disp-g"
+          in="SourceGraphic"
+          in2="ringMap"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="ringRawG"
+        />
+        <feColorMatrix
+          in="ringRawG"
+          type="matrix"
+          values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1"
+          result="ringChanG"
+        />
+        <feDisplacementMap
+          id="aero-lens-ring-disp-b"
+          in="SourceGraphic"
+          in2="ringMap"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="ringRawB"
+        />
+        <feColorMatrix
+          in="ringRawB"
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1"
+          result="ringChanB"
+        />
+        <feComposite in="ringChanR" in2="ringChanG" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="ringRg" />
+        <feComposite in="ringRg" in2="ringChanB" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="ringRgbFull" />
+        <feComposite in="ringRgbFull" in2="ringRawG" operator="in" result="ringOut" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="studio-shell">
+    <!-- Header -->
+    <header class="studio-header" role="banner">
+      <div class="header-left">
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="icon-btn sidebar-toggle-btn"
+          aria-label="Toggle sidebar"
+          aria-expanded="true"
+          aria-controls="studio-sidebar"
+          title="Toggle sidebar"
+          data-i18n-aria-label="header.toggleSidebar"
+          data-i18n-title="header.toggleSidebar"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <line x1="9" y1="4" x2="9" y2="20" />
+          </svg>
+        </button>
+
+        <div class="brand" id="brand-logo">
+          <div class="brand-mark-wrap" aria-hidden="true">
+            <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path d="M8.5 8.5L5.5 12L8.5 15.5M15.5 8.5L18.5 12L15.5 15.5M13.2 7.5L10.8 16.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">Qodely Studio</h1>
+            <span id="header-version" class="brand-version">v0.1.1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="mode-switcher" role="group" aria-label="Target mode selector" data-i18n-aria-label="header.modeSwitcherAria" id="mode-switcher">
+          <div class="mode-active-track" id="mode-active-track">
+            <span class="mode-sliding-pill" id="mode-sliding-pill" aria-hidden="true"></span>
+            <button type="button" class="mode-chip is-implemented is-active" data-mode="python" aria-pressed="true" title="Python — Active (v0.1.1)">
+              <span class="mode-dot" aria-hidden="true"></span>
+              <span>Python</span>
+            </button>
+            <button type="button" class="mode-chip is-implemented" data-mode="javascript" aria-pressed="false" title="JavaScript — Active (v0.1.1 MVP)">
+              <span class="mode-dot" aria-hidden="true"></span>
+              <span>JavaScript</span>
+            </button>
+            <button type="button" class="mode-chip is-implemented" data-mode="java" aria-pressed="false" title="Java — Active (v0.1.1 MVP)">
+              <span class="mode-dot" aria-hidden="true"></span>
+              <span>Java</span>
+            </button>
+          </div>
+          <span class="mode-divider" aria-hidden="true"></span>
+          <div class="mode-planned-group" aria-label="Planned target modes" data-i18n-aria-label="header.plannedModesAria">
+            <button type="button" class="mode-chip is-disabled" data-mode="csharp" disabled aria-disabled="true" title="C# — Planned (not implemented)">
+              <span>C#</span>
+              <span class="mode-state" data-i18n="mode.plannedBadge">Planned</span>
+            </button>
+            <button type="button" class="mode-chip is-disabled" data-mode="cpp" disabled aria-disabled="true" title="C++ — Planned (not implemented)">
+              <span>C++</span>
+              <span class="mode-state" data-i18n="mode.plannedBadge">Planned</span>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-open-settings"
+          class="settings-gear-btn"
+          aria-label="Open settings"
+          aria-haspopup="dialog"
+          aria-controls="settings-modal"
+          title="Settings"
+          data-i18n-aria-label="header.openSettings"
+          data-i18n-title="header.settings"
+        >
+          <svg class="gear-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Studio Body: Left Sidebar + Right Main Area -->
+    <div class="studio-body">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Left Sidebar (HISTORY + Navigation + Memory Indicator) -->
+      <aside id="studio-sidebar" class="studio-sidebar" aria-label="History and studio navigation" data-i18n-aria-label="sidebar.aria">
+        <!-- Top: Rounded HISTORY Panel -->
+        <section class="verlauf-card" aria-labelledby="verlauf-heading">
+          <div class="verlauf-header">
+            <div class="verlauf-title-row">
+              <h2 id="verlauf-heading" class="verlauf-title" data-i18n="history.title">HISTORY</h2>
+              <span id="verlauf-count" class="verlauf-count tabular-num">0</span>
+            </div>
+            <div class="verlauf-actions">
+              <button
+                type="button"
+                id="btn-new-chat"
+                class="verlauf-action-btn is-primary"
+                title="Start a new blank chat and .QC workspace"
+                data-i18n="history.newBtn"
+                data-i18n-title="history.newTitle"
+              >
+                + New
+              </button>
+              <button
+                type="button"
+                id="btn-history-clear"
+                class="verlauf-action-btn"
+                title="Remove all history entries"
+                data-i18n="history.clearBtn"
+                data-i18n-title="history.clearTitle"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div id="history-list" class="history-list" role="list" aria-label="Saved chats and code sessions" data-i18n-aria-label="history.listAria">
+            <span id="history-active-indicator" class="history-active-indicator" aria-hidden="true"></span>
+            <div id="history-empty" class="history-empty" data-i18n="history.empty">
+              No chats yet. Click “+ New” or start typing in the editor.
+            </div>
+          </div>
+        </section>
+
+        <!-- Middle: Navigation List -->
+        <nav class="sidebar-nav" id="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="nav.aria">
+          <span id="sidebar-nav-indicator" class="sidebar-nav-indicator" aria-hidden="true"></span>
+          <button
+            type="button"
+            id="nav-workspace"
+            class="sidebar-nav-item nav-tab is-active"
+            data-view="workspace"
+            aria-current="page"
+          >
+            <svg class="sidebar-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span class="sidebar-nav-text">
+              <span class="sidebar-nav-label" data-i18n="nav.workspace">Workspace</span>
+              <span class="sidebar-nav-sub" id="nav-workspace-sub">.QC → .PY</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="nav-ai"
+            class="sidebar-nav-item nav-tab"
+            data-view="ai"
+          >
+            <svg class="sidebar-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+              <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+            </svg>
+            <span class="sidebar-nav-text">
+              <span class="sidebar-nav-label" data-i18n="nav.ai">AI Mode</span>
+              <span class="sidebar-nav-sub" data-i18n="nav.aiSub">Assistant</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="nav-docs"
+            class="sidebar-nav-item nav-tab"
+            data-view="docs"
+          >
+            <svg class="sidebar-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span class="sidebar-nav-text">
+              <span class="sidebar-nav-label" data-i18n="nav.docs">Documentation</span>
+              <span class="sidebar-nav-sub" data-i18n="nav.docsSub">Commands (N, A–M)</span>
+            </span>
+          </button>
+
+          <div class="sidebar-nav-divider" aria-hidden="true"></div>
+
+          <button
+            type="button"
+            id="btn-new-draft"
+            class="sidebar-nav-item sidebar-action-item"
+            title="Start a new empty .QC draft"
+            data-i18n-title="nav.newDraftTitle"
+          >
+            <svg class="sidebar-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="18" x2="12" y2="12" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+            </svg>
+            <span class="sidebar-nav-text">
+              <span class="sidebar-nav-label" data-i18n="nav.newDraft">New Draft</span>
+              <span class="sidebar-nav-sub" data-i18n="nav.newDraftSub">Empty .QC editor</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-toggle-split"
+            class="sidebar-nav-item sidebar-action-item"
+            title="Switch split layout between Top/Bottom and Left/Right"
+            data-i18n-title="nav.flipSplitTitle"
+          >
+            <svg class="sidebar-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+            </svg>
+            <span class="sidebar-nav-text">
+              <span class="sidebar-nav-label" data-i18n="nav.flipSplit">Flip Split</span>
+              <span class="sidebar-nav-sub" id="split-orientation-label" data-i18n="split.verticalShort">Top / Bottom</span>
+            </span>
+          </button>
+        </nav>
+
+        <!-- Bottom Stack: Persistent Memory Indicator + Licenses Button -->
+        <div class="sidebar-bottom-stack">
+          <div
+            class="sidebar-memory-footer"
+            id="memory-status-indicator"
+            role="status"
+            aria-live="polite"
+            title="Persistent storage for history, draft, and settings"
+            data-i18n-title="memory.footerTitle"
+          >
+            <span class="memory-status-dot is-saved" id="memory-status-dot" aria-hidden="true"></span>
+            <div class="memory-status-text">
+              <span id="memory-status-label" class="memory-status-label" data-i18n="memory.autoSaved">Auto-saved</span>
+              <span id="memory-status-time" class="memory-status-time tabular-num" data-i18n="memory.ready">Persistent ready</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="btn-open-licenses"
+            class="licenses-nav-btn"
+            aria-haspopup="dialog"
+            aria-controls="licenses-modal"
+            aria-label="Open Licenses and Legal Policies"
+            title="View proprietary license, EULA, privacy, AI security, NDA & third-party notices"
+            data-i18n-aria-label="licenses.navAria"
+            data-i18n-title="licenses.navTitle"
+          >
+            <span class="licenses-nav-left">
+              <svg class="licenses-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <span class="licenses-nav-label" data-i18n="licenses.navBtn">Licenses</span>
+            </span>
+            <span class="licenses-nav-badge" data-i18n="licenses.rightsBadge">All Rights Reserved</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Right -->
+      <main class="studio-main" id="studio-main">
+        <!-- Workspace + Docked AI Copilot Split Stage -->
+        <div class="workspace-copilot-stage" id="workspace-copilot-stage">
+          <!-- ================================================================= -->
+          <!-- VIEW 1: WORKSPACE (.QC top / .PY or .JS bottom)                   -->
+          <!-- ================================================================= -->
+          <section id="view-workspace" class="studio-view is-active" aria-label="Workspace">
+            <div class="workspace-grid is-vertical" id="workspace-grid">
+              <!-- Top Pane: .QC Editor -->
+              <div class="pane pane-editor" id="pane-editor">
+                <div class="pane-toolbar">
+                  <div class="toolbar-group">
+                    <span class="pane-ext-badge is-qc" id="editor-ext-badge">.QC</span>
+                    <span class="pane-label">Qodely-Cheap</span>
+                    <label class="sr-only" for="example-select" data-i18n="workspace.loadExampleAria">Load example program</label>
+                    <select id="example-select" class="studio-select" title="Load a sample program into the editor" data-i18n-title="workspace.loadExampleTitle">
+                      <option value="">Load example…</option>
+                    </select>
+                  </div>
+
+                  <div class="toolbar-actions">
+                    <button
+                      type="button"
+                      id="btn-toggle-coding-help"
+                      class="btn btn-secondary btn-coding-help"
+                      aria-expanded="false"
+                      aria-controls="coding-help-drawer"
+                      title="Toggle quick syntax help & command finder (F1 or Ctrl+/)"
+                      data-i18n-title="assist.helpToggleTitle"
+                    >
+                      <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                      </svg>
+                      <span data-i18n="assist.helpBtn">Help</span>
+                    </button>
+                    <button type="button" id="btn-validate" class="btn btn-secondary" title="Validate source code (lexer, parser, validator)" data-i18n="workspace.validate" data-i18n-title="workspace.validateTitle">
+                      Validate
+                    </button>
+                    <button type="button" id="btn-transpile" class="btn btn-primary" title="Deterministically transpile (Ctrl+Enter)" data-i18n="workspace.transpile">
+                      Transpile
+                    </button>
+                    <button type="button" id="btn-run" class="btn btn-accent" title="Run valid Python code inside the isolated sandbox" data-i18n="workspace.runSandbox">
+                      Run in Sandbox
+                    </button>
+                    <button type="button" id="btn-toggle-export" class="btn btn-secondary" aria-expanded="false" aria-controls="export-drawer" title="Export target code as .py">
+                      Export .py
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Collapsible Export Drawer -->
+                <div id="export-drawer" class="export-drawer" hidden>
+                  <div class="export-drawer-inner">
+                    <div class="export-row">
+                      <label class="field-inline" for="export-filename">
+                        <span data-i18n="export.filename">Filename</span>
+                        <input type="text" id="export-filename" class="studio-input" value="program.py" placeholder="program.py" spellcheck="false" />
+                      </label>
+
+                      <label class="checkbox-inline" for="export-protect">
+                        <input type="checkbox" id="export-protect" checked />
+                        <span data-i18n="export.overwriteProtect">Overwrite protection active</span>
+                      </label>
+
+                      <div class="export-buttons">
+                        <button type="button" id="btn-export-server" class="btn btn-primary btn-sm" data-i18n="export.saveServer">
+                          Save to server
+                        </button>
+                        <button type="button" id="btn-export-download" class="btn btn-secondary btn-sm">
+                          Download .py
+                        </button>
+                      </div>
+                    </div>
+                    <div id="export-feedback" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+                  </div>
+                </div>
+
+                <!-- Live Coding Assist Ribbon: Signature Help + Context-Aware Suggestions -->
+                <div id="coding-assist-bar" class="coding-assist-bar" role="region" aria-label="Coding help and suggestions" data-i18n-aria-label="assist.barAria">
+                  <div id="coding-assist-content" class="coding-assist-content"></div>
+                  <div class="coding-assist-actions">
+                    <button type="button" id="btn-assist-example" class="assist-mini-btn" hidden data-i18n="assist.insertExample">
+                      Insert example
+                    </button>
+                    <button type="button" id="btn-assist-docs" class="assist-mini-btn" hidden data-i18n="assist.openDocs">
+                      Docs
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Collapsible Quick Help & Natural-Language Command Finder -->
+                <div id="coding-help-drawer" class="coding-help-drawer" role="region" aria-label="Quick command help" data-i18n-aria-label="assist.drawerAria" hidden>
+                  <div class="coding-help-head">
+                    <div class="coding-help-search-wrap">
+                      <svg class="coding-help-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      </svg>
+                      <input
+                        type="search"
+                        id="coding-help-search"
+                        class="studio-input coding-help-search"
+                        placeholder="Search by goal or ID (e.g. print, loop, if, class, list, F1)…"
+                        data-i18n-placeholder="assist.searchPlaceholder"
+                        autocomplete="off"
+                      />
+                    </div>
+                    <div id="coding-help-classes" class="coding-help-classes" role="group" aria-label="Filter by command class" data-i18n-aria-label="assist.classFilterAria"></div>
+                    <button type="button" id="btn-close-coding-help" class="btn-icon btn-icon-sm" aria-label="Close quick help" data-i18n-aria-label="assist.closeHelpAria" title="Close (Esc)" data-i18n-title="assist.closeHelpTitle">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="coding-help-rules" aria-label="Core syntax rules" data-i18n-aria-label="assist.rulesAria">
+                    <span class="help-rule-chip" data-i18n-html="assist.ruleN"><code>N"text"</code> for text/names — never numbers</span>
+                    <span class="help-rule-chip" data-i18n-html="assist.ruleNum">Numbers directly: <code>42</code>, <code>3.14</code></span>
+                    <span class="help-rule-chip" data-i18n-html="assist.ruleInterp">Interpolation: <code>N"Hi {name}"</code></span>
+                    <span class="help-rule-chip" data-i18n-html="assist.ruleBlock">Blocks: <code>C1(x &gt; 0) { ... }</code></span>
+                  </div>
+                  <div id="coding-help-list" class="coding-help-list" role="list"></div>
+                </div>
+
+                <!-- Code Editor with Line Numbers, Syntax Overlay & Autocomplete -->
+                <div class="editor-container" id="editor-container">
+                  <div id="editor-gutter" class="editor-gutter" aria-hidden="true"></div>
+                  <div class="editor-stage" id="editor-stage">
+                    <pre id="editor-highlight" class="editor-highlight" aria-hidden="true"><code id="editor-highlight-code"></code></pre>
+                    <textarea
+                      id="editor-input"
+                      class="editor-textarea"
+                      spellcheck="false"
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="off"
+                      wrap="off"
+                      aria-label="Qodely-Cheap source code editor"
+                      data-i18n-aria-label="editor.aria"
+                      placeholder='# Enter Qodely-Cheap (.QC) code, e.g.:&#10;F1(N"Hello World")'
+                      data-i18n-placeholder="editor.placeholder"
+                    ></textarea>
+
+                    <!-- Autocomplete Popup -->
+                    <div id="autocomplete-popup" class="autocomplete-popup" role="listbox" aria-label="Command suggestions" data-i18n-aria-label="ac.aria" hidden>
+                      <div id="autocomplete-list" class="autocomplete-list"></div>
+                      <div id="autocomplete-detail" class="autocomplete-detail" hidden></div>
+                      <div class="autocomplete-footer">
+                        <span data-i18n="ac.select">↑↓ Select</span>
+                        <span data-i18n="ac.insert">Enter / Tab Insert</span>
+                        <span data-i18n="ac.close">Esc Close</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Editor Statusbar -->
+                <div class="pane-statusbar">
+                  <div class="status-left">
+                    <span id="editor-cursor" class="tabular-num">Line 1, Col 1</span>
+                    <span class="status-sep" aria-hidden="true">·</span>
+                    <span id="editor-lines" class="tabular-num">1 line</span>
+                    <span class="status-sep" aria-hidden="true">·</span>
+                    <span id="editor-auto-state">Live transpile: On</span>
+                  </div>
+                  <div class="status-right">
+                    <span id="editor-compression-compact" class="compression-compact is-neutral tabular-num" title="Live character comparison between Qodely-Cheap and target language" data-i18n-title="comp.compactTitle" hidden></span>
+                    <span class="shortcut-hint" data-i18n="editor.shortcuts">Ctrl+Space Suggestions · Ctrl+Enter Transpile</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Draggable Split-Pane Resizer -->
+              <div
+                id="workspace-resizer"
+                class="workspace-resizer"
+                role="separator"
+                aria-orientation="horizontal"
+                aria-label="Split divider between .QC editor and target output — drag to resize, double-click for 50/50"
+                data-i18n-aria-label="split.resizerAria"
+                aria-valuemin="30"
+                aria-valuemax="70"
+                aria-valuenow="52"
+                tabindex="0"
+                title="Drag to resize · Double-click for 50/50"
+                data-i18n-title="split.resizerTitle"
+              >
+                <span class="resizer-grip" aria-hidden="true"></span>
+              </div>
+
+              <!-- Bottom Pane: .PY / .JS Target Code, Sandbox & Diagnostics -->
+              <div class="pane pane-output" id="pane-output">
+                <div class="pane-toolbar output-toolbar">
+                  <div class="toolbar-group output-head-group">
+                    <span class="pane-ext-badge is-target" id="output-ext-badge">.PY</span>
+                    <div class="subtab-bar" id="output-subtab-bar" role="tablist" aria-label="Output views" data-i18n-aria-label="output.tabsAria">
+                      <span id="subtab-indicator" class="subtab-indicator" aria-hidden="true"></span>
+                      <button type="button" id="out-tab-python" class="subtab is-active" role="tab" aria-selected="true" aria-controls="panel-python" data-outtab="python">
+                        Python Code
+                      </button>
+                      <button type="button" id="out-tab-sandbox" class="subtab" role="tab" aria-selected="false" aria-controls="panel-sandbox" data-outtab="sandbox" data-i18n="output.tabSandbox">
+                        Sandbox Output
+                      </button>
+                      <button type="button" id="out-tab-diagnostics" class="subtab" role="tab" aria-selected="false" aria-controls="panel-diagnostics" data-outtab="diagnostics">
+                        <span data-i18n="output.tabDiagnostics">Diagnostics</span>
+                        <span id="diag-count-badge" class="count-badge is-neutral tabular-num">0</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="toolbar-actions">
+                    <span id="transpile-status-pill" class="status-pill is-idle" data-i18n="status.ready">Ready</span>
+                    <button type="button" id="btn-copy-python" class="btn btn-secondary btn-sm" title="Copy generated target code to clipboard" data-i18n="output.copy">
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Live Compression Meter -->
+                <div id="compression-bar" class="compression-strip" aria-label="Live compression comparison" data-i18n-aria-label="comp.aria">
+                  <div class="compression-counts tabular-num">
+                    <span id="compression-qodely" class="comp-metric">Qodely: —</span>
+                    <span class="comp-vs" aria-hidden="true">vs</span>
+                    <span id="compression-target" class="comp-metric">Python: —</span>
+                  </div>
+                  <div class="compression-meter-wrap" aria-hidden="true">
+                    <div class="compression-track">
+                      <div id="compression-bar-fill" class="compression-bar-fill is-neutral" style="width: 0%"></div>
+                    </div>
+                  </div>
+                  <span id="compression-delta" class="compression-delta is-neutral tabular-num">—</span>
+                </div>
+
+                <!-- Output Panel 1: Generated Target Code -->
+                <div id="panel-python" class="output-panel is-active" role="tabpanel" aria-labelledby="out-tab-python">
+                  <div id="python-empty-state" class="empty-state">
+                    <p id="output-empty-title" class="empty-title">No Python code generated yet</p>
+                    <p id="output-empty-desc" class="empty-desc">Write Qodely-Cheap code in the .QC editor or load an example and click “Transpile”.</p>
+                  </div>
+                  <div id="python-code-wrap" class="code-viewer" hidden>
+                    <div id="python-gutter" class="code-viewer-gutter tabular-num" aria-hidden="true"></div>
+                    <pre class="code-viewer-pre"><code id="python-output-code"></code></pre>
+                  </div>
+                </div>
+
+                <!-- Output Panel 2: Sandbox Execution -->
+                <div id="panel-sandbox" class="output-panel" role="tabpanel" aria-labelledby="out-tab-sandbox">
+                  <div id="sandbox-mode-notice" class="mode-notice" role="status" data-i18n-html="sandbox.jsNotice" hidden>
+                    <strong>JavaScript mode notice:</strong> The isolated execution sandbox is currently only available in <strong>Python mode</strong>. Switch to “Python” in the header to run code in isolation.
+                  </div>
+
+                  <div class="sandbox-controls">
+                    <div class="sandbox-input-row">
+                      <label class="field-stack" for="sandbox-stdin">
+                        <span class="field-label" data-i18n="sandbox.stdinLabel">Standard input (stdin, optional)</span>
+                        <textarea id="sandbox-stdin" class="studio-textarea studio-textarea-sm" rows="2" placeholder="Optional input lines for F2 (input)…" data-i18n-placeholder="sandbox.stdinPlaceholder"></textarea>
+                      </label>
+                    </div>
+                    <div class="sandbox-options-row">
+                      <label class="checkbox-inline" for="sandbox-allow-files">
+                        <input type="checkbox" id="sandbox-allow-files" />
+                        <span data-i18n="sandbox.allowFiles">Allow file access inside isolated sandbox directory</span>
+                      </label>
+                      <button type="button" id="btn-run-panel" class="btn btn-accent btn-sm" data-i18n="sandbox.runBtn">
+                        Run
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="sandbox-empty-state" class="empty-state">
+                    <p class="empty-title" data-i18n="sandbox.emptyTitle">Isolated Python sandbox ready</p>
+                    <p class="empty-desc" data-i18n="sandbox.emptyDesc">Click “Run in Sandbox” to execute valid Python code with AST security checks, resource limits, and timeout.</p>
+                  </div>
+
+                  <div id="sandbox-result-wrap" class="sandbox-results" hidden>
+                    <div class="sandbox-meta-bar">
+                      <span id="sandbox-status-pill" class="status-pill is-idle">—</span>
+                      <span id="sandbox-exit-code" class="meta-item tabular-num">Exit code: —</span>
+                      <span id="sandbox-duration" class="meta-item tabular-num">Duration: —</span>
+                    </div>
+
+                    <div id="sandbox-security-alert" class="security-alert" role="alert" hidden>
+                      <div class="security-alert-title" data-i18n="sandbox.securityTriggered">Security policy triggered</div>
+                      <ul id="sandbox-findings-list" class="findings-list"></ul>
+                    </div>
+
+                    <div class="console-block">
+                      <div class="console-header">stdout</div>
+                      <pre id="sandbox-stdout" class="console-pre"></pre>
+                    </div>
+
+                    <div class="console-block">
+                      <div class="console-header">stderr</div>
+                      <pre id="sandbox-stderr" class="console-pre console-pre-err"></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Output Panel 3: Diagnostics -->
+                <div id="panel-diagnostics" class="output-panel" role="tabpanel" aria-labelledby="out-tab-diagnostics">
+                  <div id="diagnostics-empty" class="empty-state">
+                    <p class="empty-title" data-i18n="diag.emptyTitle">No errors or warnings</p>
+                    <p class="empty-desc" data-i18n="diag.emptyDesc">The current source code has no lexer, parser, validator, or transpiler diagnostics.</p>
+                  </div>
+                  <ul id="diagnostics-list" class="diagnostics-list" hidden></ul>
+                </div>
+
+                <!-- Compact Diagnostic Strip on Errors -->
+                <div id="workspace-error-bar" class="workspace-error-bar" hidden>
+                  <button type="button" id="btn-open-diagnostics" class="error-bar-trigger">
+                    <span id="error-bar-summary"></span>
+                    <span class="error-bar-link" data-i18n="diag.viewLink">View diagnostics →</span>
+                  </button>
+                  <button type="button" id="btn-error-quickfix" class="error-bar-quickfix" hidden></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Draggable Resizer between Workspace and AI Copilot Dock -->
+          <div
+            id="copilot-resizer"
+            class="copilot-resizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize divider between Workspace and AI Copilot — drag to resize, double-click to reset"
+            data-i18n-aria-label="ai.resizerAria"
+            aria-valuemin="320"
+            aria-valuemax="640"
+            aria-valuenow="400"
+            tabindex="0"
+            title="Drag to resize · Double-click to reset"
+            data-i18n-title="ai.resizerTitle"
+            hidden
+          >
+            <span class="copilot-resizer-grip" aria-hidden="true"></span>
+          </div>
+
+          <!-- ================================================================= -->
+          <!-- VIEW 2: AI MODE — Docked Copilot Chat Panel (Right Split)         -->
+          <!-- ================================================================= -->
+          <aside id="view-ai" class="studio-view copilot-dock" aria-label="AI Copilot" data-i18n-aria-label="ai.dockAria" hidden>
+            <div class="copilot-dock-inner">
+              <!-- Compact Copilot Header -->
+              <div class="copilot-header">
+                <div class="copilot-header-top">
+                  <div class="copilot-title-group">
+                    <span class="copilot-spark-badge" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                        <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+                      </svg>
+                    </span>
+                    <h2 class="copilot-title" data-i18n="ai.copilotTitle">AI Copilot</h2>
+                    <span id="ai-target-mode-badge" class="status-pill is-ok">Python</span>
+                  </div>
+
+                  <div class="copilot-header-actions">
+                    <button
+                      type="button"
+                      id="btn-ai-toggle-config"
+                      class="copilot-icon-btn"
+                      aria-expanded="false"
+                      aria-controls="ai-config-drawer"
+                      aria-label="Toggle AI model and API key settings"
+                      title="Model, Base URL & API key"
+                      data-i18n-aria-label="ai.toggleConfigAria"
+                      data-i18n-title="ai.toggleConfigTitle"
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-ai-clear-history"
+                      class="copilot-text-btn"
+                      title="Clear conversation memory"
+                      data-i18n="ai.clearBtnShort"
+                      data-i18n-title="ai.clearHistory"
+                    >
+                      Clear
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-ai-close"
+                      class="copilot-icon-btn"
+                      aria-label="Close AI Copilot and return to Workspace"
+                      title="Close AI Copilot"
+                      data-i18n-aria-label="ai.closeAria"
+                      data-i18n-title="ai.closeTitle"
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="copilot-header-provider">
+                  <label class="sr-only" for="ai-provider" data-i18n="ai.provider">Provider</label>
+                  <select id="ai-provider" class="studio-select copilot-provider-select" aria-label="AI Provider" data-i18n-aria-label="ai.provider">
+                    <option value="mock">Mock Offline (deterministic test provider)</option>
+                    <option value="ollama">Ollama Local (no API key)</option>
+                    <option value="groq">Groq Cloud (Llama / Qwen)</option>
+                    <option value="freellm">FreeLLM (no API key)</option>
+                    <option value="openrouter">OpenRouter (multi-model)</option>
+                    <option value="gemini">Google Gemini</option>
+                    <option value="deepseek">DeepSeek API</option>
+                    <option value="mistral">Mistral AI</option>
+                    <option value="api">OpenAI-compatible API (custom)</option>
+                  </select>
+                </div>
+                <p class="copilot-provider-meta" id="ai-active-provider-summary">Active provider: loading…</p>
+              </div>
+
+              <!-- Collapsible Model / Base URL / Saved API Key Drawer -->
+              <div id="ai-config-drawer" class="copilot-config-drawer" aria-label="AI Mode connection settings" data-i18n-aria-label="ai.sidebarAria" hidden>
+                <div class="copilot-config-drawer-inner">
+                  <form id="ai-quick-config-form" class="form-stack copilot-config-form">
+                    <label class="field-stack" for="ai-model">
+                      <span class="field-label" data-i18n="ai.model">Model</span>
+                      <input type="text" id="ai-model" class="studio-input" placeholder="e.g. qwen2.5-coder:7b" spellcheck="false" />
+                    </label>
+
+                    <label class="field-stack" for="ai-base-url">
+                      <span class="field-label" data-i18n="ai.baseUrl">Base URL</span>
+                      <input type="url" id="ai-base-url" class="studio-input" placeholder="http://localhost:11434" spellcheck="false" />
+                    </label>
+
+                    <div class="field-stack">
+                      <label class="field-label" for="ai-session-key" id="ai-session-key-label">API Key (saved locally on this device)</label>
+                      <input type="password" id="ai-session-key" class="studio-input" autocomplete="off" placeholder="Enter API key to save locally…" />
+                      <div class="saved-key-bar" id="ai-sidebar-saved-key-bar" hidden>
+                        <span id="ai-sidebar-saved-key-badge" class="saved-key-badge"></span>
+                        <button type="button" id="btn-ai-clear-saved-key" class="btn-link-danger" data-i18n="ai.removeSavedKey">Remove saved key</button>
+                      </div>
+                      <span class="field-help" id="ai-session-key-help">Saved locally on this device in a private vault — never shown in plaintext.</span>
+                    </div>
+
+                    <div class="button-row">
+                      <button type="submit" id="btn-ai-apply-config" class="btn btn-primary btn-sm" data-i18n="common.save">Save</button>
+                      <button type="button" id="btn-ai-test-sidebar" class="btn btn-secondary btn-sm" data-i18n="ai.testConnection">Test connection</button>
+                    </div>
+
+                    <div id="ai-sidebar-status" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+                  </form>
+
+                  <div class="copilot-pipeline-strip" aria-label="Deterministic processing pipeline" data-i18n-aria-label="ai.pipelineAria">
+                    <span class="pipe-node" data-i18n="ai.stepTask">Task</span>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <span class="pipe-node" data-i18n="ai.stepAi">AI</span>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <span class="pipe-node">.QC</span>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <span class="pipe-node">Validator</span>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <span class="pipe-node" data-i18n="ai.stepTarget">Target</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scrollable Chat History -->
+              <div id="ai-history" class="ai-history copilot-history" role="log" aria-live="polite" aria-label="AI Copilot conversation" data-i18n-aria-label="ai.historyAria">
+                <div class="empty-state copilot-empty-state" id="ai-empty-state">
+                  <div class="copilot-empty-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                      <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+                    </svg>
+                  </div>
+                  <p class="empty-title" data-i18n="ai.emptyTitle">Ask AI Copilot</p>
+                  <p class="empty-desc" data-i18n="ai.emptyDesc">Describe a task or edit for the .QC editor on the left. Generated code is validated deterministically and can be applied in one click.</p>
+
+                  <div class="copilot-starters" aria-label="Quick Prompts" data-i18n-aria-label="ai.quickPrompts">
+                    <button
+                      type="button"
+                      class="preset-btn copilot-starter-btn"
+                      data-prompt="Print 'Hello from AI Mode' to the console."
+                      data-i18n="ai.presetHello"
+                      data-i18n-prompt="ai.presetHelloPrompt"
+                    >
+                      Print Hello World
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-btn copilot-starter-btn"
+                      data-prompt="Add two numbers 15 and 27 and print the result."
+                      data-i18n="ai.presetAdd"
+                      data-i18n-prompt="ai.presetAddPrompt"
+                    >
+                      Add two numbers
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-btn copilot-starter-btn"
+                      data-prompt="Use a loop to print the numbers from 1 to 5."
+                      data-i18n="ai.presetLoop"
+                      data-i18n-prompt="ai.presetLoopPrompt"
+                    >
+                      Loop from 1 to 5
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-btn copilot-starter-btn"
+                      data-prompt="Define a function add(a, b), call it with 4 and 6, and print the result."
+                      data-i18n="ai.presetFunc"
+                      data-i18n-prompt="ai.presetFuncPrompt"
+                    >
+                      Define &amp; call a function
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Docked Bottom Follow-Up Chips & Chat Composer -->
+              <div class="copilot-footer">
+                <div id="ai-followup-chips" class="ai-followup-bar copilot-followups" aria-label="Quick follow-up instructions" data-i18n-aria-label="ai.followupAria">
+                  <button
+                    type="button"
+                    class="followup-chip"
+                    data-followup="Add clean error handling (try/except or try/catch) for the code."
+                    data-i18n="ai.followupError"
+                    data-i18n-followup="ai.followupErrorPrompt"
+                  >
+                    + Error handling
+                  </button>
+                  <button
+                    type="button"
+                    class="followup-chip"
+                    data-followup="Make the Qodely-Cheap code even more compact and concise."
+                    data-i18n="ai.followupShorter"
+                    data-i18n-followup="ai.followupShorterPrompt"
+                  >
+                    Make shorter
+                  </button>
+                  <button
+                    type="button"
+                    class="followup-chip"
+                    data-followup="Extract the core logic cleanly into a reusable function."
+                    data-i18n="ai.followupFunction"
+                    data-i18n-followup="ai.followupFunctionPrompt"
+                  >
+                    Extract function
+                  </button>
+                  <button
+                    type="button"
+                    class="followup-chip"
+                    data-followup="Convert the program to JavaScript mode (ES2022)."
+                    data-followup-mode="javascript"
+                    data-i18n="ai.followupJs"
+                    data-i18n-followup="ai.followupJsPrompt"
+                  >
+                    Convert to JS
+                  </button>
+                  <button
+                    type="button"
+                    class="followup-chip"
+                    data-followup="Convert the program to Java mode (Java 17+)."
+                    data-followup-mode="java"
+                    data-i18n="ai.followupJava"
+                    data-i18n-followup="ai.followupJavaPrompt"
+                  >
+                    Convert to Java
+                  </button>
+                </div>
+
+                <form id="ai-prompt-form" class="ai-composer copilot-composer">
+                  <div class="ai-composer-options">
+                    <label class="checkbox-inline" for="ai-include-current-code">
+                      <input type="checkbox" id="ai-include-current-code" checked />
+                      <span data-i18n-html="ai.includeCode">Include <code>.QC</code></span>
+                    </label>
+                    <label class="checkbox-inline" for="ai-use-memory">
+                      <input type="checkbox" id="ai-use-memory" checked />
+                      <span data-i18n="ai.useMemory">Use memory</span>
+                    </label>
+                  </div>
+
+                  <div class="copilot-input-box">
+                    <label class="sr-only" for="ai-prompt-input" data-i18n="ai.promptAria">Task description for AI Copilot</label>
+                    <textarea
+                      id="ai-prompt-input"
+                      class="studio-textarea ai-prompt-textarea copilot-textarea"
+                      rows="2"
+                      placeholder="Ask Copilot to write or edit .QC… (Enter to send)"
+                      data-i18n-placeholder="ai.promptPlaceholder"
+                    ></textarea>
+                    <div class="ai-composer-actions">
+                      <span class="muted-copy-sm copilot-composer-hint" id="ai-composer-hint">Enter to send · Python</span>
+                      <button type="submit" id="btn-ai-generate" class="btn btn-primary btn-sm copilot-send-btn">
+                        <span data-i18n="ai.generateBtn">Send</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="22" y1="2" x2="11" y2="13" />
+                          <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 3: DOCUMENTATION (Command Registry N, A–M)                   -->
+        <!-- ================================================================= -->
+        <section id="view-docs" class="studio-view" aria-label="Documentation" data-i18n-aria-label="nav.docs" hidden>
+          <div class="docs-layout">
+            <div class="docs-header">
+              <div class="docs-title-row">
+                <div>
+                  <h2 id="docs-page-heading" class="page-heading">Command Reference (Python Mode)</h2>
+                  <p class="muted-copy-sm" id="docs-meta-line">Single source of truth from the central command registry</p>
+                </div>
+                <div class="docs-search-wrap">
+                  <label class="sr-only" for="docs-search" data-i18n="docs.searchAria">Search commands</label>
+                  <input
+                    type="search"
+                    id="docs-search"
+                    class="studio-input docs-search-input"
+                    placeholder="Search by ID (F1), name (print), description…"
+                    data-i18n-placeholder="docs.searchPlaceholder"
+                    autocomplete="off"
+                  />
+                  <span id="docs-result-count" class="docs-count tabular-num">0 commands</span>
+                </div>
+              </div>
+
+              <div id="docs-class-filters" class="class-filter-bar" role="group" aria-label="Filter command classes" data-i18n-aria-label="docs.filterAria"></div>
+            </div>
+
+            <div id="docs-class-overview" class="docs-class-banner" hidden></div>
+
+            <div id="docs-list" class="docs-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SETTINGS SLIDE-OVER DRAWER / MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="settings-modal" class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden>
+    <div id="settings-modal-backdrop" class="settings-modal-backdrop"></div>
+    <div id="settings-modal-panel" class="settings-modal-panel">
+      <div class="settings-modal-header">
+        <div>
+          <h2 id="settings-modal-title" class="page-heading" data-i18n="settings.title">Settings</h2>
+          <p class="muted-copy-sm" data-i18n="settings.subtitle">Language, themes, AI connection, editor layout, persistent memory &amp; system info</p>
+        </div>
+        <button type="button" id="btn-close-settings" class="icon-btn" aria-label="Close settings" title="Close (Esc)" data-i18n-aria-label="settings.closeAria" data-i18n-title="settings.closeTitle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-modal-body">
+        <!-- Section 0: Language / Sprache (Top) -->
+        <section class="settings-section" aria-labelledby="settings-language-heading">
+          <div class="settings-section-head">
+            <h3 id="settings-language-heading" class="section-heading" data-i18n="settings.languageHeading">Language / Sprache</h3>
+            <p class="muted-copy-sm" data-i18n="settings.languageDesc">Switch the Studio interface language immediately — saved persistently across restarts.</p>
+          </div>
+
+          <div class="settings-language-row">
+            <label class="field-stack" for="set-language">
+              <span class="field-label" data-i18n="settings.languageLabel">Interface language</span>
+              <select id="set-language" class="studio-select">
+                <option value="en" selected>English (Default)</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 1: Themes (Visual Theme Cards) -->
+        <section class="settings-section" aria-labelledby="settings-themes-heading">
+          <div class="settings-section-head">
+            <h3 id="settings-themes-heading" class="section-heading" data-i18n="settings.themesHeading">Themes</h3>
+            <p class="muted-copy-sm" data-i18n="settings.themesDesc">Crisp, high-contrast studio color schemes — stored permanently in persistent memory.</p>
+          </div>
+
+          <div class="theme-cards-grid" id="theme-cards-grid" role="group" aria-label="Choose color theme" data-i18n-aria-label="settings.themesAria">
+            <button type="button" class="theme-card is-active" data-theme-choice="dark" aria-pressed="true">
+              <span class="theme-preview theme-preview-dark" aria-hidden="true">
+                <span class="tp-bar"></span>
+                <span class="tp-body">
+                  <span class="tp-side"></span>
+                  <span class="tp-main">
+                    <span class="tp-line tp-accent"></span>
+                    <span class="tp-line"></span>
+                  </span>
+                </span>
+              </span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">Obsidian Brass</span>
+                <span class="theme-card-desc" data-i18n="theme.darkDesc">Dark · Solid studio surfaces</span>
+              </span>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="slate" aria-pressed="false">
+              <span class="theme-preview theme-preview-slate" aria-hidden="true">
+                <span class="tp-bar"></span>
+                <span class="tp-body">
+                  <span class="tp-side"></span>
+                  <span class="tp-main">
+                    <span class="tp-line tp-accent"></span>
+                    <span class="tp-line"></span>
+                  </span>
+                </span>
+              </span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">Nordic Slate</span>
+                <span class="theme-card-desc" data-i18n="theme.slateDesc">Deep slate · Arctic cyan</span>
+              </span>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="light" aria-pressed="false">
+              <span class="theme-preview theme-preview-light" aria-hidden="true">
+                <span class="tp-bar"></span>
+                <span class="tp-body">
+                  <span class="tp-side"></span>
+                  <span class="tp-main">
+                    <span class="tp-line tp-accent"></span>
+                    <span class="tp-line"></span>
+                  </span>
+                </span>
+              </span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">Atelier Paper</span>
+                <span class="theme-card-desc" data-i18n="theme.lightDesc">Warm light · Crisp paper</span>
+              </span>
+            </button>
+
+            <!-- Hidden until 5x logo click -->
+            <button type="button" class="theme-card theme-card-secret" id="theme-card-aero-light" data-theme-choice="aero-light" aria-pressed="false" hidden>
+              <span class="theme-preview theme-preview-aero-light" aria-hidden="true">
+                <span class="tp-bar"></span>
+                <span class="tp-body">
+                  <span class="tp-side"></span>
+                  <span class="tp-main">
+                    <span class="tp-line tp-accent"></span>
+                    <span class="tp-line"></span>
+                  </span>
+                </span>
+              </span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">
+                  Frutiger Aero Light
+                  <span class="secret-badge">Secret</span>
+                </span>
+                <span class="theme-card-desc" data-i18n="theme.aeroLightDesc">Light Liquid Glass · Aqua &amp; meadow</span>
+              </span>
+            </button>
+
+            <button type="button" class="theme-card theme-card-secret" id="theme-card-aero-dark" data-theme-choice="aero-dark" aria-pressed="false" hidden>
+              <span class="theme-preview theme-preview-aero-dark" aria-hidden="true">
+                <span class="tp-bar"></span>
+                <span class="tp-body">
+                  <span class="tp-side"></span>
+                  <span class="tp-main">
+                    <span class="tp-line tp-accent"></span>
+                    <span class="tp-line"></span>
+                  </span>
+                </span>
+              </span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">
+                  Frutiger Aero Dark
+                  <span class="secret-badge">Secret</span>
+                </span>
+                <span class="theme-card-desc" data-i18n="theme.aeroDarkDesc">Dark Liquid Glass · Aurora lagoon</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 2: AI Connection & Saved API Key -->
+        <section class="settings-section" aria-labelledby="settings-ai-heading">
+          <div class="settings-section-head">
+            <h3 id="settings-ai-heading" class="section-heading" data-i18n="settings.aiHeading">AI Connection &amp; Saved API Key</h3>
+            <p class="muted-copy-sm" data-i18n="settings.aiDesc">Provider, model, base URL, and per-provider API keys are saved locally on this device (0600 vault) and stay active after restarts.</p>
+          </div>
+
+          <form id="settings-ai-form" class="settings-grid">
+            <label class="field-stack" for="set-ai-provider">
+              <span class="field-label" data-i18n="ai.provider">Provider</span>
+              <select id="set-ai-provider" class="studio-select">
+                <option value="mock">Mock Offline</option>
+                <option value="ollama">Ollama Local</option>
+                <option value="groq">Groq Cloud</option>
+                <option value="freellm">FreeLLM</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="deepseek">DeepSeek API</option>
+                <option value="mistral">Mistral AI</option>
+                <option value="api">OpenAI-compatible API (custom)</option>
+              </select>
+            </label>
+
+            <label class="field-stack" for="set-ai-model">
+              <span class="field-label" data-i18n="settings.aiModel">Model name</span>
+              <input type="text" id="set-ai-model" class="studio-input" spellcheck="false" />
+            </label>
+
+            <label class="field-stack" for="set-ai-base-url">
+              <span class="field-label" data-i18n="ai.baseUrl">Base URL</span>
+              <input type="url" id="set-ai-base-url" class="studio-input" spellcheck="false" />
+            </label>
+
+            <label class="field-stack" for="set-ai-key-env">
+              <span class="field-label" data-i18n="settings.aiKeyEnv">API Key environment variable</span>
+              <input type="text" id="set-ai-key-env" class="studio-input" placeholder="QODELY_AI_API_KEY" spellcheck="false" />
+            </label>
+
+            <label class="field-stack" for="set-ai-timeout">
+              <span class="field-label" data-i18n="settings.aiTimeout">Timeout (seconds)</span>
+              <input type="number" id="set-ai-timeout" class="studio-input" min="1" max="300" step="1" />
+            </label>
+
+            <label class="field-stack" for="set-ai-temperature">
+              <span class="field-label" data-i18n="settings.aiTemperature">Temperature (0.0 – 2.0)</span>
+              <input type="number" id="set-ai-temperature" class="studio-input" min="0" max="2" step="0.05" />
+            </label>
+
+            <div class="field-stack field-stack-full">
+              <label class="field-label" for="set-ai-api-key" id="set-ai-api-key-label" data-i18n="ai.savedKeyLabel">API Key (saved locally on this device)</label>
+              <input
+                type="password"
+                id="set-ai-api-key"
+                class="studio-input"
+                autocomplete="off"
+                placeholder="Paste API key to store locally for this provider…"
+                data-i18n-placeholder="ai.savedKeyPlaceholder"
+              />
+              <div class="saved-key-bar" id="set-ai-saved-key-bar" hidden>
+                <span id="set-ai-saved-key-badge" class="saved-key-badge"></span>
+                <button type="button" id="btn-clear-saved-key" class="btn btn-danger-subtle btn-sm" data-i18n="ai.removeSavedKey">
+                  Remove saved key
+                </button>
+              </div>
+              <span id="set-ai-key-status" class="field-help"></span>
+            </div>
+
+            <div class="settings-actions-full">
+              <button type="submit" id="btn-settings-ai-save" class="btn btn-primary" data-i18n="common.save">Save</button>
+              <button type="button" id="btn-settings-ai-test" class="btn btn-secondary" data-i18n="ai.testConnection">Test connection</button>
+            </div>
+          </form>
+          <div id="settings-ai-feedback" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- Section 3: Editor & Layout -->
+        <section class="settings-section" aria-labelledby="settings-editor-heading">
+          <div class="settings-section-head">
+            <h3 id="settings-editor-heading" class="section-heading" data-i18n="settings.editorHeading">Editor &amp; Layout</h3>
+            <p class="muted-copy-sm" data-i18n="settings.editorDesc">Font size, indentation, split orientation, and UTF-8 export options.</p>
+          </div>
+
+          <div class="settings-grid">
+            <label class="field-stack" for="set-split-layout">
+              <span class="field-label" data-i18n="settings.splitLayout">Split orientation</span>
+              <select id="set-split-layout" class="studio-select">
+                <option value="vertical" selected data-i18n="split.verticalOption">Vertical: .QC top / Target bottom</option>
+                <option value="horizontal" data-i18n="split.horizontalOption">Horizontal: .QC left / Target right</option>
+              </select>
+            </label>
+
+            <label class="field-stack" for="set-font-size">
+              <span class="field-label"><span data-i18n="settings.fontSize">Editor font size</span> (<span id="set-font-size-val" class="tabular-num">14px</span>)</span>
+              <input type="range" id="set-font-size" class="studio-range" min="12" max="20" step="1" value="14" />
+            </label>
+
+            <label class="field-stack" for="set-tab-size">
+              <span class="field-label" data-i18n="settings.tabSize">Tab size (indentation)</span>
+              <select id="set-tab-size" class="studio-select">
+                <option value="2" data-i18n="settings.spaces2">2 spaces</option>
+                <option value="4" selected data-i18n="settings.spaces4">4 spaces</option>
+              </select>
+            </label>
+
+            <div class="field-stack field-center">
+              <label class="checkbox-inline" for="set-auto-transpile">
+                <input type="checkbox" id="set-auto-transpile" checked />
+                <span data-i18n="settings.autoTranspile">Enable auto-transpile while typing</span>
+              </label>
+              <span class="field-help" data-i18n="settings.autoTranspileHelp">Automatically transpiles Qodely-Cheap after a brief typing pause.</span>
+            </div>
+
+            <label class="field-stack" for="set-default-filename">
+              <span class="field-label" data-i18n="settings.defaultFilename">Default export filename</span>
+              <input type="text" id="set-default-filename" class="studio-input" value="program.py" spellcheck="false" />
+            </label>
+
+            <div class="field-stack field-center">
+              <label class="checkbox-inline" for="set-default-protect">
+                <input type="checkbox" id="set-default-protect" checked />
+                <span data-i18n="settings.defaultProtect">Overwrite protection enabled by default</span>
+              </label>
+              <span class="field-help" data-i18n="settings.defaultProtectHelp">Protects existing .py/.js/.java files from accidental overwrites.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Persistent Memory & System Info -->
+        <section class="settings-section" aria-labelledby="settings-memory-heading">
+          <div class="settings-section-head">
+            <h3 id="settings-memory-heading" class="section-heading" data-i18n="settings.memoryHeading">Persistent Memory &amp; System Info</h3>
+            <p class="muted-copy-sm" data-i18n="settings.memoryDesc">Locally stored code snapshots, AI conversation memory, and active language modes.</p>
+          </div>
+
+          <dl class="info-grid">
+            <div class="info-item">
+              <dt data-i18n="info.savedHistory">Saved history snapshots</dt>
+              <dd id="mem-stat-history" class="tabular-num">0</dd>
+            </div>
+            <div class="info-item">
+              <dt data-i18n="info.aiTurns">AI memory turns</dt>
+              <dd id="mem-stat-ai" class="tabular-num">0</dd>
+            </div>
+            <div class="info-item">
+              <dt data-i18n="info.appVersion">Qodely-Cheap / Studio Version</dt>
+              <dd id="info-app-version" class="tabular-num">—</dd>
+            </div>
+            <div class="info-item">
+              <dt data-i18n="info.registryVersion">Documentation &amp; Registry Version</dt>
+              <dd id="info-registry-version" class="tabular-num">—</dd>
+            </div>
+            <div class="info-item">
+              <dt id="info-command-count-label">Implemented commands (Python)</dt>
+              <dd id="info-command-count" class="tabular-num">—</dd>
+            </div>
+            <div class="info-item">
+              <dt data-i18n="info.activeMode">Active target mode</dt>
+              <dd id="info-active-mode">—</dd>
+            </div>
+          </dl>
+
+          <div class="button-row">
+            <button type="button" id="btn-settings-clear-history" class="btn btn-secondary btn-sm" data-i18n="settings.clearHistory">
+              Clear history
+            </button>
+            <button type="button" id="btn-settings-clear-ai" class="btn btn-secondary btn-sm" data-i18n="settings.clearAi">
+              Clear AI memory
+            </button>
+          </div>
+
+          <div class="modes-status-table-wrap">
+            <table class="studio-table">
+              <thead>
+                <tr>
+                  <th data-i18n="table.mode">Language Mode</th>
+                  <th data-i18n="table.ext">Extension</th>
+                  <th data-i18n="table.status">Status</th>
+                  <th data-i18n="table.desc">Description</th>
+                </tr>
+              </thead>
+              <tbody id="info-modes-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LICENSES & LEGAL POLICIES SLIDE-OVER DRAWER / MODAL (#licenses-modal) -->
+  <!-- ===================================================================== -->
+  <div id="licenses-modal" class="licenses-modal" role="dialog" aria-modal="true" aria-labelledby="licenses-modal-title" hidden>
+    <div id="licenses-modal-backdrop" class="licenses-modal-backdrop"></div>
+    <div id="licenses-modal-panel" class="licenses-modal-panel">
+      <div class="licenses-modal-header">
+        <div class="licenses-header-title-wrap">
+          <div class="licenses-title-row">
+            <svg class="licenses-header-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <h2 id="licenses-modal-title" class="page-heading" data-i18n="licenses.title">Licenses &amp; Policies</h2>
+          </div>
+          <span id="licenses-subtitle-badge" class="licenses-subtitle-badge" data-i18n="licenses.subtitleBadge">Closed-Source · All Rights Reserved</span>
+        </div>
+        <div class="licenses-header-actions">
+          <button
+            type="button"
+            id="btn-copy-license-doc"
+            class="btn btn-secondary btn-sm"
+            title="Copy current policy document to clipboard"
+            data-i18n="licenses.copyBtn"
+            data-i18n-title="licenses.copyTitle"
+          >
+            Copy
+          </button>
+          <button
+            type="button"
+            id="btn-close-licenses"
+            class="icon-btn"
+            aria-label="Close licenses and policies"
+            title="Close (Esc)"
+            data-i18n-aria-label="licenses.closeAria"
+            data-i18n-title="licenses.closeTitle"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="licenses-tabs" class="licenses-tabs" role="tablist" aria-label="Legal policy documents" data-i18n-aria-label="licenses.tabsAria"></div>
+
+      <div class="licenses-doc-meta">
+        <span id="licenses-doc-title" class="licenses-doc-title">—</span>
+        <span id="licenses-doc-filename" class="licenses-filename-pill">—</span>
+      </div>
+
+      <div id="licenses-doc-body" class="licenses-doc-body" role="tabpanel" tabindex="0">
+        <div class="licenses-loading" data-i18n="licenses.loading">Loading legal documents…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="studio-toast" class="studio-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/vendor/gsap.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

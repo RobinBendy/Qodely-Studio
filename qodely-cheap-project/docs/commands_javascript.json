@@ -1,0 +1,3460 @@
+{
+  "version": "0.1.1-js",
+  "mode": "javascript",
+  "total_commands": 87,
+  "syntax_rules": {
+    "version": "0.1.1-js",
+    "mode": "javascript",
+    "target": "ES2022+ JavaScript (Node.js / Browser)",
+    "command_pattern": "[A-Ma-m][1-9][0-9]*",
+    "name_and_text_literal": "N\"...\" / n\"...\" (ausschließlich Namen/Text, niemals für Zahlen; {expr} -> Template Literal `...${expr}...`)",
+    "numbers": "-?[0-9]+(\\.[0-9]+)?",
+    "booleans": {
+      "True": "true",
+      "False": "false"
+    },
+    "null_literal": {
+      "None": "null"
+    },
+    "self_reference": {
+      "self": "this"
+    },
+    "direct_identifiers": "Bezeichner direkt (z. B. B1(x, 10), M1(Konto, ...)) oder als N\"...\"",
+    "dot_notation_and_calls": "obj.attr, fn(args), obj.methode(args) (auch als Statement)",
+    "infix_operators": {
+      "+": "+",
+      "-": "-",
+      "*": "*",
+      "/": "/",
+      "%": "%",
+      "**": "**",
+      "==": "===",
+      "!=": "!==",
+      "<": "<",
+      "<=": "<=",
+      ">": ">",
+      ">=": ">=",
+      "and": "&&",
+      "or": "||",
+      "not": "!"
+    },
+    "blocks": "{ ... }",
+    "comments": "# ... -> // ...",
+    "forbidden": [
+      "N(123) oder N\"123\" in numerischen Parametern",
+      "0er-Befehle (z. B. A0, B0)",
+      "Rohstrings ohne N-Präfix"
+    ]
+  },
+  "classes": {
+    "N": {
+      "id": "N",
+      "title": "Namen und Text",
+      "description": "Sonderklasse für Bezeichner- und Textliterale in der Form N\"...\". N steht ausschließlich für Namen und Zeichenketten, niemals für Zahlen. Mit {expr}-Interpolation wird deterministisch ein JS-Template-Literal (`...${expr}...`) erzeugt.",
+      "is_literal_class": true,
+      "command_count": 0,
+      "commands": []
+    },
+    "A": {
+      "id": "A",
+      "title": "Allgemein & Laufzeit",
+      "description": "Asynchrone Verzögerung, Platzhalter, Typprüfung (typeof) sowie JSON-Serialisierung/-Deserialisierung.",
+      "is_literal_class": false,
+      "command_count": 5,
+      "commands": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ]
+    },
+    "B": {
+      "id": "B",
+      "title": "Variablen, Typkonvertierung & String-Operationen",
+      "description": "let/const-Bindungen, Verbundzuweisungen, Typkonvertierungen und ES2022-String-Methoden.",
+      "is_literal_class": false,
+      "command_count": 14,
+      "commands": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14"
+      ]
+    },
+    "C": {
+      "id": "C",
+      "title": "Bedingungen & Verzweigungen",
+      "description": "if / else if / else-Blöcke sowie bedingter Ternär-Ausdruck (cond ? t : f).",
+      "is_literal_class": false,
+      "command_count": 4,
+      "commands": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    "D": {
+      "id": "D",
+      "title": "Schleifen & Iteration",
+      "description": "for..of- und while-Schleifen, kompakter Array-Range-Ausdruck sowie break/continue.",
+      "is_literal_class": false,
+      "command_count": 5,
+      "commands": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ]
+    },
+    "E": {
+      "id": "E",
+      "title": "Funktionen & Async/Await",
+      "description": "Funktions- und Methodendefinitionen, return, Aufrufe, Arrow-Functions sowie async/await.",
+      "is_literal_class": false,
+      "command_count": 6,
+      "commands": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    },
+    "F": {
+      "id": "F",
+      "title": "Ein-/Ausgabe (Console)",
+      "description": "Standard-, Fehler- und Warnungsausgabe über console.log, console.error und console.warn.",
+      "is_literal_class": false,
+      "command_count": 3,
+      "commands": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    "G": {
+      "id": "G",
+      "title": "Arrays, Objekte & Sets",
+      "description": "Array-/Objekt-/Set-Literale, Indexzugriff, Länge, Array-Transformationen sowie Object.keys/values.",
+      "is_literal_class": false,
+      "command_count": 12,
+      "commands": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ]
+    },
+    "H": {
+      "id": "H",
+      "title": "Dateien (Node.js fs)",
+      "description": "Synchrones Lesen, Schreiben und Existenzprüfung von Dateien über node:fs.",
+      "is_literal_class": false,
+      "command_count": 3,
+      "commands": [
+        "H1",
+        "H2",
+        "H3"
+      ]
+    },
+    "I": {
+      "id": "I",
+      "title": "Fehlerbehandlung (try/catch/finally/throw)",
+      "description": "Strukturierte try/catch/finally-Ketten sowie Auslösen von Error-Instanzen mit throw.",
+      "is_literal_class": false,
+      "command_count": 4,
+      "commands": [
+        "I1",
+        "I2",
+        "I3",
+        "I4"
+      ]
+    },
+    "J": {
+      "id": "J",
+      "title": "ES-Module (import/export)",
+      "description": "Standard-Imports, benannte Imports und benannte Exports nach ES-Modul-Standard.",
+      "is_literal_class": false,
+      "command_count": 3,
+      "commands": [
+        "J1",
+        "J2",
+        "J3"
+      ]
+    },
+    "K": {
+      "id": "K",
+      "title": "Mathematik & Arithmetik",
+      "description": "Grundrechenarten, Modulo, Potenz sowie Math-Funktionen (abs, round, floor, ceil, sqrt, min, max).",
+      "is_literal_class": false,
+      "command_count": 13,
+      "commands": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8",
+        "K9",
+        "K10",
+        "K11",
+        "K12",
+        "K13"
+      ]
+    },
+    "L": {
+      "id": "L",
+      "title": "Logik & Vergleiche",
+      "description": "Strikte Gleichheit (=== / !==), Ordnungsvergleiche sowie logisches Und, Oder und Nicht.",
+      "is_literal_class": false,
+      "command_count": 9,
+      "commands": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9"
+      ]
+    },
+    "M": {
+      "id": "M",
+      "title": "Klassen & Objektorientierung",
+      "description": "ES2022-Klassen mit optionalem Auto-Konstruktor, new-Instanziierung, Attribut-/Methodenzugriff und instanceof.",
+      "is_literal_class": false,
+      "command_count": 6,
+      "commands": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "A1",
+      "class": "A",
+      "number": 1,
+      "name": "sleep_ms",
+      "description": "Pausiert asynchron für die angegebene Dauer in Millisekunden.",
+      "role": "both",
+      "signature": "A1(ms)",
+      "params": [
+        {
+          "name": "ms",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Wartezeit in Millisekunden."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "await new Promise(r => setTimeout(r, {ms}))",
+      "examples": [
+        {
+          "qodely": "E5(warten) { A1(100) }",
+          "javascript": "async function warten() {\n  await new Promise(r => setTimeout(r, 100));\n}"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Millisekunden-Argument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "A2",
+      "class": "A",
+      "number": 2,
+      "name": "pass",
+      "description": "No-Op-Platzhalteranweisung (/* pass */).",
+      "role": "statement",
+      "signature": "A2()",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "/* pass */",
+      "examples": [
+        {
+          "qodely": "C1(True) { A2() }",
+          "javascript": "if (true) {\n  /* pass */\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "A3",
+      "class": "A",
+      "number": 3,
+      "name": "typeof",
+      "description": "Liefert den JavaScript-Typnamen eines Werts als String (typeof).",
+      "role": "expression",
+      "signature": "A3(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu prüfender Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "(typeof {val})",
+      "examples": [
+        {
+          "qodely": "B2(t, A3(42))",
+          "javascript": "const t = (typeof 42);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "A4",
+      "class": "A",
+      "number": 4,
+      "name": "json_stringify",
+      "description": "Serialisiert einen Wert deterministisch als JSON-String.",
+      "role": "expression",
+      "signature": "A4(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu serialisierender Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "JSON.stringify({val})",
+      "examples": [
+        {
+          "qodely": "B2(raw, A4(G1(1, 2, 3)))",
+          "javascript": "const raw = JSON.stringify([1, 2, 3]);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "A5",
+      "class": "A",
+      "number": 5,
+      "name": "json_parse",
+      "description": "Parst einen JSON-String in einen JavaScript-Wert.",
+      "role": "expression",
+      "signature": "A5(text)",
+      "params": [
+        {
+          "name": "text",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "JSON-Zeichenkette."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "JSON.parse({text})",
+      "examples": [
+        {
+          "qodely": "B2(daten, A5(N\"[1, 2]\"))",
+          "javascript": "const daten = JSON.parse(\"[1, 2]\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B1",
+      "class": "B",
+      "number": 1,
+      "name": "let_assign",
+      "description": "Deklariert eine veränderliche Variable mit let oder weist einem Attribut/bestehenden Bezeichner einen neuen Wert zu.",
+      "role": "statement",
+      "signature": "B1(name, val)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Variablenname oder Attributziel (z. B. self.stand)."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zuzuweisender Wert."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "let {name} = {val};",
+      "examples": [
+        {
+          "qodely": "B1(x, 10)",
+          "javascript": "let x = 10;"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B2",
+      "class": "B",
+      "number": 2,
+      "name": "const_assign",
+      "description": "Deklariert eine unveränderliche Konstante mit const.",
+      "role": "statement",
+      "signature": "B2(name, val)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Konstantenname."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Konstanter Wert."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "const {name} = {val};",
+      "examples": [
+        {
+          "qodely": "B2(pi, 3.14159)",
+          "javascript": "const pi = 3.14159;"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B3",
+      "class": "B",
+      "number": 3,
+      "name": "add_assign",
+      "description": "Addiert einen Wert direkt auf eine Variable oder ein Attribut (+=).",
+      "role": "statement",
+      "signature": "B3(target, val)",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zielvariable oder Attribut."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Summand."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{target} += {val};",
+      "examples": [
+        {
+          "qodely": "B1(s, 5) B3(s, 3)",
+          "javascript": "let s = 5;\ns += 3;"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B4",
+      "class": "B",
+      "number": 4,
+      "name": "sub_assign",
+      "description": "Subtrahiert einen Wert direkt von einer Variable oder einem Attribut (-=).",
+      "role": "statement",
+      "signature": "B4(target, val)",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zielvariable oder Attribut."
+        },
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Subtrahend."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{target} -= {val};",
+      "examples": [
+        {
+          "qodely": "B1(s, 10) B4(s, 4)",
+          "javascript": "let s = 10;\ns -= 4;"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "B5",
+      "class": "B",
+      "number": 5,
+      "name": "mul_assign",
+      "description": "Multipliziert eine Variable oder ein Attribut direkt mit einem Faktor (*=).",
+      "role": "statement",
+      "signature": "B5(target, val)",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zielvariable oder Attribut."
+        },
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Faktor."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{target} *= {val};",
+      "examples": [
+        {
+          "qodely": "B1(s, 3) B5(s, 2)",
+          "javascript": "let s = 3;\ns *= 2;"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "B6",
+      "class": "B",
+      "number": 6,
+      "name": "to_number",
+      "description": "Konvertiert einen Wert in eine Zahl mit Number(val).",
+      "role": "expression",
+      "signature": "B6(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu konvertierender Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Number({val})",
+      "examples": [
+        {
+          "qodely": "B2(n, B6(N\"42\"))",
+          "javascript": "const n = Number(\"42\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B7",
+      "class": "B",
+      "number": 7,
+      "name": "to_string",
+      "description": "Konvertiert einen Wert in eine Zeichenkette mit String(val).",
+      "role": "expression",
+      "signature": "B7(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu konvertierender Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "String({val})",
+      "examples": [
+        {
+          "qodely": "B2(s, B7(42))",
+          "javascript": "const s = String(42);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B8",
+      "class": "B",
+      "number": 8,
+      "name": "to_boolean",
+      "description": "Konvertiert einen Wert in einen Wahrheitswert mit Boolean(val).",
+      "role": "expression",
+      "signature": "B8(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu konvertierender Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Boolean({val})",
+      "examples": [
+        {
+          "qodely": "B2(flag, B8(1))",
+          "javascript": "const flag = Boolean(1);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B9",
+      "class": "B",
+      "number": 9,
+      "name": "str_upper",
+      "description": "Wandelt eine Zeichenkette in Großbuchstaben um (toUpperCase).",
+      "role": "expression",
+      "signature": "B9(s)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{s}.toUpperCase()",
+      "examples": [
+        {
+          "qodely": "B2(u, B9(N\"hallo\"))",
+          "javascript": "const u = \"hallo\".toUpperCase();"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B10",
+      "class": "B",
+      "number": 10,
+      "name": "str_lower",
+      "description": "Wandelt eine Zeichenkette in Kleinbuchstaben um (toLowerCase).",
+      "role": "expression",
+      "signature": "B10(s)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{s}.toLowerCase()",
+      "examples": [
+        {
+          "qodely": "B2(l, B10(N\"HALLO\"))",
+          "javascript": "const l = \"HALLO\".toLowerCase();"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B11",
+      "class": "B",
+      "number": 11,
+      "name": "str_trim",
+      "description": "Entfernt führende und abschließende Leerzeichen (trim).",
+      "role": "expression",
+      "signature": "B11(s)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{s}.trim()",
+      "examples": [
+        {
+          "qodely": "B2(t, B11(N\"  hi  \"))",
+          "javascript": "const t = \"  hi  \".trim();"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B12",
+      "class": "B",
+      "number": 12,
+      "name": "str_split",
+      "description": "Teilt eine Zeichenkette an einem Trennzeichen in ein Array (split).",
+      "role": "expression",
+      "signature": "B12(s, sep)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        },
+        {
+          "name": "sep",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Trennzeichen."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{s}.split({sep})",
+      "examples": [
+        {
+          "qodely": "B2(teile, B12(N\"a,b,c\", N\",\"))",
+          "javascript": "const teile = \"a,b,c\".split(\",\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B13",
+      "class": "B",
+      "number": 13,
+      "name": "arr_join",
+      "description": "Verbindet die Elemente eines Arrays mit einem Trennzeichen zu einem String (join).",
+      "role": "expression",
+      "signature": "B13(arr, sep)",
+      "params": [
+        {
+          "name": "arr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Array von Elementen."
+        },
+        {
+          "name": "sep",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Trennzeichen."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{arr}.join({sep})",
+      "examples": [
+        {
+          "qodely": "B2(txt, B13(G1(N\"a\", N\"b\"), N\"-\"))",
+          "javascript": "const txt = [\"a\", \"b\"].join(\"-\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B14",
+      "class": "B",
+      "number": 14,
+      "name": "str_replace_all",
+      "description": "Ersetzt alle Vorkommen eines Teilstrings durch einen neuen String (replaceAll).",
+      "role": "expression",
+      "signature": "B14(s, old, new)",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ausgangsstring."
+        },
+        {
+          "name": "old",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu ersetzender Teilstring."
+        },
+        {
+          "name": "new",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ersatzstring."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{s}.replaceAll({old}, {new})",
+      "examples": [
+        {
+          "qodely": "B2(res, B14(N\"a-b-c\", N\"-\", N\"_\"))",
+          "javascript": "const res = \"a-b-c\".replaceAll(\"-\", \"_\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C1",
+      "class": "C",
+      "number": 1,
+      "name": "if",
+      "description": "Startet eine bedingte Verzweigung (if).",
+      "role": "statement",
+      "signature": "C1(cond) { ... }",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Bedingungsausdruck."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "if ({cond}) {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "B1(x, 5) C1(x > 0) { F1(N\"positiv\") }",
+          "javascript": "let x = 5;\nif (x > 0) {\n  console.log(\"positiv\");\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C2",
+      "class": "C",
+      "number": 2,
+      "name": "else_if",
+      "description": "Fügt eine weitere Bedingungsklausel (else if) an C1 oder C2 an.",
+      "role": "statement",
+      "signature": "C2(cond) { ... }",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Weitere Bedingung."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [
+        "C1",
+        "C2"
+      ],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "else if ({cond}) {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "B1(x, 0) C1(x > 0) { F1(N\"+\") } C2(x == 0) { F1(N\"0\") }",
+          "javascript": "let x = 0;\nif (x > 0) {\n  console.log(\"+\");\n} else if (x === 0) {\n  console.log(\"0\");\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C3",
+      "class": "C",
+      "number": 3,
+      "name": "else",
+      "description": "Fügt einen abschließenden Alternativzweig (else) an C1 oder C2 an.",
+      "role": "statement",
+      "signature": "C3() { ... }",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": true,
+      "chain_after": [
+        "C1",
+        "C2"
+      ],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "else {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "B1(x, -1) C1(x > 0) { F1(N\"+\") } C3() { F1(N\"-\") }",
+          "javascript": "let x = -1;\nif (x > 0) {\n  console.log(\"+\");\n} else {\n  console.log(\"-\");\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C4",
+      "class": "C",
+      "number": 4,
+      "name": "ternary",
+      "description": "Bedingter Ausdruck (cond ? t : f).",
+      "role": "expression",
+      "signature": "C4(cond, t, f)",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Bedingung."
+        },
+        {
+          "name": "t",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Wert bei Wahr."
+        },
+        {
+          "name": "f",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Wert bei Falsch."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({cond} ? {t} : {f})",
+      "examples": [
+        {
+          "qodely": "B2(label, C4(True, N\"ja\", N\"nein\"))",
+          "javascript": "const label = (true ? \"ja\" : \"nein\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "D1",
+      "class": "D",
+      "number": 1,
+      "name": "for_of",
+      "description": "Iteriert mit for (const item of iter) über ein iterierbares Objekt.",
+      "role": "statement",
+      "signature": "D1(var, iter) { ... }",
+      "params": [
+        {
+          "name": "var",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Laufvariablenname."
+        },
+        {
+          "name": "iter",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterierbarer Ausdruck (Array, Set, String, Range)."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "for (const {var} of {iter}) {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "D1(i, D3(3)) { F1(i) }",
+          "javascript": "for (const i of Array.from({ length: Math.max(0, 3) }, (_, i) => i)) {\n  console.log(i);\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "D2",
+      "class": "D",
+      "number": 2,
+      "name": "while",
+      "description": "Wiederholt einen Block solange die Bedingung erfüllt ist (while).",
+      "role": "statement",
+      "signature": "D2(cond) { ... }",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Schleifenbedingung."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "while ({cond}) {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "B1(n, 3) D2(n > 0) { B4(n, 1) }",
+          "javascript": "let n = 3;\nwhile (n > 0) {\n  n -= 1;\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "D3",
+      "class": "D",
+      "number": 3,
+      "name": "range",
+      "description": "Erzeugt ein kompaktes Zahlen-Array via Array.from(...) für (stop), (start, stop) oder (start, stop, step).",
+      "role": "expression",
+      "signature": "D3(start, stop?, step?)",
+      "params": [
+        {
+          "name": "start",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Endwert (bei 1 Argument) oder Startwert."
+        },
+        {
+          "name": "stop",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Exklusiver Endwert."
+        },
+        {
+          "name": "step",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Schrittweite (ungleich 0)."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Array.from({ length: ... }, (_, i) => ...)",
+      "examples": [
+        {
+          "qodely": "B2(nums, D3(1, 5))",
+          "javascript": "const nums = Array.from({ length: Math.max(0, (5) - (1)) }, (_, i) => (1) + i);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "D4",
+      "class": "D",
+      "number": 4,
+      "name": "break",
+      "description": "Bricht die unmittelbar umschließende Schleife ab (break;).",
+      "role": "statement",
+      "signature": "D4()",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "D1",
+        "D2"
+      ],
+      "auto_imports": [],
+      "js_template": "break;",
+      "examples": [
+        {
+          "qodely": "D2(True) { D4() }",
+          "javascript": "while (true) {\n  break;\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "D5",
+      "class": "D",
+      "number": 5,
+      "name": "continue",
+      "description": "Springt zur nächsten Iteration der umschließenden Schleife (continue;).",
+      "role": "statement",
+      "signature": "D5()",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "D1",
+        "D2"
+      ],
+      "auto_imports": [],
+      "js_template": "continue;",
+      "examples": [
+        {
+          "qodely": "D1(i, D3(3)) { D5() }",
+          "javascript": "for (const i of Array.from({ length: Math.max(0, 3) }, (_, i) => i)) {\n  continue;\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E1",
+      "class": "E",
+      "number": 1,
+      "name": "function",
+      "description": "Definiert eine Funktion (function name(...)) oder innerhalb von M1 eine Klassenmethode (name(...)).",
+      "role": "statement",
+      "signature": "E1(name, *params) { ... }",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Funktions- oder Methodenname."
+        },
+        {
+          "name": "params",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": true,
+          "description": "Parameterliste."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "function {name}({params}) {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "E1(add, a, b) { E2(a + b) }",
+          "javascript": "function add(a, b) {\n  return a + b;\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E2",
+      "class": "E",
+      "number": 2,
+      "name": "return",
+      "description": "Gibt optional einen Wert aus einer Funktion oder Methode zurück.",
+      "role": "statement",
+      "signature": "E2(val?)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Rückgabewert."
+        }
+      ],
+      "min_args": 0,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "E1",
+        "E5"
+      ],
+      "auto_imports": [],
+      "js_template": "return {val};",
+      "examples": [
+        {
+          "qodely": "E1(eins) { E2(1) }",
+          "javascript": "function eins() {\n  return 1;\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E3",
+      "class": "E",
+      "number": 3,
+      "name": "call",
+      "description": "Ruft eine Funktion mit beliebig vielen Argumenten auf.",
+      "role": "both",
+      "signature": "E3(name, *args)",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Funktionsname."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Aufrufargumente."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{name}({args})",
+      "examples": [
+        {
+          "qodely": "E1(id, x) { E2(x) } B2(r, E3(id, 42))",
+          "javascript": "function id(x) {\n  return x;\n}\nconst r = id(42);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E4",
+      "class": "E",
+      "number": 4,
+      "name": "arrow",
+      "description": "Definiert eine kompakte Arrow-Function mit einem Parameter und Ausdrucksrumpf.",
+      "role": "expression",
+      "signature": "E4(param, body)",
+      "params": [
+        {
+          "name": "param",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Parametername."
+        },
+        {
+          "name": "body",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ausdrucksrumpf."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "(({param}) => {body})",
+      "examples": [
+        {
+          "qodely": "B2(dbl, E4(x, x * 2))",
+          "javascript": "const dbl = ((x) => x * 2);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E5",
+      "class": "E",
+      "number": 5,
+      "name": "async_function",
+      "description": "Definiert eine asynchrone Funktion (async function name(...)) oder innerhalb von M1 eine async-Methode.",
+      "role": "statement",
+      "signature": "E5(name, *params) { ... }",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Funktions- oder Methodenname."
+        },
+        {
+          "name": "params",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": true,
+          "description": "Parameterliste."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "async function {name}({params}) {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "E5(lade, x) { E2(x) }",
+          "javascript": "async function lade(x) {\n  return x;\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E6",
+      "class": "E",
+      "number": 6,
+      "name": "await",
+      "description": "Wartet auf das Ergebnis einer Promise in einem Ausdruck ((await expr)).",
+      "role": "both",
+      "signature": "E6(expr)",
+      "params": [
+        {
+          "name": "expr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Promise-Ausdruck."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "(await {expr})",
+      "examples": [
+        {
+          "qodely": "E5(run, p) { B2(v, E6(p)) E2(v) }",
+          "javascript": "async function run(p) {\n  const v = (await p);\n  return v;\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "F1",
+      "class": "F",
+      "number": 1,
+      "name": "console_log",
+      "description": "Gibt einen oder mehrere Werte auf der Standardausgabe aus (console.log).",
+      "role": "statement",
+      "signature": "F1(*vals)",
+      "params": [
+        {
+          "name": "vals",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Auszugebende Werte."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "console.log({vals});",
+      "examples": [
+        {
+          "qodely": "F1(N\"Hallo Welt\")",
+          "javascript": "console.log(\"Hallo Welt\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "F2",
+      "class": "F",
+      "number": 2,
+      "name": "console_error",
+      "description": "Gibt eine Fehlermeldung über console.error aus.",
+      "role": "statement",
+      "signature": "F2(*vals)",
+      "params": [
+        {
+          "name": "vals",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Fehlerwerte."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "console.error({vals});",
+      "examples": [
+        {
+          "qodely": "F2(N\"Fehler aufgetreten\")",
+          "javascript": "console.error(\"Fehler aufgetreten\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "F3",
+      "class": "F",
+      "number": 3,
+      "name": "console_warn",
+      "description": "Gibt eine Warnung über console.warn aus.",
+      "role": "statement",
+      "signature": "F3(*vals)",
+      "params": [
+        {
+          "name": "vals",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Warnwerte."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "console.warn({vals});",
+      "examples": [
+        {
+          "qodely": "F3(N\"Achtung\")",
+          "javascript": "console.warn(\"Achtung\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G1",
+      "class": "G",
+      "number": 1,
+      "name": "array",
+      "description": "Erstellt ein Array-Literal ([...]).",
+      "role": "expression",
+      "signature": "G1(*items)",
+      "params": [
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Array-Elemente."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "[{items}]",
+      "examples": [
+        {
+          "qodely": "B2(arr, G1(1, 2, 3))",
+          "javascript": "const arr = [1, 2, 3];"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G2",
+      "class": "G",
+      "number": 2,
+      "name": "object",
+      "description": "Erstellt ein Objekt-Literal aus abwechselnden Schlüssel-Wert-Paaren ({ k: v, ... }).",
+      "role": "expression",
+      "signature": "G2(*kv)",
+      "params": [
+        {
+          "name": "kv",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Gerade Anzahl aus Schlüssel und Wert."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{ {k}: {v}, ... }",
+      "examples": [
+        {
+          "qodely": "B2(user, G2(N\"name\", N\"Ada\", N\"alter\", 36))",
+          "javascript": "const user = { \"name\": \"Ada\", \"alter\": 36 };"
+        }
+      ],
+      "error_conditions": [
+        "Ungerade Anzahl an Schlüssel-/Wert-Argumenten wird abgelehnt (VAL007)."
+      ]
+    },
+    {
+      "id": "G3",
+      "class": "G",
+      "number": 3,
+      "name": "set",
+      "description": "Erstellt eine neue Set-Instanz (new Set([...])).",
+      "role": "expression",
+      "signature": "G3(*items)",
+      "params": [
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Elemente des Sets."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "new Set([{items}])",
+      "examples": [
+        {
+          "qodely": "B2(s, G3(1, 2, 2))",
+          "javascript": "const s = new Set([1, 2, 2]);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G4",
+      "class": "G",
+      "number": 4,
+      "name": "index_get",
+      "description": "Liest ein Element per Index oder Schlüssel aus einem Array oder Objekt (col[idx]).",
+      "role": "expression",
+      "signature": "G4(col, idx)",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Array, Objekt oder String."
+        },
+        {
+          "name": "idx",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Index oder Schlüssel."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{col}[{idx}]",
+      "examples": [
+        {
+          "qodely": "B2(arr, G1(10, 20)) B2(first, G4(arr, 0))",
+          "javascript": "const arr = [10, 20];\nconst first = arr[0];"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G5",
+      "class": "G",
+      "number": 5,
+      "name": "index_set",
+      "description": "Setzt ein Element per Index oder Schlüssel in einem Array oder Objekt (col[idx] = val;).",
+      "role": "statement",
+      "signature": "G5(col, idx, val)",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Array oder Objekt."
+        },
+        {
+          "name": "idx",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Index oder Schlüssel."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Neuer Wert."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{col}[{idx}] = {val};",
+      "examples": [
+        {
+          "qodely": "B1(arr, G1(1, 2)) G5(arr, 0, 99)",
+          "javascript": "let arr = [1, 2];\narr[0] = 99;"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G6",
+      "class": "G",
+      "number": 6,
+      "name": "length",
+      "description": "Liefert die Länge eines Arrays oder Strings (col.length).",
+      "role": "expression",
+      "signature": "G6(col)",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Array oder String."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{col}.length",
+      "examples": [
+        {
+          "qodely": "B2(n, G6(G1(1, 2, 3)))",
+          "javascript": "const n = [1, 2, 3].length;"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G7",
+      "class": "G",
+      "number": 7,
+      "name": "arr_push",
+      "description": "Hängt ein Element an das Ende eines Arrays an (arr.push(item);).",
+      "role": "statement",
+      "signature": "G7(arr, item)",
+      "params": [
+        {
+          "name": "arr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ziel-Array."
+        },
+        {
+          "name": "item",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Anzuhängendes Element."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{arr}.push({item});",
+      "examples": [
+        {
+          "qodely": "B2(arr, G1(1)) G7(arr, 2)",
+          "javascript": "const arr = [1];\narr.push(2);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G8",
+      "class": "G",
+      "number": 8,
+      "name": "arr_pop",
+      "description": "Entfernt das letzte Element eines Arrays und gibt es zurück (arr.pop()).",
+      "role": "both",
+      "signature": "G8(arr)",
+      "params": [
+        {
+          "name": "arr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ziel-Array."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{arr}.pop()",
+      "examples": [
+        {
+          "qodely": "B2(arr, G1(1, 2)) B2(last, G8(arr))",
+          "javascript": "const arr = [1, 2];\nconst last = arr.pop();"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G9",
+      "class": "G",
+      "number": 9,
+      "name": "arr_map",
+      "description": "Transformiert jedes Element eines Arrays mit einer Callback-Funktion (arr.map(fn)).",
+      "role": "expression",
+      "signature": "G9(arr, fn)",
+      "params": [
+        {
+          "name": "arr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-Array."
+        },
+        {
+          "name": "fn",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Transformationsfunktion."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{arr}.map({fn})",
+      "examples": [
+        {
+          "qodely": "B2(res, G9(G1(1, 2, 3), E4(x, x * 2)))",
+          "javascript": "const res = [1, 2, 3].map(((x) => x * 2));"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G10",
+      "class": "G",
+      "number": 10,
+      "name": "arr_filter",
+      "description": "Filtert Elemente eines Arrays anhand einer Prädikatfunktion (arr.filter(fn)).",
+      "role": "expression",
+      "signature": "G10(arr, fn)",
+      "params": [
+        {
+          "name": "arr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-Array."
+        },
+        {
+          "name": "fn",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Prädikatfunktion."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{arr}.filter({fn})",
+      "examples": [
+        {
+          "qodely": "B2(res, G10(G1(1, 2, 3, 4), E4(x, x > 2)))",
+          "javascript": "const res = [1, 2, 3, 4].filter(((x) => x > 2));"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G11",
+      "class": "G",
+      "number": 11,
+      "name": "object_keys",
+      "description": "Liefert ein Array aller eigenen Schlüssel eines Objekts (Object.keys(obj)).",
+      "role": "expression",
+      "signature": "G11(obj)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quellobjekt."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Object.keys({obj})",
+      "examples": [
+        {
+          "qodely": "B2(ks, G11(G2(N\"a\", 1)))",
+          "javascript": "const ks = Object.keys({ \"a\": 1 });"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G12",
+      "class": "G",
+      "number": 12,
+      "name": "object_values",
+      "description": "Liefert ein Array aller eigenen Werte eines Objekts (Object.values(obj)).",
+      "role": "expression",
+      "signature": "G12(obj)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quellobjekt."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Object.values({obj})",
+      "examples": [
+        {
+          "qodely": "B2(vs, G12(G2(N\"a\", 1)))",
+          "javascript": "const vs = Object.values({ \"a\": 1 });"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H1",
+      "class": "H",
+      "number": 1,
+      "name": "read_file",
+      "description": "Liest eine UTF-8-Textdatei synchron über Node.js node:fs.",
+      "role": "expression",
+      "signature": "H1(path)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import fs from \"node:fs\";"
+      ],
+      "js_template": "fs.readFileSync({path}, \"utf8\")",
+      "examples": [
+        {
+          "qodely": "B2(txt, H1(N\"daten.txt\"))",
+          "javascript": "import fs from \"node:fs\";\n\nconst txt = fs.readFileSync(\"daten.txt\", \"utf8\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H2",
+      "class": "H",
+      "number": 2,
+      "name": "write_file",
+      "description": "Schreibt Text synchron als UTF-8 in eine Datei über Node.js node:fs.",
+      "role": "statement",
+      "signature": "H2(path, content)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad."
+        },
+        {
+          "name": "content",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu schreibender Inhalt."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import fs from \"node:fs\";"
+      ],
+      "js_template": "fs.writeFileSync({path}, String({content}), \"utf8\");",
+      "examples": [
+        {
+          "qodely": "H2(N\"out.txt\", N\"Hallo\")",
+          "javascript": "import fs from \"node:fs\";\n\nfs.writeFileSync(\"out.txt\", String(\"Hallo\"), \"utf8\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H3",
+      "class": "H",
+      "number": 3,
+      "name": "file_exists",
+      "description": "Prüft synchron, ob ein Dateipfad existiert (fs.existsSync).",
+      "role": "expression",
+      "signature": "H3(path)",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import fs from \"node:fs\";"
+      ],
+      "js_template": "fs.existsSync({path})",
+      "examples": [
+        {
+          "qodely": "B2(ok, H3(N\"daten.txt\"))",
+          "javascript": "import fs from \"node:fs\";\n\nconst ok = fs.existsSync(\"daten.txt\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "I1",
+      "class": "I",
+      "number": 1,
+      "name": "try",
+      "description": "Startet einen geschützten try-Block.",
+      "role": "statement",
+      "signature": "I1() { ... }",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "try {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "I1() { I4(N\"oops\") } I2(err) { F2(err) }",
+          "javascript": "try {\n  throw new Error(\"oops\");\n} catch (err) {\n  console.error(err);\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "I2",
+      "class": "I",
+      "number": 2,
+      "name": "catch",
+      "description": "Fängt Fehler aus einem vorausgehenden try-Block (catch (err) oder catch).",
+      "role": "statement",
+      "signature": "I2(err?) { ... }",
+      "params": [
+        {
+          "name": "err",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Name der Fehlervariable."
+        }
+      ],
+      "min_args": 0,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [
+        "I1"
+      ],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "catch ({err}) {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "I1() { F1(N\"ok\") } I2(e) { F2(e) }",
+          "javascript": "try {\n  console.log(\"ok\");\n} catch (e) {\n  console.error(e);\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "I3",
+      "class": "I",
+      "number": 3,
+      "name": "finally",
+      "description": "Führt Aufräumcode unabhängig von Erfolg oder Fehler nach try/catch aus.",
+      "role": "statement",
+      "signature": "I3() { ... }",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": true,
+      "chain_after": [
+        "I1",
+        "I2"
+      ],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "finally {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "I1() { F1(N\"run\") } I3() { F1(N\"done\") }",
+          "javascript": "try {\n  console.log(\"run\");\n} finally {\n  console.log(\"done\");\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "I4",
+      "class": "I",
+      "number": 4,
+      "name": "throw_error",
+      "description": "Wirft eine neue JavaScript-Error-Instanz (throw new Error(msg);).",
+      "role": "statement",
+      "signature": "I4(msg)",
+      "params": [
+        {
+          "name": "msg",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Fehlermeldung."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "throw new Error({msg});",
+      "examples": [
+        {
+          "qodely": "I4(N\"Ungültiger Zustand\")",
+          "javascript": "throw new Error(\"Ungültiger Zustand\");"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "J1",
+      "class": "J",
+      "number": 1,
+      "name": "import_default",
+      "description": "Importiert den Default-Export eines ES-Moduls unter einem Alias.",
+      "role": "statement",
+      "signature": "J1(mod, alias)",
+      "params": [
+        {
+          "name": "mod",
+          "param_type": "module_name",
+          "required": true,
+          "variadic": false,
+          "description": "Modulbezeichner oder Pfad (z. B. node:path)."
+        },
+        {
+          "name": "alias",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Lokaler Aliasname."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "import {alias} from \"{mod}\";",
+      "examples": [
+        {
+          "qodely": "J1(N\"node:path\", path)",
+          "javascript": "import path from \"node:path\";"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "J2",
+      "class": "J",
+      "number": 2,
+      "name": "import_named",
+      "description": "Importiert ein benanntes Symbol aus einem ES-Modul.",
+      "role": "statement",
+      "signature": "J2(mod, sym)",
+      "params": [
+        {
+          "name": "mod",
+          "param_type": "module_name",
+          "required": true,
+          "variadic": false,
+          "description": "Modulbezeichner oder Pfad."
+        },
+        {
+          "name": "sym",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zu importierendes Symbol."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "import { {sym} } from \"{mod}\";",
+      "examples": [
+        {
+          "qodely": "J2(N\"node:fs\", readFileSync)",
+          "javascript": "import { readFileSync } from \"node:fs\";"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "J3",
+      "class": "J",
+      "number": 3,
+      "name": "export_named",
+      "description": "Exportiert ein lokales Symbol als benannten ES-Modul-Export.",
+      "role": "statement",
+      "signature": "J3(sym)",
+      "params": [
+        {
+          "name": "sym",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zu exportierendes Symbol."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "export { {sym} };",
+      "examples": [
+        {
+          "qodely": "B2(version, 1) J3(version)",
+          "javascript": "const version = 1;\nexport { version };"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "K1",
+      "class": "K",
+      "number": 1,
+      "name": "add",
+      "description": "Addiert zwei oder mehr Ausdrücke (a + b + ...).",
+      "role": "expression",
+      "signature": "K1(a, b, *more)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Summand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Summand."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Summanden."
+        }
+      ],
+      "min_args": 2,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} + {b}[ + ...])",
+      "examples": [
+        {
+          "qodely": "B2(s, K1(1, 2, 3))",
+          "javascript": "const s = (1 + 2 + 3);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "K2",
+      "class": "K",
+      "number": 2,
+      "name": "sub",
+      "description": "Subtrahiert den zweiten numerischen Ausdruck vom ersten (a - b).",
+      "role": "expression",
+      "signature": "K2(a, b)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Minuend."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Subtrahend."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} - {b})",
+      "examples": [
+        {
+          "qodely": "B2(d, K2(10, 4))",
+          "javascript": "const d = (10 - 4);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K3",
+      "class": "K",
+      "number": 3,
+      "name": "mul",
+      "description": "Multipliziert zwei oder mehr Ausdrücke (a * b * ...).",
+      "role": "expression",
+      "signature": "K3(a, b, *more)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Faktor."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Faktor."
+        },
+        {
+          "name": "more",
+          "param_type": "number",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Faktoren."
+        }
+      ],
+      "min_args": 2,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} * {b}[ * ...])",
+      "examples": [
+        {
+          "qodely": "B2(p, K3(2, 3, 4))",
+          "javascript": "const p = (2 * 3 * 4);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K4",
+      "class": "K",
+      "number": 4,
+      "name": "div",
+      "description": "Dividiert den ersten numerischen Ausdruck durch den zweiten (a / b).",
+      "role": "expression",
+      "signature": "K4(a, b)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Dividend."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Divisor."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} / {b})",
+      "examples": [
+        {
+          "qodely": "B2(q, K4(7, 2))",
+          "javascript": "const q = (7 / 2);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K5",
+      "class": "K",
+      "number": 5,
+      "name": "mod",
+      "description": "Berechnet den Divisionsrest (a % b).",
+      "role": "expression",
+      "signature": "K5(a, b)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Dividend."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Divisor."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} % {b})",
+      "examples": [
+        {
+          "qodely": "B2(r, K5(7, 2))",
+          "javascript": "const r = (7 % 2);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K6",
+      "class": "K",
+      "number": 6,
+      "name": "pow",
+      "description": "Berechnet die Potenz (base ** exp).",
+      "role": "expression",
+      "signature": "K6(base, exp)",
+      "params": [
+        {
+          "name": "base",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Basis."
+        },
+        {
+          "name": "exp",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Exponent."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({base} ** {exp})",
+      "examples": [
+        {
+          "qodely": "B2(p, K6(2, 8))",
+          "javascript": "const p = (2 ** 8);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K7",
+      "class": "K",
+      "number": 7,
+      "name": "abs",
+      "description": "Berechnet den Betrag einer Zahl (Math.abs).",
+      "role": "expression",
+      "signature": "K7(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Numerischer Ausdruck."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Math.abs({val})",
+      "examples": [
+        {
+          "qodely": "B2(a, K7(-5))",
+          "javascript": "const a = Math.abs(-5);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K8",
+      "class": "K",
+      "number": 8,
+      "name": "round",
+      "description": "Rundet eine Zahl kaufmännisch zur nächsten Ganzzahl (Math.round).",
+      "role": "expression",
+      "signature": "K8(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Numerischer Ausdruck."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Math.round({val})",
+      "examples": [
+        {
+          "qodely": "B2(r, K8(3.6))",
+          "javascript": "const r = Math.round(3.6);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K9",
+      "class": "K",
+      "number": 9,
+      "name": "floor",
+      "description": "Rundet eine Zahl ab (Math.floor).",
+      "role": "expression",
+      "signature": "K9(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Numerischer Ausdruck."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Math.floor({val})",
+      "examples": [
+        {
+          "qodely": "B2(f, K9(3.9))",
+          "javascript": "const f = Math.floor(3.9);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K10",
+      "class": "K",
+      "number": 10,
+      "name": "ceil",
+      "description": "Rundet eine Zahl auf (Math.ceil).",
+      "role": "expression",
+      "signature": "K10(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Numerischer Ausdruck."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Math.ceil({val})",
+      "examples": [
+        {
+          "qodely": "B2(c, K10(3.1))",
+          "javascript": "const c = Math.ceil(3.1);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K11",
+      "class": "K",
+      "number": 11,
+      "name": "sqrt",
+      "description": "Berechnet die Quadratwurzel einer Zahl (Math.sqrt).",
+      "role": "expression",
+      "signature": "K11(val)",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Numerischer Ausdruck."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Math.sqrt({val})",
+      "examples": [
+        {
+          "qodely": "B2(w, K11(16))",
+          "javascript": "const w = Math.sqrt(16);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K12",
+      "class": "K",
+      "number": 12,
+      "name": "min",
+      "description": "Ermittelt das Minimum aus zwei oder mehr Zahlen (Math.min).",
+      "role": "expression",
+      "signature": "K12(a, b, *more)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Wert."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Wert."
+        },
+        {
+          "name": "more",
+          "param_type": "number",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Werte."
+        }
+      ],
+      "min_args": 2,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Math.min({a}, {b}[, ...])",
+      "examples": [
+        {
+          "qodely": "B2(m, K12(3, 1, 5))",
+          "javascript": "const m = Math.min(3, 1, 5);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K13",
+      "class": "K",
+      "number": 13,
+      "name": "max",
+      "description": "Ermittelt das Maximum aus zwei oder mehr Zahlen (Math.max).",
+      "role": "expression",
+      "signature": "K13(a, b, *more)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Wert."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Wert."
+        },
+        {
+          "name": "more",
+          "param_type": "number",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Werte."
+        }
+      ],
+      "min_args": 2,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "Math.max({a}, {b}[, ...])",
+      "examples": [
+        {
+          "qodely": "B2(m, K13(3, 1, 5))",
+          "javascript": "const m = Math.max(3, 1, 5);"
+        }
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "L1",
+      "class": "L",
+      "number": 1,
+      "name": "eq",
+      "description": "Prüft strikte Gleichheit (===).",
+      "role": "expression",
+      "signature": "L1(a, b)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Operand."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} === {b})",
+      "examples": [
+        {
+          "qodely": "B2(ok, L1(1, 1))",
+          "javascript": "const ok = (1 === 1);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L2",
+      "class": "L",
+      "number": 2,
+      "name": "ne",
+      "description": "Prüft strikte Ungleichheit (!==).",
+      "role": "expression",
+      "signature": "L2(a, b)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Operand."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} !== {b})",
+      "examples": [
+        {
+          "qodely": "B2(ok, L2(1, 2))",
+          "javascript": "const ok = (1 !== 2);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L3",
+      "class": "L",
+      "number": 3,
+      "name": "gt",
+      "description": "Prüft größer als (>).",
+      "role": "expression",
+      "signature": "L3(a, b)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Operand."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} > {b})",
+      "examples": [
+        {
+          "qodely": "B2(ok, L3(5, 2))",
+          "javascript": "const ok = (5 > 2);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L4",
+      "class": "L",
+      "number": 4,
+      "name": "ge",
+      "description": "Prüft größer oder gleich (>=).",
+      "role": "expression",
+      "signature": "L4(a, b)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Operand."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} >= {b})",
+      "examples": [
+        {
+          "qodely": "B2(ok, L4(5, 5))",
+          "javascript": "const ok = (5 >= 5);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L5",
+      "class": "L",
+      "number": 5,
+      "name": "lt",
+      "description": "Prüft kleiner als (<).",
+      "role": "expression",
+      "signature": "L5(a, b)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Operand."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} < {b})",
+      "examples": [
+        {
+          "qodely": "B2(ok, L5(2, 5))",
+          "javascript": "const ok = (2 < 5);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L6",
+      "class": "L",
+      "number": 6,
+      "name": "le",
+      "description": "Prüft kleiner oder gleich (<=).",
+      "role": "expression",
+      "signature": "L6(a, b)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Linker Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Rechter Operand."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} <= {b})",
+      "examples": [
+        {
+          "qodely": "B2(ok, L6(2, 2))",
+          "javascript": "const ok = (2 <= 2);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L7",
+      "class": "L",
+      "number": 7,
+      "name": "and",
+      "description": "Logisches Und (&&) für zwei oder mehr Ausdrücke.",
+      "role": "expression",
+      "signature": "L7(a, b, *more)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Operand."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Operanden."
+        }
+      ],
+      "min_args": 2,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} && {b}[ && ...])",
+      "examples": [
+        {
+          "qodely": "B2(ok, L7(True, False))",
+          "javascript": "const ok = (true && false);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L8",
+      "class": "L",
+      "number": 8,
+      "name": "or",
+      "description": "Logisches Oder (||) für zwei oder mehr Ausdrücke.",
+      "role": "expression",
+      "signature": "L8(a, b, *more)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Operand."
+        },
+        {
+          "name": "b",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Operand."
+        },
+        {
+          "name": "more",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Weitere Operanden."
+        }
+      ],
+      "min_args": 2,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({a} || {b}[ || ...])",
+      "examples": [
+        {
+          "qodely": "B2(ok, L8(False, True))",
+          "javascript": "const ok = (false || true);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L9",
+      "class": "L",
+      "number": 9,
+      "name": "not",
+      "description": "Logische Negation (!a).",
+      "role": "expression",
+      "signature": "L9(a)",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu negierender Ausdruck."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "(!{a})",
+      "examples": [
+        {
+          "qodely": "B2(ok, L9(False))",
+          "javascript": "const ok = (!false);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M1",
+      "class": "M",
+      "number": 1,
+      "name": "class",
+      "description": "Definiert eine ES2022-Klasse. Großbuchstaben-Argumente ergeben extends Base; Kleinbuchstaben-Argumente erzeugen einen Auto-Konstruktor.",
+      "role": "statement",
+      "signature": "M1(Name, *bases_or_fields) { ... }",
+      "params": [
+        {
+          "name": "Name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Klassenname."
+        },
+        {
+          "name": "bases_or_fields",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": true,
+          "description": "Optionale Basisklasse (Großbuchstabe) und/oder Konstruktorfelder (Kleinbuchstaben)."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "class {Name}[ extends {Base}] {\n  ...\n}",
+      "examples": [
+        {
+          "qodely": "M1(Punkt, x, y) { E1(summe) { E2(self.x + self.y) } }",
+          "javascript": "class Punkt {\n  constructor(x, y) {\n    this.x = x;\n    this.y = y;\n  }\n  summe() {\n    return this.x + this.y;\n  }\n}"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M2",
+      "class": "M",
+      "number": 2,
+      "name": "new_instance",
+      "description": "Instanziiert eine Klasse mit new Cls(...).",
+      "role": "expression",
+      "signature": "M2(Cls, *args)",
+      "params": [
+        {
+          "name": "Cls",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Klassenname."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Konstruktorargumente."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "new {Cls}({args})",
+      "examples": [
+        {
+          "qodely": "M1(Punkt, x, y) { A2() } B2(p, M2(Punkt, 3, 4))",
+          "javascript": "class Punkt {\n  constructor(x, y) {\n    this.x = x;\n    this.y = y;\n  }\n  /* pass */\n}\nconst p = new Punkt(3, 4);"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M3",
+      "class": "M",
+      "number": 3,
+      "name": "get_attr",
+      "description": "Liest ein Attribut eines Objekts (obj.attr).",
+      "role": "expression",
+      "signature": "M3(obj, attr)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zielobjekt."
+        },
+        {
+          "name": "attr",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Attributname."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{obj}.{attr}",
+      "examples": [
+        {
+          "qodely": "B2(o, G2(N\"x\", 10)) B2(v, M3(o, x))",
+          "javascript": "const o = { \"x\": 10 };\nconst v = o.x;"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M4",
+      "class": "M",
+      "number": 4,
+      "name": "set_attr",
+      "description": "Setzt ein Attribut eines Objekts (obj.attr = val;).",
+      "role": "statement",
+      "signature": "M4(obj, attr, val)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zielobjekt."
+        },
+        {
+          "name": "attr",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Attributname."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Neuer Wert."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{obj}.{attr} = {val};",
+      "examples": [
+        {
+          "qodely": "B2(o, G2(N\"x\", 10)) M4(o, x, 20)",
+          "javascript": "const o = { \"x\": 10 };\no.x = 20;"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M5",
+      "class": "M",
+      "number": 5,
+      "name": "call_method",
+      "description": "Ruft eine Methode eines Objekts auf (obj.method(...)).",
+      "role": "both",
+      "signature": "M5(obj, method, *args)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zielobjekt."
+        },
+        {
+          "name": "method",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Methodenname."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Methodenargumente."
+        }
+      ],
+      "min_args": 2,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "{obj}.{method}({args})",
+      "examples": [
+        {
+          "qodely": "B2(s, M5(N\"hi\", toUpperCase))",
+          "javascript": "const s = \"hi\".toUpperCase();"
+        }
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M6",
+      "class": "M",
+      "number": 6,
+      "name": "instanceof",
+      "description": "Prüft, ob ein Objekt eine Instanz einer Klasse ist ((obj instanceof Cls)).",
+      "role": "expression",
+      "signature": "M6(obj, Cls)",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu prüfendes Objekt."
+        },
+        {
+          "name": "Cls",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Klassenname."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "js_template": "({obj} instanceof {Cls})",
+      "examples": [
+        {
+          "qodely": "M1(Box) { A2() } B2(b, M2(Box)) B2(ok, M6(b, Box))",
+          "javascript": "class Box {\n  /* pass */\n}\nconst b = new Box();\nconst ok = (b instanceof Box);"
+        }
+      ],
+      "error_conditions": []
+    }
+  ]
+}
