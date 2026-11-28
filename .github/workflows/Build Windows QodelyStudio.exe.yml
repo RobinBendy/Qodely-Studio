@@ -10,15 +10,39 @@ jobs:
   build-windows-exe:
     runs-on: windows-latest
     steps:
+      # -----------------------------------------------------------------
+      # 1️⃣ Repository auschecken
+      # -----------------------------------------------------------------
       - name: Repository auschecken
         uses: actions/checkout@v4
 
+      # -----------------------------------------------------------------
+      # 2️⃣ Python 3.12 einrichten
+      # -----------------------------------------------------------------
       - name: Python 3.12 einrichten
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Projektverzeichnis ermitteln (Root, Unterordner oder Projekt-ZIP)
+      # -----------------------------------------------------------------
+      # 3️⃣ Node.js (für das JS‑Sandbox) und JDK (für das Java‑Sandbox) einrichten
+      # -----------------------------------------------------------------
+      - name: Node.js 22 einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: JDK 21 einrichten (für Java‑Sandbox)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      # -----------------------------------------------------------------
+      # 4️⃣ Projekt‑Root ermitteln (Repository‑Root, Unterordner oder ZIP)
+      # -----------------------------------------------------------------
+      - name: Projektverzeichnis ermitteln (Root, Unterordner oder Projekt‑ZIP)
         id: locate
         shell: pwsh
         run: |
@@ -50,21 +74,33 @@ jobs:
             }
           }
 
+      # -----------------------------------------------------------------
+      # 5️⃣ Abhängigkeiten (Build & Tests) installieren
+      # -----------------------------------------------------------------
       - name: Abhängigkeiten (Build & Tests) installieren
         working-directory: ${{ steps.locate.outputs.dir }}
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,build]"
 
+      # -----------------------------------------------------------------
+      # 6️⃣ Tests ausführen (inkl. Sandbox‑Tests für JS & Java)
+      # -----------------------------------------------------------------
       - name: Automatisierte Testsuite ausführen
         working-directory: ${{ steps.locate.outputs.dir }}
         run: pytest -ra
 
+      # -----------------------------------------------------------------
+      # 7️⃣ QodelyStudio.exe mit PyInstaller bauen
+      # -----------------------------------------------------------------
       - name: QodelyStudio.exe mit PyInstaller bauen
         working-directory: ${{ steps.locate.outputs.dir }}
         run: pyinstaller --clean --noconfirm packaging/qodely_studio.spec
 
-      - name: Smoke-Check der erzeugten .exe
+      # -----------------------------------------------------------------
+      # 8️⃣ Smoke‑Check der erzeugten .exe
+      # -----------------------------------------------------------------
+      - name: Smoke‑Check der erzeugten .exe
         working-directory: ${{ steps.locate.outputs.dir }}
         shell: pwsh
         run: |
@@ -74,6 +110,9 @@ jobs:
           }
           Get-Item "dist\QodelyStudio.exe"
 
+      # -----------------------------------------------------------------
+      # 9️⃣ .exe als Artifact hochladen
+      # -----------------------------------------------------------------
       - name: QodelyStudio.exe als Artifact bereitstellen
         uses: actions/upload-artifact@v4
         with:
