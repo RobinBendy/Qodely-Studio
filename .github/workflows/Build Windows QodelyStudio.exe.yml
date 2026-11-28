@@ -26,20 +26,19 @@ jobs:
             if ((Test-Path (Join-Path $basePath "packaging/qodely_studio.spec")) -and (Test-Path (Join-Path $basePath "src/qodely_cheap/desktop.py"))) {
               return $basePath
             }
-            $sub = Get-ChildItem -Path $basePath -Directory | Where-Object {
+            $sub = Get-ChildItem -Path$basePath -Directory | Where-Object {
               (Test-Path (Join-Path $_.FullName "packaging/qodely_studio.spec")) -and
               (Test-Path (Join-Path $_.FullName "src/qodely_cheap/desktop.py"))
             } | Select-Object -First 1
             if ($sub) {
-              return (Join-Path $basePath $sub.Name)
+              return (Join-Path $basePath$sub.Name)
             }
             return $null
           }
 
           $projectDir = Find-ProjectDir "."
 
-          if (-not $projectDir) {
-            $zipFile = Get-ChildItem -Filter "*.zip" | Select-Object -First 1
+          if (-not $projectDir) {$zipFile = Get-ChildItem -Filter "*.zip" | Select-Object -First 1
             if ($zipFile) {
               Write-Host "$($zipFile.Name) gefunden — entpacke automatisch nach _build_src..."
               Expand-Archive -Path $zipFile.FullName -DestinationPath "_build_src" -Force
@@ -48,7 +47,7 @@ jobs:
           }
 
           if ($projectDir) {
-            $cleanDir = $projectDir -replace '^\.\\', '' -replace '^\./', ''
+            $cleanDir =$projectDir -replace '^\.\\', '' -replace '^\./', ''
             Write-Host "Projektverzeichnis gefunden: $cleanDir"
             "dir=$cleanDir" >> $env:GITHUB_OUTPUT
           } else {
@@ -66,7 +65,9 @@ jobs:
 
       - name: Automatisierte Testsuite ausführen
         working-directory: ${{ steps.locate.outputs.dir }}
-        run: pytest -ra
+        run: |
+          node -e "1"
+          pytest -ra
 
       - name: QodelyStudio.exe mit PyInstaller bauen
         working-directory: ${{ steps.locate.outputs.dir }}
@@ -83,8 +84,3 @@ jobs:
           Get-Item "dist\QodelyStudio.exe"
 
       - name: QodelyStudio.exe als Artifact bereitstellen
-        uses: actions/upload-artifact@v4
-        with:
-          name: QodelyStudio-Windows-exe
-          path: ${{ steps.locate.outputs.dir }}/dist/QodelyStudio.exe
-          if-no-files-found: error
