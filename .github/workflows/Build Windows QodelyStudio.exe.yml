@@ -10,97 +10,69 @@ jobs:
   build-windows-exe:
     runs-on: windows-latest
     steps:
-      # -----------------------------------------------------------------
-      # 1️⃣ Repository auschecken
-      # -----------------------------------------------------------------
       - name: Repository auschecken
         uses: actions/checkout@v4
 
-      # -----------------------------------------------------------------
-      # 2️⃣ Python 3.12 einrichten
-      # -----------------------------------------------------------------
       - name: Python 3.12 einrichten
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # -----------------------------------------------------------------
-      # 3️⃣ Node.js (für das JS‑Sandbox) und JDK (für das Java‑Sandbox) einrichten
-      # -----------------------------------------------------------------
-      - name: Node.js 22 einrichten
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: "npm"
-
-      - name: JDK 21 einrichten (für Java‑Sandbox)
-        uses: actions/setup-java@v4
-        with:
-          distribution: "temurin"
-          java-version: "21"
-
-      # -----------------------------------------------------------------
-      # 4️⃣ Projekt‑Root ermitteln (Repository‑Root, Unterordner oder ZIP)
-      # -----------------------------------------------------------------
-      - name: Projektverzeichnis ermitteln (Root, Unterordner oder Projekt‑ZIP)
+      - name: Projektverzeichnis ermitteln (Root, Unterordner oder Projekt-ZIP)
         id: locate
         shell: pwsh
         run: |
-          if ((Test-Path "packaging/qodely_studio.spec") -and (Test-Path "src/qodely_cheap/desktop.py")) {
-            "dir=." >> $env:GITHUB_OUTPUT
-          } elseif ((Test-Path "qodely-cheap/packaging/qodely_studio.spec") -and (Test-Path "qodely-cheap/src/qodely_cheap/desktop.py")) {
-            "dir=qodely-cheap" >> $env:GITHUB_OUTPUT
-          } elseif (Test-Path "qodely-cheap-project.zip") {
-            Write-Host "qodely-cheap-project.zip gefunden — entpacke automatisch nach _build_src..."
-            Expand-Archive -Path "qodely-cheap-project.zip" -DestinationPath "_build_src" -Force
-            if ((Test-Path "_build_src/packaging/qodely_studio.spec") -and (Test-Path "_build_src/src/qodely_cheap/desktop.py")) {
-              "dir=_build_src" >> $env:GITHUB_OUTPUT
-            } else {
-              Write-Error "ZIP wurde entpackt, aber src/qodely_cheap/desktop.py fehlt darin."
-              exit 1
+          function Find-ProjectDir($basePath) {
+            if ((Test-Path (Join-Path $basePath "packaging/qodely_studio.spec")) -and (Test-Path (Join-Path $basePath "src/qodely_cheap/desktop.py"))) {
+              return $basePath
             }
-          } else {
-            $found = Get-ChildItem -Directory | Where-Object {
+            $sub = Get-ChildItem -Path $basePath -Directory | Where-Object {
               (Test-Path (Join-Path $_.FullName "packaging/qodely_studio.spec")) -and
               (Test-Path (Join-Path $_.FullName "src/qodely_cheap/desktop.py"))
             } | Select-Object -First 1
-            if ($found) {
-              "dir=$($found.Name)" >> $env:GITHUB_OUTPUT
-            } else {
-              Write-Host "Vorhandene Dateien/Ordner im Repo-Root:"
-              Get-ChildItem -Force | Format-Table Name, Mode
-              Write-Error "Der Ordner 'src/qodely_cheap/' fehlt im Repository! Bitte lade alle Ordner aus qodely-cheap-project.zip hoch oder lade 'qodely-cheap-project.zip' direkt ins Repo-Root."
-              exit 1
+            if ($sub) {
+              return (Join-Path $basePath $sub.Name)
+            }
+            return $null
+          }
+
+          $projectDir = Find-ProjectDir "."
+
+          if (-not $projectDir) {
+            $zipFile = Get-ChildItem -Filter "*.zip" | Select-Object -First 1
+            if ($zipFile) {
+              Write-Host "$($zipFile.Name) gefunden — entpacke automatisch nach _build_src..."
+              Expand-Archive -Path $zipFile.FullName -DestinationPath "_build_src" -Force
+              $projectDir = Find-ProjectDir "_build_src"
             }
           }
 
-      # -----------------------------------------------------------------
-      # 5️⃣ Abhängigkeiten (Build & Tests) installieren
-      # -----------------------------------------------------------------
+          if ($projectDir) {
+            $cleanDir = $projectDir -replace '^\.\\', '' -replace '^\./', ''
+            Write-Host "Projektverzeichnis gefunden: $cleanDir"
+            "dir=$cleanDir" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Host "Vorhandene Dateien/Ordner im Repo-Root:"
+            Get-ChildItem -Force | Format-Table Name, Mode
+            Write-Error "Der Ordner 'src/qodely_cheap/' oder 'packaging/qodely_studio.spec' fehlt im Repository!"
+            exit 1
+          }
+
       - name: Abhängigkeiten (Build & Tests) installieren
         working-directory: ${{ steps.locate.outputs.dir }}
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,build]"
 
-      # -----------------------------------------------------------------
-      # 6️⃣ Tests ausführen (inkl. Sandbox‑Tests für JS & Java)
-      # -----------------------------------------------------------------
       - name: Automatisierte Testsuite ausführen
         working-directory: ${{ steps.locate.outputs.dir }}
         run: pytest -ra
 
-      # -----------------------------------------------------------------
-      # 7️⃣ QodelyStudio.exe mit PyInstaller bauen
-      # -----------------------------------------------------------------
       - name: QodelyStudio.exe mit PyInstaller bauen
         working-directory: ${{ steps.locate.outputs.dir }}
         run: pyinstaller --clean --noconfirm packaging/qodely_studio.spec
 
-      # -----------------------------------------------------------------
-      # 8️⃣ Smoke‑Check der erzeugten .exe
-      # -----------------------------------------------------------------
-      - name: Smoke‑Check der erzeugten .exe
+      - name: Smoke-Check der erzeugten .exe
         working-directory: ${{ steps.locate.outputs.dir }}
         shell: pwsh
         run: |
@@ -110,9 +82,6 @@ jobs:
           }
           Get-Item "dist\QodelyStudio.exe"
 
-      # -----------------------------------------------------------------
-      # 9️⃣ .exe als Artifact hochladen
-      # -----------------------------------------------------------------
       - name: QodelyStudio.exe als Artifact bereitstellen
         uses: actions/upload-artifact@v4
         with:
