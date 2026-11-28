@@ -1,0 +1,3793 @@
+{
+  "version": "0.1.2-java",
+  "mode": "java",
+  "command_count": 103,
+  "total_commands": 103,
+  "syntax_rules": {
+    "version": "0.1.2-java",
+    "mode": "java",
+    "target": "Java 17 / Java 21 (Standard-Sprachfeatures, ohne Preview-Flags)",
+    "command_pattern": "[A-Ma-m][1-9][0-9]*",
+    "name_and_text_literal": "N\"...\" / n\"...\" (ausschließlich Namen/Text, niemals für Zahlen; {expr} -> \"...\" + (expr))",
+    "numbers": "-?[0-9]+(\\.[0-9]+)?",
+    "booleans": {
+      "True": "true",
+      "False": "false"
+    },
+    "null_literal": {
+      "None": "null"
+    },
+    "self_reference": {
+      "self": "this"
+    },
+    "direct_identifiers": "Bezeichner direkt (z. B. B1(x, 10), M1(Account, owner, balance)) oder als N\"...\"",
+    "dot_notation_and_calls": "obj.attr, fn(args), obj.methode(args) (auch als Statement)",
+    "infix_operators": {
+      "+": "+",
+      "-": "-",
+      "*": "*",
+      "/": "/",
+      "//": "Math.floorDiv",
+      "%": "%",
+      "**": "Math.pow",
+      "==": "== / Objects.equals",
+      "!=": "!= / !Objects.equals",
+      "<": "<",
+      "<=": "<=",
+      ">": ">",
+      ">=": ">=",
+      "and": "&&",
+      "or": "||",
+      "not": "!"
+    },
+    "blocks": "{ ... }",
+    "comments": "# ... -> // ...",
+    "forbidden": [
+      "N(123) oder N\"123\" in numerischen Parametern",
+      "0er-Befehle (z. B. A0, B0)",
+      "Rohstrings ohne N-Präfix"
+    ]
+  },
+  "classes": {
+    "N": {
+      "id": "N",
+      "title": "Namen und Text",
+      "description": "Sonderklasse für Bezeichner- und Textliterale in der Form N\"...\". N steht ausschließlich für Namen und Zeichenketten, niemals für Zahlen. Mit {expr}-Interpolation wird deterministisch Java-String-Verkettung (\"...\" + (expr)) erzeugt.",
+      "is_literal_class": true,
+      "command_count": 0,
+      "commands": []
+    },
+    "A": {
+      "id": "A",
+      "title": "Pakete, Importe & Laufzeit",
+      "description": "Paketdeklarationen, Importe (normal & statisch), Platzhalter, Thread.sleep, System.exit, assert und Typname.",
+      "is_literal_class": false,
+      "command_count": 8,
+      "commands": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ]
+    },
+    "B": {
+      "id": "B",
+      "title": "Variablen, Konstanten, Zuweisungen & Casts",
+      "description": "Lokale Variablen (var), Konstanten (final var), explizite Zuweisungen, Verbundoperatoren (+=, -=, *=, /=, %=), Typ-Casts und Null-Fallback.",
+      "is_literal_class": false,
+      "command_count": 11,
+      "commands": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11"
+      ]
+    },
+    "C": {
+      "id": "C",
+      "title": "Bedingungen & Verzweigungen",
+      "description": "if / else if / else-Blöcke, Ternär-Ausdruck sowie Java-17-Switch-Blöcke mit Pfeil-Cases (case ... -> { ... }).",
+      "is_literal_class": false,
+      "command_count": 7,
+      "commands": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ]
+    },
+    "D": {
+      "id": "D",
+      "title": "Schleifen & Iteration",
+      "description": "Zählende for-Range-Schleifen, for-each über Collections, while, do-while sowie break und continue.",
+      "is_literal_class": false,
+      "command_count": 6,
+      "commands": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ]
+    },
+    "E": {
+      "id": "E",
+      "title": "Methoden, Aufrufe & Lambdas",
+      "description": "Statische Methoden (oder Klassenmethoden in M1), return, direkte/explizite Aufrufe sowie Ein- und Zweiparameter-Lambdas.",
+      "is_literal_class": false,
+      "command_count": 6,
+      "commands": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    },
+    "F": {
+      "id": "F",
+      "title": "Ein- und Ausgabe (Console & Scanner)",
+      "description": "Ausgaben über System.out.println/print/printf, Fehlerausgabe über System.err.println sowie Zeileneingabe per Scanner.",
+      "is_literal_class": false,
+      "command_count": 5,
+      "commands": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    "G": {
+      "id": "G",
+      "title": "Collections & Streams (ArrayList, LinkedHashMap, LinkedHashSet)",
+      "description": "Veränderliche Listen, Maps und Sets, Elementzugriffe, Sortierung sowie Stream-Transformationen (map, filter).",
+      "is_literal_class": false,
+      "command_count": 15,
+      "commands": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ]
+    },
+    "H": {
+      "id": "H",
+      "title": "String-Operationen",
+      "description": "Java-String-Methoden: length, toUpperCase, toLowerCase, trim, split, join, replace, contains, startsWith, endsWith, substring und format.",
+      "is_literal_class": false,
+      "command_count": 12,
+      "commands": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "H8",
+        "H9",
+        "H10",
+        "H11",
+        "H12"
+      ]
+    },
+    "I": {
+      "id": "I",
+      "title": "Fehlerbehandlung (try/catch/finally/throw)",
+      "description": "Strukturierte try/catch/finally-Ketten sowie das Auslösen von RuntimeException oder typisierten Exceptions mit throw.",
+      "is_literal_class": false,
+      "command_count": 4,
+      "commands": [
+        "I1",
+        "I2",
+        "I3",
+        "I4"
+      ]
+    },
+    "J": {
+      "id": "J",
+      "title": "Dateien & NIO.2 (java.nio.file.Files)",
+      "description": "Lesen, Schreiben, Zeilenlesen, Existenzprüfung und Löschen von Dateien über Files und Path.of.",
+      "is_literal_class": false,
+      "command_count": 5,
+      "commands": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5"
+      ]
+    },
+    "K": {
+      "id": "K",
+      "title": "Mathematik (java.lang.Math)",
+      "description": "Standard-Math-Funktionen (abs, round, floor, ceil, sqrt, pow, min, max, random) sowie Math.PI.",
+      "is_literal_class": false,
+      "command_count": 10,
+      "commands": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8",
+        "K9",
+        "K10"
+      ]
+    },
+    "L": {
+      "id": "L",
+      "title": "Datum/Zeit, UUID & Typkonvertierung",
+      "description": "java.time (LocalDate, LocalTime, LocalDateTime, Instant), UUID sowie String.valueOf, Integer.parseInt, Double.parseDouble und Boolean.parseBoolean.",
+      "is_literal_class": false,
+      "command_count": 9,
+      "commands": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9"
+      ]
+    },
+    "M": {
+      "id": "M",
+      "title": "Klassen & Objektorientierung",
+      "description": "Klassen mit Auto-Konstruktor und Einfachvererbung (extends), new-Instanziierung, Feld-/super-Zugriff, instanceof und Feldzuweisung.",
+      "is_literal_class": false,
+      "command_count": 5,
+      "commands": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "A1",
+      "command_class": "A",
+      "number": 1,
+      "name": "package",
+      "signature": "A1(name)",
+      "summary": "Deklariert das Java-Paket am Dateianfang (package ...;).",
+      "description": "Deklariert das Java-Paket am Dateianfang (package ...;).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "package_name",
+          "required": true,
+          "variadic": false,
+          "description": "Gepunkteter Paketname, z. B. com.example."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "package {name};",
+      "examples": [
+        "A1(demo.app) F1(N\"ok\")"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "A2",
+      "command_class": "A",
+      "number": 2,
+      "name": "import",
+      "signature": "A2(target)",
+      "summary": "Importiert eine Java-Klasse oder ein Paket (import ...;).",
+      "description": "Importiert eine Java-Klasse oder ein Paket (import ...;).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "package_name",
+          "required": true,
+          "variadic": false,
+          "description": "Klassen- oder Paketpfad, z. B. java.util.List oder N\"java.util.*\"."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "import {target};",
+      "examples": [
+        "A2(java.util.Locale) F1(N\"ok\")"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "A3",
+      "command_class": "A",
+      "number": 3,
+      "name": "import_static",
+      "signature": "A3(target)",
+      "summary": "Importiert ein statisches Mitglied oder alle statischen Mitglieder (import static ...;).",
+      "description": "Importiert ein statisches Mitglied oder alle statischen Mitglieder (import static ...;).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "package_name",
+          "required": true,
+          "variadic": false,
+          "description": "Statisches Ziel, z. B. java.lang.Math.PI oder N\"java.lang.Math.*\"."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "import static {target};",
+      "examples": [
+        "A3(java.lang.Math.PI) F1(PI)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "A4",
+      "command_class": "A",
+      "number": 4,
+      "name": "pass",
+      "signature": "A4()",
+      "summary": "No-Op-Platzhalteranweisung (/* pass */).",
+      "description": "No-Op-Platzhalteranweisung (/* pass */).",
+      "role": "statement",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "/* pass */",
+      "examples": [
+        "C1(True) { A4() }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "A5",
+      "command_class": "A",
+      "number": 5,
+      "name": "sleep_ms",
+      "signature": "A5(ms)",
+      "summary": "Pausiert den aktuellen Thread für die angegebene Dauer in Millisekunden (Thread.sleep).",
+      "description": "Pausiert den aktuellen Thread für die angegebene Dauer in Millisekunden (Thread.sleep).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "ms",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Wartezeit in Millisekunden."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "try { Thread.sleep({ms}); } catch (InterruptedException _e) { Thread.currentThread().interrupt(); }",
+      "examples": [
+        "A5(10)"
+      ],
+      "error_conditions": [
+        "N\"...\" als Millisekunden-Argument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "A6",
+      "command_class": "A",
+      "number": 6,
+      "name": "exit",
+      "signature": "A6(code?)",
+      "summary": "Beendet die JVM mit einem optionalen Exit-Code (Standard: 0).",
+      "description": "Beendet die JVM mit einem optionalen Exit-Code (Standard: 0).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "code",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Ganzzahl-Exit-Code."
+        }
+      ],
+      "min_args": 0,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "System.exit({code});",
+      "examples": [
+        "C1(False) { A6(0) }"
+      ],
+      "error_conditions": [
+        "N\"...\" als Exit-Code wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "A7",
+      "command_class": "A",
+      "number": 7,
+      "name": "assert",
+      "signature": "A7(cond, msg?)",
+      "summary": "Prüft eine Java-Zusicherung (assert cond [: msg];).",
+      "description": "Prüft eine Java-Zusicherung (assert cond [: msg];).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu prüfende boolesche Bedingung."
+        },
+        {
+          "name": "msg",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionale Fehlermeldung."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "assert {cond} : {msg};",
+      "examples": [
+        "B1(x, 5) A7(x > 0, N\"x muss positiv sein\")"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "A8",
+      "command_class": "A",
+      "number": 8,
+      "name": "class_name",
+      "signature": "A8(val)",
+      "summary": "Liefert den einfachen Java-Klassennamen eines Werts zur Laufzeit.",
+      "description": "Liefert den einfachen Java-Klassennamen eines Werts zur Laufzeit.",
+      "role": "expression",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Beliebiger Ausdruck."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "((Object) ({val})).getClass().getSimpleName()",
+      "examples": [
+        "B1(t, A8(42)) F1(t)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B1",
+      "command_class": "B",
+      "number": 1,
+      "name": "var_decl",
+      "signature": "B1(name, val)",
+      "summary": "Deklariert eine lokale Variable mit var (bzw. Object bei None) oder weist einer bestehenden Variable/einem Feld zu.",
+      "description": "Deklariert eine lokale Variable mit var (bzw. Object bei None) oder weist einer bestehenden Variable/einem Feld zu.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Variablenname oder Feldziel (z. B. self.balance)."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Initial- oder Zuweisungswert."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "var {name} = {val};",
+      "examples": [
+        "B1(x, 10) F1(x)",
+        "B1(empty, None) F1(empty)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B2",
+      "command_class": "B",
+      "number": 2,
+      "name": "const_decl",
+      "signature": "B2(name, val)",
+      "summary": "Deklariert eine unveränderliche lokale Konstante mit final var.",
+      "description": "Deklariert eine unveränderliche lokale Konstante mit final var.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Konstantenname."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Konstanter Wert."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "final var {name} = {val};",
+      "examples": [
+        "B2(PI, 3.14159) F1(PI)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B3",
+      "command_class": "B",
+      "number": 3,
+      "name": "assign",
+      "signature": "B3(target, val)",
+      "summary": "Weist einer bereits deklarierten Variable oder einem Objektfeld einen neuen Wert zu (=).",
+      "description": "Weist einer bereits deklarierten Variable oder einem Objektfeld einen neuen Wert zu (=).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zielvariable oder Feld (z. B. self.balance)."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Neuer Wert."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{target} = {val};",
+      "examples": [
+        "B1(x, 1) B3(x, 42) F1(x)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B4",
+      "command_class": "B",
+      "number": 4,
+      "name": "add_assign",
+      "signature": "B4(target, val)",
+      "summary": "Addiert oder konkateniert einen Wert direkt auf eine Variable oder ein Feld (+=).",
+      "description": "Addiert oder konkateniert einen Wert direkt auf eine Variable oder ein Feld (+=).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zielvariable oder Feld."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Summand oder anzuhängender Wert."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{target} += {val};",
+      "examples": [
+        "B1(s, 10) B4(s, 5) F1(s)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B5",
+      "command_class": "B",
+      "number": 5,
+      "name": "sub_assign",
+      "signature": "B5(target, val)",
+      "summary": "Subtrahiert einen numerischen Wert direkt von einer Variable oder einem Feld (-=).",
+      "description": "Subtrahiert einen numerischen Wert direkt von einer Variable oder einem Feld (-=).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zielvariable oder Feld."
+        },
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Subtrahend."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{target} -= {val};",
+      "examples": [
+        "B1(s, 10) B5(s, 3) F1(s)"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "B6",
+      "command_class": "B",
+      "number": 6,
+      "name": "mul_assign",
+      "signature": "B6(target, val)",
+      "summary": "Multipliziert eine Variable oder ein Feld direkt mit einem Faktor (*=).",
+      "description": "Multipliziert eine Variable oder ein Feld direkt mit einem Faktor (*=).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zielvariable oder Feld."
+        },
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Faktor."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{target} *= {val};",
+      "examples": [
+        "B1(s, 4) B6(s, 3) F1(s)"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "B7",
+      "command_class": "B",
+      "number": 7,
+      "name": "div_assign",
+      "signature": "B7(target, val)",
+      "summary": "Dividiert eine Variable oder ein Feld direkt durch einen Divisor (/=).",
+      "description": "Dividiert eine Variable oder ein Feld direkt durch einen Divisor (/=).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zielvariable oder Feld."
+        },
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Divisor."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{target} /= {val};",
+      "examples": [
+        "B1(s, 20) B7(s, 4) F1(s)"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "B8",
+      "command_class": "B",
+      "number": 8,
+      "name": "mod_assign",
+      "signature": "B8(target, val)",
+      "summary": "Berechnet den Divisionsrest direkt auf eine Variable oder ein Feld (%=).",
+      "description": "Berechnet den Divisionsrest direkt auf eine Variable oder ein Feld (%=).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zielvariable oder Feld."
+        },
+        {
+          "name": "val",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Modulus."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{target} %= {val};",
+      "examples": [
+        "B1(s, 10) B8(s, 3) F1(s)"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "B9",
+      "command_class": "B",
+      "number": 9,
+      "name": "cast",
+      "signature": "B9(expr, type)",
+      "summary": "Führt einen expliziten Java-Typ-Cast aus (((Type) (expr))).",
+      "description": "Führt einen expliziten Java-Typ-Cast aus (((Type) (expr))).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "expr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu konvertierender Ausdruck."
+        },
+        {
+          "name": "type",
+          "param_type": "type_name",
+          "required": true,
+          "variadic": false,
+          "description": "Zieltyp (z. B. int, double, String)."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "(({type}) ({expr}))",
+      "examples": [
+        "B1(n, B9(3.7, int)) F1(n)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B10",
+      "command_class": "B",
+      "number": 10,
+      "name": "nullish",
+      "signature": "B10(val, fallback)",
+      "summary": "Liefert einen Ersatzwert, falls der erste Ausdruck null ist (Objects.requireNonNullElse).",
+      "description": "Liefert einen Ersatzwert, falls der erste Ausdruck null ist (Objects.requireNonNullElse).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Möglicherweise null-wertiger Ausdruck."
+        },
+        {
+          "name": "fallback",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Nicht-null Ersatzwert."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.Objects;"
+      ],
+      "java_output": "Objects.requireNonNullElse({val}, {fallback})",
+      "examples": [
+        "B1(label, B10(None, N\"Standard\")) F1(label)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "B11",
+      "command_class": "B",
+      "number": 11,
+      "name": "typed_var",
+      "signature": "B11(type, name, val)",
+      "summary": "Deklariert eine explizit typisierte lokale Variable (Type name = val;).",
+      "description": "Deklariert eine explizit typisierte lokale Variable (Type name = val;).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "type",
+          "param_type": "type_name",
+          "required": true,
+          "variadic": false,
+          "description": "Java-Typ (z. B. int, double, String)."
+        },
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Variablenname."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Initialwert."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{type} {name} = {val};",
+      "examples": [
+        "B11(double, ratio, 0.5) F1(ratio)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C1",
+      "command_class": "C",
+      "number": 1,
+      "name": "if",
+      "signature": "C1(cond) { ... }",
+      "summary": "Startet eine bedingte Verzweigung (if).",
+      "description": "Startet eine bedingte Verzweigung (if).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Boolesche Bedingung."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "if ({cond}) {\n    ...\n}",
+      "examples": [
+        "B1(x, 5) C1(x > 0) { F1(N\"positiv\") }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C2",
+      "command_class": "C",
+      "number": 2,
+      "name": "else_if",
+      "signature": "C2(cond) { ... }",
+      "summary": "Fügt eine weitere Bedingungsklausel (else if) an C1 oder C2 an.",
+      "description": "Fügt eine weitere Bedingungsklausel (else if) an C1 oder C2 an.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Weitere boolesche Bedingung."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [
+        "C1",
+        "C2"
+      ],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "else if ({cond}) {\n    ...\n}",
+      "examples": [
+        "B1(x, 0) C1(x > 0) { F1(N\"+\") } C2(x == 0) { F1(N\"0\") }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C3",
+      "command_class": "C",
+      "number": 3,
+      "name": "else",
+      "signature": "C3() { ... }",
+      "summary": "Fügt einen abschließenden Alternativzweig (else) an C1 oder C2 an.",
+      "description": "Fügt einen abschließenden Alternativzweig (else) an C1 oder C2 an.",
+      "role": "statement",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": true,
+      "chain_after": [
+        "C1",
+        "C2"
+      ],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "else {\n    ...\n}",
+      "examples": [
+        "B1(x, -1) C1(x > 0) { F1(N\"+\") } C3 { F1(N\"-\") }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C4",
+      "command_class": "C",
+      "number": 4,
+      "name": "ternary",
+      "signature": "C4(cond, t, f)",
+      "summary": "Bedingter Ternär-Ausdruck ((cond ? t : f)).",
+      "description": "Bedingter Ternär-Ausdruck ((cond ? t : f)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Boolesche Bedingung."
+        },
+        {
+          "name": "t",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Wert bei Wahr."
+        },
+        {
+          "name": "f",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Wert bei Falsch."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "({cond} ? {t} : {f})",
+      "examples": [
+        "B1(tag, C4(True, N\"ja\", N\"nein\")) F1(tag)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C5",
+      "command_class": "C",
+      "number": 5,
+      "name": "switch",
+      "signature": "C5(expr) { ... }",
+      "summary": "Startet eine Java-17-Switch-Anweisung mit C6/C7-Zweigen.",
+      "description": "Startet eine Java-17-Switch-Anweisung mit C6/C7-Zweigen.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "expr",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Selektor-Ausdruck (z. B. int oder String)."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "switch ({expr}) {\n    ...\n}",
+      "examples": [
+        "B1(day, 1) C5(day) { C6(1) { F1(N\"Mon\") } C7 { F1(N\"Other\") } }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C6",
+      "command_class": "C",
+      "number": 6,
+      "name": "case",
+      "signature": "C6(val) { ... }",
+      "summary": "Definiert einen Pfeil-Case-Zweig (case val -> { ... }) innerhalb von C5.",
+      "description": "Definiert einen Pfeil-Case-Zweig (case val -> { ... }) innerhalb von C5.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Konstanter Case-Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [
+        "C5"
+      ],
+      "auto_imports": [],
+      "java_output": "case {val} -> {\n    ...\n}",
+      "examples": [
+        "B1(code, N\"A\") C5(code) { C6(N\"A\") { F1(N\"Alpha\") } C7 { F1(N\"Other\") } }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "C7",
+      "command_class": "C",
+      "number": 7,
+      "name": "default_case",
+      "signature": "C7() { ... }",
+      "summary": "Definiert den Standardzweig (default -> { ... }) innerhalb von C5.",
+      "description": "Definiert den Standardzweig (default -> { ... }) innerhalb von C5.",
+      "role": "statement",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [
+        "C5"
+      ],
+      "auto_imports": [],
+      "java_output": "default -> {\n    ...\n}",
+      "examples": [
+        "B1(n, 9) C5(n) { C6(1) { F1(N\"eins\") } C7 { F1(N\"sonst\") } }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "D1",
+      "command_class": "D",
+      "number": 1,
+      "name": "for_range",
+      "signature": "D1(var, start, stop?, step?) { ... }",
+      "summary": "Zählende for-Schleife über (stop), (start, stop) oder (start, stop, step).",
+      "description": "Zählende for-Schleife über (stop), (start, stop) oder (start, stop, step).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "var",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Name der int-Laufvariable."
+        },
+        {
+          "name": "start",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Endwert (bei 2 Arg.) oder Startwert (bei 3–4 Arg.)."
+        },
+        {
+          "name": "stop",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Exklusiver Endwert."
+        },
+        {
+          "name": "step",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Schrittweite (ungleich 0)."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 4,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "for (int {var} = {start}; {var} < {stop}; {var} += {step}) {\n    ...\n}",
+      "examples": [
+        "D1(i, 3) { F1(i) }",
+        "D1(i, 0, 6, 2) { F1(i) }"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "D2",
+      "command_class": "D",
+      "number": 2,
+      "name": "for_each",
+      "signature": "D2(var, iterable) { ... }",
+      "summary": "Iteriert mit Enhanced-for (for (var x : col)) über Liste, Set, Map oder String.",
+      "description": "Iteriert mit Enhanced-for (for (var x : col)) über Liste, Set, Map oder String.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "var",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Name der Elementvariable."
+        },
+        {
+          "name": "iterable",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Collection, Map oder String."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "for (var {var} : {iterable}) {\n    ...\n}",
+      "examples": [
+        "D2(x, G1(10, 20, 30)) { F1(x) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "D3",
+      "command_class": "D",
+      "number": 3,
+      "name": "while",
+      "signature": "D3(cond) { ... }",
+      "summary": "Wiederholt einen Block, solange die Bedingung erfüllt ist (while).",
+      "description": "Wiederholt einen Block, solange die Bedingung erfüllt ist (while).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Boolesche Schleifenbedingung."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "while ({cond}) {\n    ...\n}",
+      "examples": [
+        "B1(n, 3) D3(n > 0) { B5(n, 1) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "D4",
+      "command_class": "D",
+      "number": 4,
+      "name": "do_while",
+      "signature": "D4(cond) { ... }",
+      "summary": "Fußgesteuerte Schleife (do { ... } while (cond);).",
+      "description": "Fußgesteuerte Schleife (do { ... } while (cond);).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "cond",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Boolesche Fortsetzungsbedingung."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "do {\n    ...\n} while ({cond});",
+      "examples": [
+        "B1(n, 0) D4(n < 2) { B4(n, 1) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "D5",
+      "command_class": "D",
+      "number": 5,
+      "name": "break",
+      "signature": "D5()",
+      "summary": "Bricht die unmittelbar umschließende Schleife ab (break;).",
+      "description": "Bricht die unmittelbar umschließende Schleife ab (break;).",
+      "role": "statement",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "auto_imports": [],
+      "java_output": "break;",
+      "examples": [
+        "D1(i, 5) { C1(i == 2) { D5() } }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "D6",
+      "command_class": "D",
+      "number": 6,
+      "name": "continue",
+      "signature": "D6()",
+      "summary": "Springt unmittelbar zur nächsten Iteration der umschließenden Schleife (continue;).",
+      "description": "Springt unmittelbar zur nächsten Iteration der umschließenden Schleife (continue;).",
+      "role": "statement",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "auto_imports": [],
+      "java_output": "continue;",
+      "examples": [
+        "D1(i, 5) { C1(i == 2) { D6() } F1(i) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E1",
+      "command_class": "E",
+      "number": 1,
+      "name": "method",
+      "signature": "E1(name, *params) { ... }",
+      "summary": "Definiert eine statische Methode in Main oder eine Instanzmethode innerhalb einer M1-Klasse (Typen werden deterministisch inferiert).",
+      "description": "Definiert eine statische Methode in Main oder eine Instanzmethode innerhalb einer M1-Klasse (Typen werden deterministisch inferiert).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Methodenname."
+        },
+        {
+          "name": "params",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": true,
+          "description": "Parameternamen."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "static <Ret> {name}(<Params>) {\n    ...\n}",
+      "examples": [
+        "E1(add, a, b) { E2(a + b) } F1(add(3, 4))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E2",
+      "command_class": "E",
+      "number": 2,
+      "name": "return",
+      "signature": "E2(val?)",
+      "summary": "Gibt optional einen Wert aus einer E1-Methode zurück (return [val];).",
+      "description": "Gibt optional einen Wert aus einer E1-Methode zurück (return [val];).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Rückgabewert."
+        }
+      ],
+      "min_args": 0,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [
+        "E1"
+      ],
+      "auto_imports": [],
+      "java_output": "return {val};",
+      "examples": [
+        "E1(square, x) { E2(x * x) } F1(square(5))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E3",
+      "command_class": "E",
+      "number": 3,
+      "name": "call",
+      "signature": "E3(name, *args)",
+      "summary": "Ruft eine statische oder lokale Methode explizit mit Argumenten auf.",
+      "description": "Ruft eine statische oder lokale Methode explizit mit Argumenten auf.",
+      "role": "both",
+      "params": [
+        {
+          "name": "name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Methodenname."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Aufrufargumente."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{name}({args})",
+      "examples": [
+        "E1(dbl, x) { E2(x * 2) } F1(E3(dbl, 21))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E4",
+      "command_class": "E",
+      "number": 4,
+      "name": "lambda",
+      "signature": "E4(param, body)",
+      "summary": "Erzeugt einen Java-Lambda-Ausdruck mit einem Parameter ((param -> body)).",
+      "description": "Erzeugt einen Java-Lambda-Ausdruck mit einem Parameter ((param -> body)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "param",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Lambda-Parametername."
+        },
+        {
+          "name": "body",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ausdrucksrumpf."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "({param} -> {body})",
+      "examples": [
+        "B1(ys, G11(G1(1, 2, 3), E4(x, x * 2))) F1(ys)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E5",
+      "command_class": "E",
+      "number": 5,
+      "name": "method_call",
+      "signature": "E5(obj, method, *args)",
+      "summary": "Ruft eine Methode auf einem Objekt auf (obj.method(args...)).",
+      "description": "Ruft eine Methode auf einem Objekt auf (obj.method(args...)).",
+      "role": "both",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zielobjekt."
+        },
+        {
+          "name": "method",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Methodenname."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Methodenargumente."
+        }
+      ],
+      "min_args": 2,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{obj}.{method}({args})",
+      "examples": [
+        "B1(u, E5(N\"hallo\", toUpperCase)) F1(u)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "E6",
+      "command_class": "E",
+      "number": 6,
+      "name": "bi_lambda",
+      "signature": "E6(p1, p2, body)",
+      "summary": "Erzeugt einen Java-Lambda-Ausdruck mit zwei Parametern (((p1, p2) -> body)).",
+      "description": "Erzeugt einen Java-Lambda-Ausdruck mit zwei Parametern (((p1, p2) -> body)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "p1",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Erster Parametername."
+        },
+        {
+          "name": "p2",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Zweiter Parametername."
+        },
+        {
+          "name": "body",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ausdrucksrumpf."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "(({p1}, {p2}) -> {body})",
+      "examples": [
+        "B1(adder, E6(a, b, a + b)) F1(adder.apply(2, 3))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "F1",
+      "command_class": "F",
+      "number": 1,
+      "name": "println",
+      "signature": "F1(*vals)",
+      "summary": "Gibt null, einen oder mehrere Werte mit Zeilenumbruch auf System.out aus.",
+      "description": "Gibt null, einen oder mehrere Werte mit Zeilenumbruch auf System.out aus.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "vals",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Auszugebende Werte."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "System.out.println({vals});",
+      "examples": [
+        "F1(N\"Hallo Java\")",
+        "F1(N\"Summe:\", 42)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "F2",
+      "command_class": "F",
+      "number": 2,
+      "name": "print",
+      "signature": "F2(val)",
+      "summary": "Gibt einen Wert ohne Zeilenumbruch auf System.out aus.",
+      "description": "Gibt einen Wert ohne Zeilenumbruch auf System.out aus.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Auszugebender Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "System.out.print({val});",
+      "examples": [
+        "F2(N\"Hallo \") F1(N\"Welt\")"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "F3",
+      "command_class": "F",
+      "number": 3,
+      "name": "printf",
+      "signature": "F3(fmt, *args)",
+      "summary": "Gibt formatierten Text über System.out.printf aus.",
+      "description": "Gibt formatierten Text über System.out.printf aus.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "fmt",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Format-Zeichenkette (z. B. N\"%s: %d\\n\")."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Format-Argumente."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "System.out.printf({fmt}, {args});",
+      "examples": [
+        "F3(N\"%s=%d\\n\", N\"x\", 7)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "F4",
+      "command_class": "F",
+      "number": 4,
+      "name": "err_println",
+      "signature": "F4(*vals)",
+      "summary": "Gibt eine Fehlermeldung mit Zeilenumbruch auf System.err aus.",
+      "description": "Gibt eine Fehlermeldung mit Zeilenumbruch auf System.err aus.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "vals",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Fehlerwerte."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "System.err.println({vals});",
+      "examples": [
+        "F4(N\"Fehler aufgetreten\")"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "F5",
+      "command_class": "F",
+      "number": 5,
+      "name": "input_line",
+      "signature": "F5(prompt?)",
+      "summary": "Liest eine Textzeile von System.in mittels Scanner (optional mit Prompt).",
+      "description": "Liest eine Textzeile von System.in mittels Scanner (optional mit Prompt).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "prompt",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler Eingabe-Prompt."
+        }
+      ],
+      "min_args": 0,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.Scanner;"
+      ],
+      "java_output": "_readLine({prompt})",
+      "examples": [
+        "C1(False) { B1(line, F5(N\"Name: \")) F1(line) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G1",
+      "command_class": "G",
+      "number": 1,
+      "name": "list",
+      "signature": "G1(*items)",
+      "summary": "Erstellt eine veränderliche ArrayList aus null oder mehr Elementen.",
+      "description": "Erstellt eine veränderliche ArrayList aus null oder mehr Elementen.",
+      "role": "expression",
+      "params": [
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Listenelemente."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.ArrayList;"
+      ],
+      "java_output": "new ArrayList<>(List.of({items}))",
+      "examples": [
+        "B1(xs, G1(1, 2, 3)) F1(xs)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G2",
+      "command_class": "G",
+      "number": 2,
+      "name": "map",
+      "signature": "G2(*kv)",
+      "summary": "Erstellt eine veränderliche LinkedHashMap aus abwechselnden Schlüssel-Wert-Paaren.",
+      "description": "Erstellt eine veränderliche LinkedHashMap aus abwechselnden Schlüssel-Wert-Paaren.",
+      "role": "expression",
+      "params": [
+        {
+          "name": "kv",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Gerade Anzahl an Schlüssel-/Wert-Paaren."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.LinkedHashMap;"
+      ],
+      "java_output": "new LinkedHashMap<>(Map.of({kv}))",
+      "examples": [
+        "B1(m, G2(N\"a\", 1, N\"b\", 2)) F1(m)"
+      ],
+      "error_conditions": [
+        "Ungerade Anzahl an Schlüssel-/Wert-Argumenten wird abgelehnt (VAL007)."
+      ]
+    },
+    {
+      "id": "G3",
+      "command_class": "G",
+      "number": 3,
+      "name": "set",
+      "signature": "G3(*items)",
+      "summary": "Erstellt ein veränderliches LinkedHashSet (erhält Einfügereihenfolge, dedupliziert sicher).",
+      "description": "Erstellt ein veränderliches LinkedHashSet (erhält Einfügereihenfolge, dedupliziert sicher).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Set-Elemente."
+        }
+      ],
+      "min_args": 0,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.LinkedHashSet;"
+      ],
+      "java_output": "new LinkedHashSet<>(List.of({items}))",
+      "examples": [
+        "B1(s, G3(1, 2, 2, 3)) F1(s)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G4",
+      "command_class": "G",
+      "number": 4,
+      "name": "add",
+      "signature": "G4(col, item)",
+      "summary": "Fügt einer Liste oder einem Set ein Element hinzu (col.add(item);).",
+      "description": "Fügt einer Liste oder einem Set ein Element hinzu (col.add(item);).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "ArrayList oder LinkedHashSet."
+        },
+        {
+          "name": "item",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Hinzuzufügendes Element."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{col}.add({item});",
+      "examples": [
+        "B1(xs, G1(1, 2)) G4(xs, 3) F1(xs)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G5",
+      "command_class": "G",
+      "number": 5,
+      "name": "get",
+      "signature": "G5(col, key)",
+      "summary": "Liest ein Element per Index aus einer Liste oder per Schlüssel aus einer Map (col.get(key)).",
+      "description": "Liest ein Element per Index aus einer Liste oder per Schlüssel aus einer Map (col.get(key)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "List oder Map."
+        },
+        {
+          "name": "key",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Index (int) oder Map-Schlüssel."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{col}.get({key})",
+      "examples": [
+        "B1(xs, G1(10, 20)) F1(G5(xs, 1))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G6",
+      "command_class": "G",
+      "number": 6,
+      "name": "set",
+      "signature": "G6(col, key, val)",
+      "summary": "Aktualisiert ein Element in einer Liste (col.set(idx, val)) oder Map (col.put(k, val)).",
+      "description": "Aktualisiert ein Element in einer Liste (col.set(idx, val)) oder Map (col.put(k, val)).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "List oder Map."
+        },
+        {
+          "name": "key",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Index oder Schlüssel."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Neuer Wert."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{col}.set({key}, {val});",
+      "examples": [
+        "B1(xs, G1(1, 2)) G6(xs, 0, 99) F1(xs)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G7",
+      "command_class": "G",
+      "number": 7,
+      "name": "remove",
+      "signature": "G7(col, key)",
+      "summary": "Entfernt ein Element per Index/Schlüssel/Wert aus List, Map oder Set (col.remove(arg)).",
+      "description": "Entfernt ein Element per Index/Schlüssel/Wert aus List, Map oder Set (col.remove(arg)).",
+      "role": "both",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "List, Map oder Set."
+        },
+        {
+          "name": "key",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Index, Schlüssel oder Element."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{col}.remove({key})",
+      "examples": [
+        "B1(xs, G1(10, 20, 30)) G7(xs, 1) F1(xs)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G8",
+      "command_class": "G",
+      "number": 8,
+      "name": "size",
+      "signature": "G8(col)",
+      "summary": "Liefert die Anzahl der Elemente einer Collection oder Map (col.size()).",
+      "description": "Liefert die Anzahl der Elemente einer Collection oder Map (col.size()).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "List, Map oder Set."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{col}.size()",
+      "examples": [
+        "B1(n, G8(G1(1, 2, 3))) F1(n)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G9",
+      "command_class": "G",
+      "number": 9,
+      "name": "contains",
+      "signature": "G9(col, item)",
+      "summary": "Prüft, ob ein Element in List/Set (contains) oder ein Schlüssel in Map (containsKey) enthalten ist.",
+      "description": "Prüft, ob ein Element in List/Set (contains) oder ein Schlüssel in Map (containsKey) enthalten ist.",
+      "role": "expression",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "List, Set oder Map."
+        },
+        {
+          "name": "item",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Gesuchtes Element oder Schlüssel."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{col}.contains({item})",
+      "examples": [
+        "B1(ok, G9(G1(1, 2, 3), 2)) F1(ok)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G10",
+      "command_class": "G",
+      "number": 10,
+      "name": "sort",
+      "signature": "G10(list)",
+      "summary": "Sortiert eine veränderliche Liste in-place in natürlicher Ordnung (Collections.sort).",
+      "description": "Sortiert eine veränderliche Liste in-place in natürlicher Ordnung (Collections.sort).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "list",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu sortierende Liste."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.Collections;"
+      ],
+      "java_output": "Collections.sort({list});",
+      "examples": [
+        "B1(xs, G1(3, 1, 2)) G10(xs) F1(xs)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G11",
+      "command_class": "G",
+      "number": 11,
+      "name": "stream_map",
+      "signature": "G11(col, fn)",
+      "summary": "Transformiert jedes Element einer Collection per Java Stream API (.stream().map(fn).toList()).",
+      "description": "Transformiert jedes Element einer Collection per Java Stream API (.stream().map(fn).toList()).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-Collection."
+        },
+        {
+          "name": "fn",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Transformations-Lambda (z. B. E4(x, x * 2))."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{col}.stream().map({fn}).toList()",
+      "examples": [
+        "B1(doubled, G11(G1(1, 2, 3), E4(x, x * 2))) F1(doubled)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G12",
+      "command_class": "G",
+      "number": 12,
+      "name": "stream_filter",
+      "signature": "G12(col, pred)",
+      "summary": "Filtert Elemente einer Collection per Java Stream API (.stream().filter(pred).toList()).",
+      "description": "Filtert Elemente einer Collection per Java Stream API (.stream().filter(pred).toList()).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "col",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-Collection."
+        },
+        {
+          "name": "pred",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Prädikat-Lambda (z. B. E4(x, x > 1))."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{col}.stream().filter({pred}).toList()",
+      "examples": [
+        "B1(big, G12(G1(1, 2, 3, 4), E4(x, x > 2))) F1(big)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G13",
+      "command_class": "G",
+      "number": 13,
+      "name": "map_put",
+      "signature": "G13(map, key, val)",
+      "summary": "Setzt einen Schlüssel-Wert-Eintrag in einer Map (map.put(key, val);).",
+      "description": "Setzt einen Schlüssel-Wert-Eintrag in einer Map (map.put(key, val);).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "map",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ziel-Map."
+        },
+        {
+          "name": "key",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Schlüssel."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Wert."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{map}.put({key}, {val});",
+      "examples": [
+        "B1(m, G2(N\"a\", 1)) G13(m, N\"b\", 2) F1(m)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G14",
+      "command_class": "G",
+      "number": 14,
+      "name": "map_keys",
+      "signature": "G14(map)",
+      "summary": "Liefert alle Schlüssel einer Map als neue ArrayList.",
+      "description": "Liefert alle Schlüssel einer Map als neue ArrayList.",
+      "role": "expression",
+      "params": [
+        {
+          "name": "map",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-Map."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.ArrayList;"
+      ],
+      "java_output": "new ArrayList<>({map}.keySet())",
+      "examples": [
+        "B1(m, G2(N\"a\", 1, N\"b\", 2)) F1(G14(m))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "G15",
+      "command_class": "G",
+      "number": 15,
+      "name": "map_values",
+      "signature": "G15(map)",
+      "summary": "Liefert alle Werte einer Map als neue ArrayList.",
+      "description": "Liefert alle Werte einer Map als neue ArrayList.",
+      "role": "expression",
+      "params": [
+        {
+          "name": "map",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Quell-Map."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.ArrayList;"
+      ],
+      "java_output": "new ArrayList<>({map}.values())",
+      "examples": [
+        "B1(m, G2(N\"a\", 1, N\"b\", 2)) F1(G15(m))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H1",
+      "command_class": "H",
+      "number": 1,
+      "name": "str_length",
+      "signature": "H1(s)",
+      "summary": "Liefert die Zeichenanzahl eines Strings (s.length()).",
+      "description": "Liefert die Zeichenanzahl eines Strings (s.length()).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{s}.length()",
+      "examples": [
+        "F1(H1(N\"Qodely\"))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H2",
+      "command_class": "H",
+      "number": 2,
+      "name": "str_upper",
+      "signature": "H2(s)",
+      "summary": "Wandelt eine Zeichenkette in Großbuchstaben um (s.toUpperCase()).",
+      "description": "Wandelt eine Zeichenkette in Großbuchstaben um (s.toUpperCase()).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{s}.toUpperCase()",
+      "examples": [
+        "F1(H2(N\"hallo\"))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H3",
+      "command_class": "H",
+      "number": 3,
+      "name": "str_lower",
+      "signature": "H3(s)",
+      "summary": "Wandelt eine Zeichenkette in Kleinbuchstaben um (s.toLowerCase()).",
+      "description": "Wandelt eine Zeichenkette in Kleinbuchstaben um (s.toLowerCase()).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{s}.toLowerCase()",
+      "examples": [
+        "F1(H3(N\"HALLO\"))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H4",
+      "command_class": "H",
+      "number": 4,
+      "name": "str_trim",
+      "signature": "H4(s)",
+      "summary": "Entfernt führende und abschließende Leerzeichen (s.trim()).",
+      "description": "Entfernt führende und abschließende Leerzeichen (s.trim()).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{s}.trim()",
+      "examples": [
+        "F1(H4(N\"  hi  \"))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H5",
+      "command_class": "H",
+      "number": 5,
+      "name": "str_split",
+      "signature": "H5(s, sep)",
+      "summary": "Teilt eine Zeichenkette anhand eines literalen Trennzeichens in eine List<String>.",
+      "description": "Teilt eine Zeichenkette anhand eines literalen Trennzeichens in eine List<String>.",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        },
+        {
+          "name": "sep",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Literales Trennzeichen."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.ArrayList;",
+        "import java.util.Arrays;",
+        "import java.util.regex.Pattern;"
+      ],
+      "java_output": "new ArrayList<>(Arrays.asList({s}.split(Pattern.quote({sep}))))",
+      "examples": [
+        "B1(parts, H5(N\"a,b,c\", N\",\")) F1(parts)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H6",
+      "command_class": "H",
+      "number": 6,
+      "name": "str_join",
+      "signature": "H6(sep, items)",
+      "summary": "Verbindet eine Liste von Strings mit einem Trennzeichen (String.join(sep, items)).",
+      "description": "Verbindet eine Liste von Strings mit einem Trennzeichen (String.join(sep, items)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "sep",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Trennzeichen."
+        },
+        {
+          "name": "items",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Iterable von Strings."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "String.join({sep}, {items})",
+      "examples": [
+        "F1(H6(N\"-\", G1(N\"a\", N\"b\", N\"c\")))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H7",
+      "command_class": "H",
+      "number": 7,
+      "name": "str_replace",
+      "signature": "H7(s, old, new)",
+      "summary": "Ersetzt alle literalen Vorkommen eines Teilstrings (s.replace(old, new)).",
+      "description": "Ersetzt alle literalen Vorkommen eines Teilstrings (s.replace(old, new)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ausgangs-String."
+        },
+        {
+          "name": "old",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu ersetzender Teilstring."
+        },
+        {
+          "name": "new",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Ersatz-Teilstring."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{s}.replace({old}, {new})",
+      "examples": [
+        "F1(H7(N\"a-b-c\", N\"-\", N\"_\"))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H8",
+      "command_class": "H",
+      "number": 8,
+      "name": "str_contains",
+      "signature": "H8(s, sub)",
+      "summary": "Prüft, ob ein Teilstring enthalten ist (s.contains(sub)).",
+      "description": "Prüft, ob ein Teilstring enthalten ist (s.contains(sub)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        },
+        {
+          "name": "sub",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Gesuchter Teilstring."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{s}.contains({sub})",
+      "examples": [
+        "F1(H8(N\"Qodely-Cheap\", N\"Cheap\"))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H9",
+      "command_class": "H",
+      "number": 9,
+      "name": "str_starts_with",
+      "signature": "H9(s, prefix)",
+      "summary": "Prüft, ob ein String mit einem Präfix beginnt (s.startsWith(prefix)).",
+      "description": "Prüft, ob ein String mit einem Präfix beginnt (s.startsWith(prefix)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        },
+        {
+          "name": "prefix",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Präfix."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{s}.startsWith({prefix})",
+      "examples": [
+        "F1(H9(N\"Java21\", N\"Java\"))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H10",
+      "command_class": "H",
+      "number": 10,
+      "name": "str_ends_with",
+      "signature": "H10(s, suffix)",
+      "summary": "Prüft, ob ein String mit einem Suffix endet (s.endsWith(suffix)).",
+      "description": "Prüft, ob ein String mit einem Suffix endet (s.endsWith(suffix)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        },
+        {
+          "name": "suffix",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Suffix."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{s}.endsWith({suffix})",
+      "examples": [
+        "F1(H10(N\"Main.java\", N\".java\"))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "H11",
+      "command_class": "H",
+      "number": 11,
+      "name": "str_substring",
+      "signature": "H11(s, start, end?)",
+      "summary": "Extrahiert einen Teilstring per Start- und optionalem Endindex (s.substring(start[, end])).",
+      "description": "Extrahiert einen Teilstring per Start- und optionalem Endindex (s.substring(start[, end])).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "s",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zeichenkette."
+        },
+        {
+          "name": "start",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Inklusiver Startindex."
+        },
+        {
+          "name": "end",
+          "param_type": "number",
+          "required": false,
+          "variadic": false,
+          "description": "Optionaler exklusiver Endindex."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{s}.substring({start}, {end})",
+      "examples": [
+        "F1(H11(N\"Qodely\", 0, 4))"
+      ],
+      "error_conditions": [
+        "N\"...\" als Index-Argument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "H12",
+      "command_class": "H",
+      "number": 12,
+      "name": "str_format",
+      "signature": "H12(fmt, *args)",
+      "summary": "Formatiert eine Zeichenkette mittels String.format(fmt, args...).",
+      "description": "Formatiert eine Zeichenkette mittels String.format(fmt, args...).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "fmt",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Format-Vorlage."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Format-Argumente."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "String.format({fmt}, {args})",
+      "examples": [
+        "F1(H12(N\"%s=%d\", N\"ok\", 1))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "I1",
+      "command_class": "I",
+      "number": 1,
+      "name": "try",
+      "signature": "I1() { ... }",
+      "summary": "Startet einen try-Block (erfordert mindestens ein anschließendes I2 oder I3).",
+      "description": "Startet einen try-Block (erfordert mindestens ein anschließendes I2 oder I3).",
+      "role": "statement",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "try {\n    ...\n}",
+      "examples": [
+        "I1 { I4(N\"boom\") } I2(err) { F1(err.getMessage()) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "I2",
+      "command_class": "I",
+      "number": 2,
+      "name": "catch",
+      "signature": "I2(arg1?, arg2?) { ... }",
+      "summary": "Fängt eine Exception nach I1 (I2(err) -> catch (Exception err), I2(ExcType, err) -> catch (ExcType err)).",
+      "description": "Fängt eine Exception nach I1 (I2(err) -> catch (Exception err), I2(ExcType, err) -> catch (ExcType err)).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "arg1",
+          "param_type": "type_name",
+          "required": false,
+          "variadic": false,
+          "description": "Fehlervariable (bei 1 Arg.) oder Exception-Typ (bei 2 Arg.)."
+        },
+        {
+          "name": "arg2",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": false,
+          "description": "Fehlervariable bei explizitem Exception-Typ."
+        }
+      ],
+      "min_args": 0,
+      "max_args": 2,
+      "has_block": true,
+      "chain_after": [
+        "I1",
+        "I2"
+      ],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "catch ({type} {var}) {\n    ...\n}",
+      "examples": [
+        "I1 { I4(IllegalArgumentException, N\"bad\") } I2(IllegalArgumentException, err) { F1(err.getMessage()) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "I3",
+      "command_class": "I",
+      "number": 3,
+      "name": "finally",
+      "signature": "I3() { ... }",
+      "summary": "Definiert einen abschließenden finally-Block nach I1 oder I2.",
+      "description": "Definiert einen abschließenden finally-Block nach I1 oder I2.",
+      "role": "statement",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": true,
+      "chain_after": [
+        "I1",
+        "I2"
+      ],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "finally {\n    ...\n}",
+      "examples": [
+        "I1 { F1(N\"try\") } I3 { F1(N\"done\") }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "I4",
+      "command_class": "I",
+      "number": 4,
+      "name": "throw",
+      "signature": "I4(arg1, msg?)",
+      "summary": "Löst eine RuntimeException (1 Arg.) oder eine angegebene Exception-Klasse (2 Arg.) aus.",
+      "description": "Löst eine RuntimeException (1 Arg.) oder eine angegebene Exception-Klasse (2 Arg.) aus.",
+      "role": "statement",
+      "params": [
+        {
+          "name": "arg1",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Fehlermeldung (1 Arg.) oder Exception-Klassenname (2 Arg.)."
+        },
+        {
+          "name": "msg",
+          "param_type": "expr",
+          "required": false,
+          "variadic": false,
+          "description": "Fehlermeldung bei 2 Argumenten."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "throw new RuntimeException({msg});",
+      "examples": [
+        "I1 { I4(N\"boom\") } I2(err) { F1(err.getMessage()) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "J1",
+      "command_class": "J",
+      "number": 1,
+      "name": "read_file",
+      "signature": "J1(path)",
+      "summary": "Liest den gesamten Inhalt einer UTF-8-Datei als String (Files.readString(Path.of(path))).",
+      "description": "Liest den gesamten Inhalt einer UTF-8-Datei als String (Files.readString(Path.of(path))).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad als String."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.nio.file.Files;",
+        "import java.nio.file.Path;"
+      ],
+      "java_output": "Files.readString(Path.of({path}))",
+      "examples": [
+        "C1(False) { B1(txt, J1(N\"demo.txt\")) F1(txt) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "J2",
+      "command_class": "J",
+      "number": 2,
+      "name": "write_file",
+      "signature": "J2(path, content)",
+      "summary": "Schreibt Text als UTF-8 in eine Datei (Files.writeString(Path.of(path), ...)).",
+      "description": "Schreibt Text als UTF-8 in eine Datei (Files.writeString(Path.of(path), ...)).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad als String."
+        },
+        {
+          "name": "content",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu schreibender Inhalt."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.nio.file.Files;",
+        "import java.nio.file.Path;"
+      ],
+      "java_output": "Files.writeString(Path.of({path}), String.valueOf({content}));",
+      "examples": [
+        "C1(False) { J2(N\"out.txt\", N\"Hallo\") }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "J3",
+      "command_class": "J",
+      "number": 3,
+      "name": "file_exists",
+      "signature": "J3(path)",
+      "summary": "Prüft, ob eine Datei oder ein Verzeichnis existiert (Files.exists(Path.of(path))).",
+      "description": "Prüft, ob eine Datei oder ein Verzeichnis existiert (Files.exists(Path.of(path))).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu prüfender Pfad."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.nio.file.Files;",
+        "import java.nio.file.Path;"
+      ],
+      "java_output": "Files.exists(Path.of({path}))",
+      "examples": [
+        "B1(ex, J3(N\"README.md\")) F1(ex)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "J4",
+      "command_class": "J",
+      "number": 4,
+      "name": "read_lines",
+      "signature": "J4(path)",
+      "summary": "Liest alle Zeilen einer Datei als List<String> (Files.readAllLines(Path.of(path))).",
+      "description": "Liest alle Zeilen einer Datei als List<String> (Files.readAllLines(Path.of(path))).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Dateipfad."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.nio.file.Files;",
+        "import java.nio.file.Path;"
+      ],
+      "java_output": "Files.readAllLines(Path.of({path}))",
+      "examples": [
+        "C1(False) { B1(lines, J4(N\"demo.txt\")) F1(lines) }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "J5",
+      "command_class": "J",
+      "number": 5,
+      "name": "delete_file",
+      "signature": "J5(path)",
+      "summary": "Löscht eine Datei, falls sie existiert (Files.deleteIfExists(Path.of(path))).",
+      "description": "Löscht eine Datei, falls sie existiert (Files.deleteIfExists(Path.of(path))).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "path",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu löschender Dateipfad."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.nio.file.Files;",
+        "import java.nio.file.Path;"
+      ],
+      "java_output": "Files.deleteIfExists(Path.of({path}));",
+      "examples": [
+        "C1(False) { J5(N\"temp.txt\") }"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "K1",
+      "command_class": "K",
+      "number": 1,
+      "name": "math_abs",
+      "signature": "K1(x)",
+      "summary": "Berechnet den Absolutbetrag einer Zahl (Math.abs).",
+      "description": "Berechnet den Absolutbetrag einer Zahl (Math.abs).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "x",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Numerischer Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.abs({x})",
+      "examples": [
+        "F1(K1(-42))"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K2",
+      "command_class": "K",
+      "number": 2,
+      "name": "math_round",
+      "signature": "K2(x)",
+      "summary": "Rundet eine Gleitkommazahl auf die nächste Ganzzahl (Math.round).",
+      "description": "Rundet eine Gleitkommazahl auf die nächste Ganzzahl (Math.round).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "x",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Gleitkommazahl."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.round({x})",
+      "examples": [
+        "F1(K2(3.6))"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K3",
+      "command_class": "K",
+      "number": 3,
+      "name": "math_floor",
+      "signature": "K3(x)",
+      "summary": "Rundet eine Zahl ab (Math.floor).",
+      "description": "Rundet eine Zahl ab (Math.floor).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "x",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Numerischer Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.floor({x})",
+      "examples": [
+        "F1(K3(3.9))"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K4",
+      "command_class": "K",
+      "number": 4,
+      "name": "math_ceil",
+      "signature": "K4(x)",
+      "summary": "Rundet eine Zahl auf (Math.ceil).",
+      "description": "Rundet eine Zahl auf (Math.ceil).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "x",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Numerischer Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.ceil({x})",
+      "examples": [
+        "F1(K4(3.1))"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K5",
+      "command_class": "K",
+      "number": 5,
+      "name": "math_sqrt",
+      "signature": "K5(x)",
+      "summary": "Berechnet die Quadratwurzel einer Zahl (Math.sqrt).",
+      "description": "Berechnet die Quadratwurzel einer Zahl (Math.sqrt).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "x",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Nicht-negative Zahl."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.sqrt({x})",
+      "examples": [
+        "F1(K5(16))"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K6",
+      "command_class": "K",
+      "number": 6,
+      "name": "math_pow",
+      "signature": "K6(base, exp)",
+      "summary": "Berechnet die Potenz base^exp (Math.pow).",
+      "description": "Berechnet die Potenz base^exp (Math.pow).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "base",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Basis."
+        },
+        {
+          "name": "exp",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Exponent."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.pow({base}, {exp})",
+      "examples": [
+        "F1(K6(2, 10))"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K7",
+      "command_class": "K",
+      "number": 7,
+      "name": "math_min",
+      "signature": "K7(a, b)",
+      "summary": "Liefert das Minimum zweier Zahlen (Math.min).",
+      "description": "Liefert das Minimum zweier Zahlen (Math.min).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Erste Zahl."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Zweite Zahl."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.min({a}, {b})",
+      "examples": [
+        "F1(K7(7, 3))"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K8",
+      "command_class": "K",
+      "number": 8,
+      "name": "math_max",
+      "signature": "K8(a, b)",
+      "summary": "Liefert das Maximum zweier Zahlen (Math.max).",
+      "description": "Liefert das Maximum zweier Zahlen (Math.max).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "a",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Erste Zahl."
+        },
+        {
+          "name": "b",
+          "param_type": "number",
+          "required": true,
+          "variadic": false,
+          "description": "Zweite Zahl."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.max({a}, {b})",
+      "examples": [
+        "F1(K8(7, 3))"
+      ],
+      "error_conditions": [
+        "N\"...\" als Zahlenargument wird abgelehnt (VAL004)."
+      ]
+    },
+    {
+      "id": "K9",
+      "command_class": "K",
+      "number": 9,
+      "name": "math_random",
+      "signature": "K9()",
+      "summary": "Liefert eine zufällige double-Zahl in [0.0, 1.0) (Math.random()).",
+      "description": "Liefert eine zufällige double-Zahl in [0.0, 1.0) (Math.random()).",
+      "role": "expression",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.random()",
+      "examples": [
+        "B1(r, K9()) F1(r)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "K10",
+      "command_class": "K",
+      "number": 10,
+      "name": "math_pi",
+      "signature": "K10()",
+      "summary": "Liefert die Kreiszahl Pi (Math.PI).",
+      "description": "Liefert die Kreiszahl Pi (Math.PI).",
+      "role": "expression",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Math.PI",
+      "examples": [
+        "F1(K10())"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L1",
+      "command_class": "L",
+      "number": 1,
+      "name": "date_now",
+      "signature": "L1()",
+      "summary": "Liefert das aktuelle lokale Datum (LocalDate.now()).",
+      "description": "Liefert das aktuelle lokale Datum (LocalDate.now()).",
+      "role": "expression",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.time.LocalDate;"
+      ],
+      "java_output": "LocalDate.now()",
+      "examples": [
+        "B1(d, L1()) F1(d)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L2",
+      "command_class": "L",
+      "number": 2,
+      "name": "time_now",
+      "signature": "L2()",
+      "summary": "Liefert die aktuelle lokale Uhrzeit (LocalTime.now()).",
+      "description": "Liefert die aktuelle lokale Uhrzeit (LocalTime.now()).",
+      "role": "expression",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.time.LocalTime;"
+      ],
+      "java_output": "LocalTime.now()",
+      "examples": [
+        "B1(t, L2()) F1(t)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L3",
+      "command_class": "L",
+      "number": 3,
+      "name": "datetime_now",
+      "signature": "L3()",
+      "summary": "Liefert das aktuelle lokale Datum mit Uhrzeit (LocalDateTime.now()).",
+      "description": "Liefert das aktuelle lokale Datum mit Uhrzeit (LocalDateTime.now()).",
+      "role": "expression",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.time.LocalDateTime;"
+      ],
+      "java_output": "LocalDateTime.now()",
+      "examples": [
+        "B1(dt, L3()) F1(dt)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L4",
+      "command_class": "L",
+      "number": 4,
+      "name": "instant_now",
+      "signature": "L4()",
+      "summary": "Liefert den aktuellen UTC-Zeitstempel (Instant.now()).",
+      "description": "Liefert den aktuellen UTC-Zeitstempel (Instant.now()).",
+      "role": "expression",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.time.Instant;"
+      ],
+      "java_output": "Instant.now()",
+      "examples": [
+        "B1(ts, L4()) F1(ts)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L5",
+      "command_class": "L",
+      "number": 5,
+      "name": "uuid_random",
+      "signature": "L5()",
+      "summary": "Erzeugt eine zufällige UUID v4 als String (UUID.randomUUID().toString()).",
+      "description": "Erzeugt eine zufällige UUID v4 als String (UUID.randomUUID().toString()).",
+      "role": "expression",
+      "params": [],
+      "min_args": 0,
+      "max_args": 0,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [
+        "import java.util.UUID;"
+      ],
+      "java_output": "UUID.randomUUID().toString()",
+      "examples": [
+        "B1(id, L5()) F1(id)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L6",
+      "command_class": "L",
+      "number": 6,
+      "name": "to_string",
+      "signature": "L6(val)",
+      "summary": "Konvertiert einen beliebigen Wert in eine Zeichenkette (String.valueOf).",
+      "description": "Konvertiert einen beliebigen Wert in eine Zeichenkette (String.valueOf).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu konvertierender Wert."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "String.valueOf({val})",
+      "examples": [
+        "B1(s, L6(42)) F1(s)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L7",
+      "command_class": "L",
+      "number": 7,
+      "name": "parse_int",
+      "signature": "L7(text)",
+      "summary": "Parst eine Zeichenkette als int (Integer.parseInt).",
+      "description": "Parst eine Zeichenkette als int (Integer.parseInt).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "text",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zahlen-String."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Integer.parseInt({text})",
+      "examples": [
+        "B1(n, L7(N\"42\")) F1(n)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L8",
+      "command_class": "L",
+      "number": 8,
+      "name": "parse_double",
+      "signature": "L8(text)",
+      "summary": "Parst eine Zeichenkette als double (Double.parseDouble).",
+      "description": "Parst eine Zeichenkette als double (Double.parseDouble).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "text",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Gleitkomma-String."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Double.parseDouble({text})",
+      "examples": [
+        "B1(d, L8(N\"3.14\")) F1(d)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "L9",
+      "command_class": "L",
+      "number": 9,
+      "name": "parse_bool",
+      "signature": "L9(text)",
+      "summary": "Parst eine Zeichenkette als boolean (Boolean.parseBoolean).",
+      "description": "Parst eine Zeichenkette als boolean (Boolean.parseBoolean).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "text",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Boolescher String."
+        }
+      ],
+      "min_args": 1,
+      "max_args": 1,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "Boolean.parseBoolean({text})",
+      "examples": [
+        "B1(ok, L9(N\"true\")) F1(ok)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M1",
+      "command_class": "M",
+      "number": 1,
+      "name": "class_def",
+      "signature": "M1(Name, *base_or_fields) { ... }",
+      "summary": "Definiert eine Java-Klasse mit optionaler Basisklasse (Großbuchstabe) und Auto-Konstruktorfeldern (Kleinbuchstaben).",
+      "description": "Definiert eine Java-Klasse mit optionaler Basisklasse (Großbuchstabe) und Auto-Konstruktorfeldern (Kleinbuchstaben).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "Name",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Klassenname (UpperCamelCase)."
+        },
+        {
+          "name": "base_or_fields",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": true,
+          "description": "Optional eine Basisklasse (Großbuchstabe) sowie Konstruktorfelder (Kleinbuchstaben)."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": true,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "static class {Name} [extends {Base}] {\n    ...\n}",
+      "examples": [
+        "M1(Account, owner, balance) { E1(deposit, amount) { B4(self.balance, amount) } E1(summary) { E2(N\"{self.owner}: {self.balance}\") } } B1(acc, M2(Account, N\"Ada\", 100)) acc.deposit(50) F1(acc.summary())",
+        "M1(Animal, name) { E1(speak) { E2(self.name) } } M1(Dog, Animal, breed) { E1(info) { E2(N\"{self.name} ({self.breed})\") } } B1(d, M2(Dog, N\"Rex\", N\"Collie\")) F1(d.info())"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M2",
+      "command_class": "M",
+      "number": 2,
+      "name": "new_instance",
+      "signature": "M2(Cls, *args)",
+      "summary": "Erzeugt eine neue Klasseninstanz mit new Cls(args...).",
+      "description": "Erzeugt eine neue Klasseninstanz mit new Cls(args...).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "Cls",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Klassenname."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Konstruktorargumente."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "new {Cls}({args})",
+      "examples": [
+        "M1(Point, x, y) { A4() } B1(p, M2(Point, 3, 4)) F1(p.x)"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M3",
+      "command_class": "M",
+      "number": 3,
+      "name": "field_or_super",
+      "signature": "M3(target, member?, *args)",
+      "summary": "Greift auf ein Objektfeld zu (M3(obj, field) -> obj.field) oder ruft eine Superklassen-Methode auf (M3(super, method, args...)).",
+      "description": "Greift auf ein Objektfeld zu (M3(obj, field) -> obj.field) oder ruft eine Superklassen-Methode auf (M3(super, method, args...)).",
+      "role": "both",
+      "params": [
+        {
+          "name": "target",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Objekt oder Schlüsselwort super."
+        },
+        {
+          "name": "member",
+          "param_type": "identifier",
+          "required": false,
+          "variadic": false,
+          "description": "Feld- oder Super-Methodenname."
+        },
+        {
+          "name": "args",
+          "param_type": "expr",
+          "required": false,
+          "variadic": true,
+          "description": "Optionale Argumente bei super-Methodenaufruf."
+        }
+      ],
+      "min_args": 1,
+      "max_args": null,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{target}.{member} / super.{member}({args})",
+      "examples": [
+        "M1(Box, value) { A4() } B1(b, M2(Box, 42)) F1(M3(b, value))",
+        "M1(Base, label) { E1(tag) { E2(self.label) } } M1(Sub, Base) { E1(tag) { E2(N\"[{M3(super, tag)}]\") } } B1(s, M2(Sub, N\"ok\")) F1(s.tag())"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M4",
+      "command_class": "M",
+      "number": 4,
+      "name": "instanceof",
+      "signature": "M4(obj, Cls)",
+      "summary": "Prüft, ob ein Objekt eine Instanz einer Klasse ist ((obj instanceof Cls)).",
+      "description": "Prüft, ob ein Objekt eine Instanz einer Klasse ist ((obj instanceof Cls)).",
+      "role": "expression",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zu prüfendes Objekt."
+        },
+        {
+          "name": "Cls",
+          "param_type": "type_name",
+          "required": true,
+          "variadic": false,
+          "description": "Klassenname."
+        }
+      ],
+      "min_args": 2,
+      "max_args": 2,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "({obj} instanceof {Cls})",
+      "examples": [
+        "M1(Box) { A4() } B1(b, M2(Box)) F1(M4(b, Box))"
+      ],
+      "error_conditions": []
+    },
+    {
+      "id": "M5",
+      "command_class": "M",
+      "number": 5,
+      "name": "set_field",
+      "signature": "M5(obj, field, val)",
+      "summary": "Setzt den Wert eines Objektfelds (obj.field = val;).",
+      "description": "Setzt den Wert eines Objektfelds (obj.field = val;).",
+      "role": "statement",
+      "params": [
+        {
+          "name": "obj",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Zielobjekt."
+        },
+        {
+          "name": "field",
+          "param_type": "identifier",
+          "required": true,
+          "variadic": false,
+          "description": "Feldname."
+        },
+        {
+          "name": "val",
+          "param_type": "expr",
+          "required": true,
+          "variadic": false,
+          "description": "Neuer Feldwert."
+        }
+      ],
+      "min_args": 3,
+      "max_args": 3,
+      "has_block": false,
+      "chain_after": [],
+      "require_inside": [],
+      "auto_imports": [],
+      "java_output": "{obj}.{field} = {val};",
+      "examples": [
+        "M1(Counter, n) { A4() } B1(c, M2(Counter, 1)) M5(c, n, 9) F1(c.n)"
+      ],
+      "error_conditions": []
+    }
+  ]
+}

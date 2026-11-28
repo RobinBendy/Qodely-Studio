@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qodely-cheap"
+version = "0.1.2"
+description = "Kompaktes deterministisches Code-Übersetzungssystem (Python-, JavaScript- & Java-Modus) inkl. Human Mode, AI Mode und Qodely Studio"
+readme = "README.md"
+license = { file = "LICENSE" }
+classifiers = [
+    "License :: Other/Proprietary License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+    "pydantic>=2.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+desktop = [
+    "pywebview>=5.0.0",
+]
+build = [
+    "pywebview>=5.0.0",
+    "pyinstaller>=6.6.0",
+]
+
+[project.scripts]
+qodely-cheap = "qodely_cheap.cli:main"
+
+[project.gui-scripts]
+qodely-studio = "qodely_cheap.desktop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"
